@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Test Plumbing · Preview</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#F3F5F9;color:#0E1726}
+.bar{background:#FF6B1A;color:#fff;text-align:center;padding:10px;font-weight:600}
+main{max-width:720px;margin:60px auto;padding:0 20px;text-align:center}
+</style>
+</head>
+<body>
+<div class="bar">Preview built for Test Plumbing by Ai Speaks · Live through <span id="exp"></span></div>
+<main>
+<h1>Hosting test: it works.</h1>
+<p>If you can read this at demo.aispeaks.io/test-plumbing, the preview pipeline is live.</p>
+</main>
+<script>
+var d=new Date();d.setDate(d.getDate()+15);
+document.getElementById('exp').textContent=d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+</script>
+</body>
+</html>
