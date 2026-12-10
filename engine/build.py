@@ -324,11 +324,13 @@ def preview_script(expires):
 
 # ---------- build ----------
 
-def apply_copy(tpl_html, key, p):
-    """Prospect copy overrides: exact template text -> replacement.
-    "copy": {"all": {...}, "t3": {...}} ; theme-specific wins."""
+def apply_copy(tpl_html, key, p, cfg):
+    """Copy overrides: exact template text -> replacement.
+    Niche defaults first (neutral wording for business-specific claims),
+    then the prospect's "copy": {"all": {...}, "t3": {...}}; prospect wins."""
     copy = p.get("copy") or {}
-    merged = dict(copy.get("all", {}))
+    merged = dict(cfg.get("default_copy", {}))
+    merged.update(copy.get("all", {}))
     merged.update(copy.get(key, {}))
     for a, b in merged.items():
         tpl_html = tpl_html.replace(a, b)
@@ -336,7 +338,7 @@ def apply_copy(tpl_html, key, p):
 
 
 def render(tpl_html, key, cfg, niche, p, expires, generated):
-    tpl_html = apply_copy(tpl_html, key, p)
+    tpl_html = apply_copy(tpl_html, key, p, cfg)
     segs = SEG_RE.split(tpl_html)
     out = []
     for seg in segs:

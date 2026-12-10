@@ -98,7 +98,10 @@
         "Shoe covers, always",
         "Home Care Club membership",
         "No overtime charges, ever"
-      ]
+      ],
+      "default_copy": {
+        "Three generations fixing [City] homes the honest way.": "Fixing [City] homes the honest way."
+      }
     },
     "t4": {
       "file": "t4-problem-solver.html",
@@ -160,7 +163,10 @@
         "Same-day guarantee",
         "No after-hours fees",
         "Commercial service section"
-      ]
+      ],
+      "default_copy": {
+        "Same-day guarantee": "Same-day service"
+      }
     },
     "t6": {
       "file": "t6-hot-cold.html",
@@ -229,5 +235,10 @@
     "Clear service menu, no strong angle: t2 Search & Schedule",
     "No emergency service: never t1, t4, t5 or t6 without a manual copy review (tag preview-needs-review)"
   ],
-  "copy_override_note": "Any claim the prospect does not make publicly must be rewritten or removed with the prospect file's \"copy\" map: exact template text -> replacement (empty string removes it)."
+  "copy_override_note": "Any claim the prospect does not make publicly must be rewritten or removed with the prospect file's \"copy\" map: exact template text -> replacement (empty string removes it).",
+  "claims_policy": {
+    "industry_standard_keep": "24/7 emergency, licensed & insured, upfront / flat-rate pricing, same-day service, background-checked techs, shoe covers / clean worksite, financing: standard plumbing language. Kept in previews; every one is confirmed with the prospect before launch.",
+    "business_specific_needs_source": "Generations, family-owned since, years in business, named guarantees (same-day guarantee, on time or $X off, no overtime ever), warranty terms, prices, license number, ratings: shown only when sourced, otherwise neutral copy or a confirm-on-call chip.",
+    "no_emergency_service": "If Offers 24/7 Emergency = No, rewrite 24/7 lines with the prospect copy map (the AI line answering 24/7 stays true with Ai Speaks)."
+  }
 }
