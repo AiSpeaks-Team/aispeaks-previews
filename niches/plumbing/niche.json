@@ -1,0 +1,233 @@
+{
+  "niche": "plumbing",
+  "schema_type": "Plumber",
+  "tag": "niche-plumbing",
+  "default_region_suffix": "area",
+  "templates": {
+    "t1": {
+      "file": "t1-rapid-response.html",
+      "name": "Rapid Response",
+      "best_for": "24/7 emergency plumbers, fast-response messaging",
+      "emergency_heavy": true,
+      "demo_full": "Northline Plumbing",
+      "demo_short": "Northline",
+      "demo_upper": "NORTHLINE",
+      "demo_phone_tail": "010-2400",
+      "subtitles": {
+        "PLUMBING · 24/7": "PLUMBING · 24/7"
+      },
+      "monograms": {},
+      "colors": {
+        "primary": {
+          "--brand": "base",
+          "--brand2": "lighten"
+        },
+        "accent": {
+          "--accent": "base",
+          "--accent-d": "darken"
+        }
+      },
+      "claims_to_verify": [
+        "24/7 / day or night answering",
+        "Upfront flat-rate pricing",
+        "Background-checked techs",
+        "Licensed & insured",
+        "Financing",
+        "Priority Club membership",
+        "Warranty"
+      ]
+    },
+    "t2": {
+      "file": "t2-search-schedule.html",
+      "name": "Search & Schedule",
+      "best_for": "shops with clear service menus and online booking",
+      "emergency_heavy": false,
+      "demo_full": "ClearFlow Plumbing",
+      "demo_short": "ClearFlow",
+      "demo_upper": "CLEARFLOW",
+      "demo_phone_tail": "010-3300",
+      "subtitles": {},
+      "monograms": {},
+      "colors": {
+        "primary": {
+          "--brand": "base",
+          "--brand-d": "darken",
+          "--sky": "tint92",
+          "--sky2": "tint85"
+        },
+        "accent": {}
+      },
+      "claims_to_verify": [
+        "Hours line: Mon–Fri 7am–7pm · Sat 8am–4pm · Emergency 24/7",
+        "Same-day appointments",
+        "Upfront / flat-rate written quotes",
+        "Shoe covers and a clean workspace",
+        "Licensed, insured, background-checked",
+        "Financing",
+        "Starting prices"
+      ]
+    },
+    "t3": {
+      "file": "t3-hometown.html",
+      "name": "Hometown",
+      "best_for": "family-owned, long-tenured local shops",
+      "emergency_heavy": false,
+      "demo_full": "Oak & Copper Plumbing",
+      "demo_short": "Oak & Copper",
+      "demo_upper": "OAK & COPPER",
+      "demo_phone_tail": "010-4500",
+      "subtitles": {},
+      "monograms": {},
+      "colors": {
+        "primary": {
+          "--green": "base",
+          "--green-d": "darken",
+          "--green-l": "lighten"
+        },
+        "accent": {
+          "--brass": "base",
+          "--brass-d": "darken"
+        }
+      },
+      "claims_to_verify": [
+        "Three generations fixing [City] homes",
+        "Family-owned since [Year]",
+        "Real neighbor answers 24/7",
+        "Call back within 15 minutes",
+        "Call when 30 minutes out",
+        "Shoe covers, always",
+        "Home Care Club membership",
+        "No overtime charges, ever"
+      ]
+    },
+    "t4": {
+      "file": "t4-problem-solver.html",
+      "name": "Problem Solver",
+      "best_for": "drain and repair specialists, problem-first messaging",
+      "emergency_heavy": true,
+      "demo_full": "Redline Plumbing & Drain",
+      "demo_short": "Redline",
+      "demo_upper": "REDLINE",
+      "demo_phone_tail": "010-5600",
+      "subtitles": {
+        "PLUMBING &amp; DRAIN": "PLUMBING"
+      },
+      "monograms": {
+        "<span class=\"sq\">R</span>": "<span class=\"sq\">{I1}</span>"
+      },
+      "colors": {
+        "primary": {
+          "--red": "base",
+          "--red-d": "darken",
+          "--soft": "tint93"
+        },
+        "accent": {}
+      },
+      "claims_to_verify": [
+        "Open 24/7",
+        "On time or [$50] off",
+        "Flat prices",
+        "Shoe covers on",
+        "Financing",
+        "Guarantees"
+      ]
+    },
+    "t5": {
+      "file": "t5-book-first-pro.html",
+      "name": "Book-First Pro",
+      "best_for": "residential + commercial shops that book online",
+      "emergency_heavy": true,
+      "demo_full": "Ironclad Plumbing",
+      "demo_short": "Ironclad",
+      "demo_upper": "IRONCLAD",
+      "demo_phone_tail": "010-6700",
+      "subtitles": {},
+      "monograms": {
+        "<i>IC</i>": "<i>{I2}</i>"
+      },
+      "colors": {
+        "primary": {},
+        "accent": {
+          "--y": "base",
+          "--y-d": "darken",
+          "--y-soft": "tint90"
+        }
+      },
+      "claims_to_verify": [
+        "24/7 emergency line",
+        "Bonded & insured",
+        "2-hour windows",
+        "Same-day guarantee",
+        "No after-hours fees",
+        "Commercial service section"
+      ]
+    },
+    "t6": {
+      "file": "t6-hot-cold.html",
+      "name": "Hot & Cold",
+      "best_for": "water heater + rooter shops, offer-driven messaging",
+      "emergency_heavy": true,
+      "demo_full": "Bluecrest Plumbing & Rooter",
+      "demo_short": "Bluecrest",
+      "demo_upper": "BLUECREST",
+      "demo_phone_tail": "010-7800",
+      "subtitles": {
+        "PLUMBING &amp; ROOTER": "PLUMBING"
+      },
+      "monograms": {},
+      "colors": {
+        "primary": {
+          "--navy": "base",
+          "--navy-d": "darken"
+        },
+        "accent": {
+          "--blue": "base",
+          "--blue-l": "tint92"
+        }
+      },
+      "claims_to_verify": [
+        "Answered 24/7, day or night",
+        "Flat price before work",
+        "Fixed & guaranteed",
+        "Licensed, insured, background-checked",
+        "[$50] off offer"
+      ]
+    },
+    "t7": {
+      "file": "t7-photo-quote.html",
+      "name": "Photo Quote",
+      "best_for": "shops that quote from photos, water heater installs",
+      "emergency_heavy": false,
+      "demo_full": "Stillwater Plumbing Co.",
+      "demo_short": "Stillwater",
+      "demo_upper": "STILLWATER",
+      "demo_phone_tail": "010-8900",
+      "subtitles": {},
+      "monograms": {},
+      "colors": {
+        "primary": {},
+        "accent": {
+          "--sky": "base",
+          "--sky-d": "darken",
+          "--sky-l": "tint92"
+        }
+      },
+      "claims_to_verify": [
+        "Photo quotes, usually within the hour",
+        "Same-day installs",
+        "Hours line: Mon–Fri 7–7 · Sat 8–4 · Emergencies 24/7",
+        "8 years (water heater stat)"
+      ]
+    }
+  },
+  "theme_rules": [
+    "Advertises 24/7 or emergency service: t1 Rapid Response or t4 Problem Solver",
+    "Family-owned or long history: t3 Hometown",
+    "Online booking or commercial work: t5 Book-First Pro",
+    "Water heaters or rooter focus: t6 Hot & Cold",
+    "Photo quotes or installs: t7 Photo Quote",
+    "Clear service menu, no strong angle: t2 Search & Schedule",
+    "No emergency service: never t1, t4, t5 or t6 without a manual copy review (tag preview-needs-review)"
+  ],
+  "copy_override_note": "Any claim the prospect does not make publicly must be rewritten or removed with the prospect file's \"copy\" map: exact template text -> replacement (empty string removes it)."
+}

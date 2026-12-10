@@ -1,0 +1,447 @@
+#!/usr/bin/env python3
+"""Ai Speaks preview engine.
+
+Fills a niche pack's templates with one prospect's facts and writes:
+  <out>/<slug>/index.html        chosen theme
+  <out>/<slug>/t1/ ... t7/       every theme, for the switcher
+
+Usage:
+  python3 engine/build.py PROSPECT.json [--out REPO_ROOT] [--today YYYY-MM-DD]
+
+Rules the engine enforces:
+  - Only facts in the prospect file are shown. Unknown facts become a
+    labeled "confirm on call" chip, never an invented number.
+  - Every page is noindex and carries the Ai Speaks preview bar, the
+    16-day countdown, the expired state and the theme switcher.
+  - Template designs are not changed; only data, colors and the
+    preview layer are added.
+"""
+import argparse
+import colorsys
+import datetime as dt
+import html
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PREVIEW_DAYS = 16
+BOOKING_URL = "https://api.leadconnectorhq.com/widget/booking/YhuZbXDNMGYocFzZ39Zn"
+AISPEAKS_PHONE = "(281) 800-5080"
+AISPEAKS_TEL = "tel:+12818005080"
+
+SEG_RE = re.compile(r"(<script[\s\S]*?</script>|<style[\s\S]*?</style>|<!--[\s\S]*?-->|<[^>]+>)", re.I)
+
+
+# ---------- helpers ----------
+
+def slugify(s):
+    s = s.lower().replace("&", " and ")
+    s = re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+    return re.sub(r"-+", "-", s)
+
+
+def safe_text(s):
+    """Name text safe inside JS strings and attributes: curly quotes."""
+    return s.replace("'", "’").replace('"', "”").replace("\\", "")
+
+
+def hex_to_rgb(h):
+    h = h.strip().lstrip("#")
+    if len(h) == 3:
+        h = "".join(c * 2 for c in h)
+    return tuple(int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
+
+
+def rgb_to_hex(rgb):
+    return "#" + "".join("%02X" % max(0, min(255, round(c * 255))) for c in rgb)
+
+
+def luminance(h):
+    def ch(c):
+        return c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
+    r, g, b = hex_to_rgb(h)
+    return 0.2126 * ch(r) + 0.7152 * ch(g) + 0.0722 * ch(b)
+
+
+def shade(h, mode):
+    r, g, b = hex_to_rgb(h)
+    hh, ll, ss = colorsys.rgb_to_hls(r, g, b)
+    if mode == "base":
+        return rgb_to_hex((r, g, b))
+    if mode == "darken":
+        return rgb_to_hex(colorsys.hls_to_rgb(hh, max(0, ll * 0.82), ss))
+    if mode == "lighten":
+        return rgb_to_hex(colorsys.hls_to_rgb(hh, min(1, ll + (1 - ll) * 0.14), ss))
+    if mode.startswith("tint"):
+        t = int(mode[4:]) / 100
+        return rgb_to_hex(tuple(c + (1 - c) * t for c in (r, g, b)))
+    raise ValueError(mode)
+
+
+def root_vars(htmltext):
+    m = re.search(r":root\{([^}]*)\}", htmltext)
+    out = {}
+    if m:
+        for part in m.group(1).split(";"):
+            if ":" in part:
+                k, v = part.split(":", 1)
+                out[k.strip()] = v.strip()
+    return out
+
+
+# ---------- facts ----------
+
+def load_prospect(path):
+    with open(path) as f:
+        p = json.load(f)
+    for k in ("name", "phone", "city", "state"):
+        if not p.get(k):
+            sys.exit(f"prospect missing required field: {k}")
+    p.setdefault("short_name", p["name"].split()[0])
+    p.setdefault("slug", slugify(p["name"]))
+    p.setdefault("areas", [])
+    p.setdefault("neighborhoods", [])
+    p.setdefault("theme", "t2")
+    digits = re.sub(r"\D", "", p["phone"])[-10:]
+    if len(digits) != 10:
+        sys.exit("phone must have 10 digits")
+    p["_digits"] = digits
+    p["_display_phone"] = f"({digits[:3]}) {digits[3:6]}-{digits[6:]}"
+    words = [w for w in re.split(r"\W+", p["short_name"]) if w]
+    p["_i1"] = (words[0][0] if words else p["name"][0]).upper()
+    p["_i2"] = "".join(w[0] for w in re.split(r"\W+", p["name"]) if w)[:2].upper()
+    return p
+
+
+def chip(label, plain):
+    if plain:
+        return label
+    return f'<span class="asx-fill" title="Confirmed with you on our call">{html.escape(label)}</span>'
+
+
+def token_value(tok, p, plain):
+    """Return replacement for one bracket token (without brackets), or None to leave it."""
+    t = tok.strip()
+    if plain and re.fullmatch(r"\d+", t):
+        return None  # array index inside code, e.g. s[0]
+    areas = p["areas"]
+    hoods = p["neighborhoods"] or areas
+    m = re.fullmatch(r"City ([A-H])", t)
+    if m:
+        i = ord(m.group(1)) - 65
+        return html.escape(areas[i]) if i < len(areas) else "\x00DROP\x00"
+    m = re.fullmatch(r"Neighborhood ([A-H])", t)
+    if m:
+        i = ord(m.group(1)) - 65
+        return html.escape(hoods[i]) if i < len(hoods) else "\x00DROP\x00"
+    if t == "City":
+        return html.escape(p["city"])
+    if t == "Neighborhood":
+        return html.escape(hoods[0] if hoods else p["city"])
+    if t == "ST":
+        return html.escape(p["state"])
+    if t == "ZIP":
+        return html.escape(p.get("zip", ""))
+    if t == "City, ST ZIP":
+        return html.escape(f'{p["city"]}, {p["state"]} {p.get("zip", "")}'.strip())
+    if t == "Street Address":
+        return html.escape(p["address"]) if p.get("address") else "\x00NOADDR\x00"
+    if t == "Street":
+        return html.escape(p["address"]) if p.get("address") else ""
+    if t == "Region":
+        return html.escape(p.get("region") or f'{p["city"]} area')
+    if t in ("Year", "YEAR"):
+        return html.escape(str(p["year_founded"])) if p.get("year_founded") else chip("year founded", plain)
+    if t == "Owner Name":
+        return html.escape(p["owner"]) if p.get("owner") else chip("owner name", plain)
+    if t == "4.9":
+        return html.escape(str(p["rating"])) if p.get("rating") else chip("rating", plain)
+    if t == "000":
+        return html.escape(str(p["review_count"])) if p.get("review_count") else chip("#", plain)
+    if t == "00000":
+        return html.escape(p["license"]) if p.get("license") else chip("license #", plain)
+    if re.fullmatch(r"\$[\d,]+\+?", t):
+        return chip("your price", plain)
+    if re.fullmatch(r"1[- ]?(year|Year|yr)", t):
+        return html.escape(p["warranty"]) if p.get("warranty") else chip("warranty term", plain)
+    if re.fullmatch(r"\d+%?", t):
+        return chip("your #", plain)
+    if t.startswith("Edit to match"):
+        return ""
+    if t.startswith("Company story") or t.startswith("Founder"):
+        return html.escape(p.get("about") or
+                           f'{p["name"]} is a local plumbing company serving {p["city"]} and nearby communities.')
+    if t.startswith("Photo") or t.startswith("Before") or t.startswith("Blog photo") or "map" in t.lower():
+        return None  # media slot, leave as designed
+    return None
+
+
+TOKEN_RE = re.compile(r"\[([^\[\]<>{}=;'\"]{1,400})\]")
+
+
+def fill_segment(seg, p, plain):
+    def rep(m):
+        v = token_value(m.group(1), p, plain)
+        if v is None:
+            return m.group(0)
+        if plain:
+            v = v.replace("\x00DROP\x00", "").replace("\x00NOADDR\x00", "")
+        return v
+    return TOKEN_RE.sub(rep, seg)
+
+
+def apply_names(s, cfg, p, mode):
+    """mode: text | attr | script"""
+    full, short = p["name"], p["short_name"]
+    if mode == "text":
+        full_v, short_v = html.escape(full, quote=False), html.escape(short, quote=False)
+    else:
+        full_v, short_v = safe_text(full), safe_text(short)
+    demo_full = cfg["demo_full"]
+    demo_short = cfg["demo_short"]
+    for a, b in (
+        (demo_full, full_v),
+        (demo_full.replace("&", "&amp;"), full_v),
+        (demo_short, short_v),
+        (demo_short.replace("&", "&amp;"), short_v),
+        (cfg["demo_upper"], short_v.upper()),
+        (cfg["demo_upper"].replace("&", "&amp;"), short_v.upper()),
+    ):
+        s = s.replace(a, b)
+    tail = cfg["demo_phone_tail"]
+    d = p["_digits"]
+    s = s.replace(f"(555) {tail}", p["_display_phone"])
+    s = s.replace(f"+1-555-{tail}", f"+1-{d[:3]}-{d[3:6]}-{d[6:]}")
+    s = s.replace("+1555" + tail.replace("-", ""), "+1" + d)
+    return s
+
+
+def build_jsonld(p, schema_type):
+    data = {
+        "@context": "https://schema.org",
+        "@type": schema_type,
+        "name": p["name"],
+        "telephone": f'+1-{p["_digits"][:3]}-{p["_digits"][3:6]}-{p["_digits"][6:]}',
+        "address": {"@type": "PostalAddress", "addressLocality": p["city"], "addressRegion": p["state"]},
+        "areaServed": [p["city"]] + [a for a in p["areas"] if a != p["city"]],
+    }
+    if p.get("address"):
+        data["address"]["streetAddress"] = p["address"]
+    if p.get("zip"):
+        data["address"]["postalCode"] = p["zip"]
+    if p.get("website"):
+        data["url"] = p["website"]
+    if p.get("year_founded"):
+        data["foundingDate"] = str(p["year_founded"])
+    if p.get("hours_schema"):
+        data["openingHours"] = p["hours_schema"]
+    return json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+
+
+def color_overrides(tpl_html, cfg, p):
+    orig = root_vars(tpl_html)
+    out = {}
+    for role in ("primary", "accent"):
+        val = (p.get("colors") or {}).get(role)
+        if not val or not re.fullmatch(r"#?[0-9A-Fa-f]{3}([0-9A-Fa-f]{3})?", val.strip()):
+            continue
+        base = shade(val, "base")
+        for var, mode in cfg["colors"].get(role, {}).items():
+            new = shade(base, mode)
+            o = orig.get(var)
+            # contrast guard: never flip a dark var to light or a light var to dark
+            if o and re.fullmatch(r"#[0-9A-Fa-f]{3,6}", o) and abs(luminance(o) - luminance(new)) > 0.35:
+                out = {k: v for k, v in out.items() if k not in cfg["colors"][role]}
+                break
+            out[var] = new
+    if not out:
+        return ""
+    return ":root{" + ";".join(f"{k}:{v}" for k, v in out.items()) + "}"
+
+
+# ---------- preview layer ----------
+
+PREVIEW_CSS = """
+.asx-bar{position:relative;z-index:9999;background:#0b0f19;color:#fff;font:600 13px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center;text-align:center}
+.asx-bar b{color:#fff}.asx-bar .asx-dim{opacity:.75;font-weight:500}
+.asx-bar a.asx-cta{background:#FF6B1A;color:#fff;text-decoration:none;padding:7px 12px;border-radius:999px;font-weight:700;white-space:nowrap}
+.asx-themes{display:flex;gap:4px;align-items:center;flex-wrap:wrap;justify-content:center}
+.asx-themes span{opacity:.75;font-weight:500;margin-right:2px}
+.asx-themes a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:3px 9px;font-weight:600;font-size:12px}
+.asx-themes a.on{background:#fff;color:#0b0f19;border-color:#fff}
+.asx-fill{border-bottom:2px dashed currentColor;opacity:.85;font-style:italic;cursor:help;white-space:nowrap}
+.asx-exp{position:fixed;inset:0;z-index:100000;background:rgba(8,12,22,.92);display:none;align-items:center;justify-content:center;padding:24px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.asx-exp.on{display:flex}
+.asx-exp div{background:#fff;color:#0b0f19;max-width:460px;border-radius:16px;padding:28px;text-align:center}
+.asx-exp h2{font-size:24px;margin:0 0 10px}.asx-exp p{margin:0 0 18px;color:#475569}
+.asx-exp a{display:inline-block;background:#FF6B1A;color:#fff;text-decoration:none;padding:12px 18px;border-radius:10px;font-weight:700;margin:4px}
+.asx-exp a.alt{background:#0b0f19}
+"""
+
+
+def preview_bar(p, cfg_all, current, expires):
+    exp_label = expires.strftime("%b %-d")
+    links = []
+    for key, c in cfg_all.items():
+        on = ' class="on"' if key == current else ""
+        links.append(f'<a href="/{p["slug"]}/{key}/"{on} title="{html.escape(c["name"])}">{key[1:]}</a>')
+    name = html.escape(p["name"])
+    return (
+        f'<div class="asx-bar" role="region" aria-label="Ai Speaks preview">'
+        f'<span>Preview built for <b>{name}</b> by Ai Speaks</span>'
+        f'<span class="asx-dim">Live through {exp_label} · <span id="asx-left"></span></span>'
+        f'<span class="asx-themes"><span>Try a design:</span>{"".join(links)}</span>'
+        f'<a class="asx-cta" href="{BOOKING_URL}" target="_blank" rel="noopener">Keep this site: book a free Mic Check</a>'
+        f'</div>'
+    )
+
+
+def expired_box(p):
+    name = html.escape(p["name"])
+    return (
+        f'<div class="asx-exp" id="asx-exp" role="dialog" aria-label="Preview expired"><div>'
+        f'<h2>This preview has expired</h2>'
+        f'<p>The site we built for {name} is on pause. Want it back? Book a free 15-minute Mic Check and we will turn it back on.</p>'
+        f'<a href="{BOOKING_URL}" target="_blank" rel="noopener">Book a free Mic Check</a>'
+        f'<a class="alt" href="{AISPEAKS_TEL}">Call {AISPEAKS_PHONE}</a>'
+        f'</div></div>'
+    )
+
+
+def preview_script(expires):
+    # expiry at 11:59 pm Central on the last day
+    iso = expires.strftime("%Y-%m-%d") + "T23:59:59-06:00"
+    return (
+        "<script>(function(){var E=new Date('" + iso + "').getTime();"
+        "function t(){var n=Date.now(),l=E-n,el=document.getElementById('asx-left');"
+        "if(l<=0){document.getElementById('asx-exp').classList.add('on');if(el)el.textContent='expired';return}"
+        "var d=Math.floor(l/864e5),h=Math.floor(l%864e5/36e5);"
+        "if(el)el.textContent=d+' days '+h+' hrs left'}t();setInterval(t,60000)})();</script>"
+    )
+
+
+# ---------- build ----------
+
+def apply_copy(tpl_html, key, p):
+    """Prospect copy overrides: exact template text -> replacement.
+    "copy": {"all": {...}, "t3": {...}} ; theme-specific wins."""
+    copy = p.get("copy") or {}
+    merged = dict(copy.get("all", {}))
+    merged.update(copy.get(key, {}))
+    for a, b in merged.items():
+        tpl_html = tpl_html.replace(a, b)
+    return tpl_html
+
+
+def render(tpl_html, key, cfg, niche, p, expires, generated):
+    tpl_html = apply_copy(tpl_html, key, p)
+    segs = SEG_RE.split(tpl_html)
+    out = []
+    for seg in segs:
+        if not seg:
+            continue
+        low = seg[:40].lower()
+        if low.startswith("<style"):
+            out.append(seg)
+            continue
+        if low.startswith('<script type="application/ld+json"'):
+            out.append('<script type="application/ld+json">' + build_jsonld(p, niche["schema_type"]) + "</script>")
+            continue
+        if low.startswith("<script"):
+            s = apply_names(seg, cfg, p, "script")
+            out.append(fill_segment(s, p, plain=True))
+            continue
+        if seg.startswith("<"):
+            s = apply_names(seg, cfg, p, "attr")
+            out.append(fill_segment(s, p, plain=True))
+            continue
+        s = apply_names(seg, cfg, p, "text")
+        for a, b in cfg.get("subtitles", {}).items():
+            if a == "PLUMBING · 24/7" and not p.get("emergency_24_7"):
+                b = "PLUMBING"
+            s = s.replace(a, b)
+        out.append(fill_segment(s, p, plain=False))
+    doc = "".join(out)
+
+    for a, b in cfg.get("monograms", {}).items():
+        doc = doc.replace(a, b.replace("{I1}", html.escape(p["_i1"])).replace("{I2}", html.escape(p["_i2"])))
+
+    # unused city / neighborhood slots: drop the smallest element holding them
+    doc = re.sub(r"<(span|li|a|button|b|label|option)\b[^>]*>\s*\x00DROP\x00\s*</\1>", "", doc)
+    doc = re.sub(r"(,\s*)?\x00DROP\x00", "", doc)
+    # no street address: drop the line
+    doc = re.sub(r"\x00NOADDR\x00(<br>|,\s*)", "", doc)
+    doc = doc.replace("\x00NOADDR\x00", "")
+
+    # title + legal line
+    city_st = f'{p["city"]}, {p["state"]}'
+    doc = re.sub(r"<title>[\s\S]*?</title>",
+                 f"<title>{html.escape(p['name'])} | Plumber in {html.escape(city_st)}</title>", doc, count=1)
+    doc = re.sub(r'(<div class="legal"><span>)[\s\S]*?(</span>)',
+                 lambda m: m.group(1) + f"© {generated.year} {html.escape(p['name'])}. Preview site built by Ai Speaks." + m.group(2),
+                 doc, count=1)
+
+    # head additions
+    colors = color_overrides(tpl_html, cfg, p)
+    head_add = ('<meta name="robots" content="noindex,nofollow">'
+                f"<style>{PREVIEW_CSS}{colors}</style>")
+    doc = doc.replace("</head>", head_add + "</head>", 1)
+
+    # body additions
+    doc = re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + preview_bar(p, niche["templates"], key, expires), doc, count=1)
+    doc = doc.replace("</body>", expired_box(p) + preview_script(expires) + "</body>", 1)
+    return doc
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("prospect")
+    ap.add_argument("--niche", default="plumbing")
+    ap.add_argument("--out", default=ROOT)
+    ap.add_argument("--today")
+    a = ap.parse_args()
+
+    niche_dir = os.path.join(ROOT, "niches", a.niche)
+    with open(os.path.join(niche_dir, "niche.json")) as f:
+        niche = json.load(f)
+    p = load_prospect(a.prospect)
+    today = dt.date.fromisoformat(a.today) if a.today else dt.date.today()
+    expires = dt.date.fromisoformat(p["expires"]) if p.get("expires") else today + dt.timedelta(days=PREVIEW_DAYS)
+
+    if p["theme"] not in niche["templates"]:
+        sys.exit(f"unknown theme {p['theme']}")
+
+    base = os.path.join(a.out, p["slug"])
+    leftovers = {}
+    for key, cfg in niche["templates"].items():
+        with open(os.path.join(niche_dir, "templates", cfg["file"])) as f:
+            tpl = f.read()
+        doc = render(tpl, key, cfg, niche, p, expires, today)
+        d = os.path.join(base, key)
+        os.makedirs(d, exist_ok=True)
+        with open(os.path.join(d, "index.html"), "w") as f:
+            f.write(doc)
+        if key == p["theme"]:
+            with open(os.path.join(base, "index.html"), "w") as f:
+                f.write(doc)
+        body = re.sub(r"<script[\s\S]*?</script>|<style[\s\S]*?</style>", "", doc)
+        left = sorted(set(t for t in TOKEN_RE.findall(body)
+                          if not re.match(r"\s*(Photo|Before|Blog photo)|.*map", t, re.I)))
+        demo_left = [n for n in (cfg["demo_full"], cfg["demo_short"], "555") if n in body]
+        if left or demo_left:
+            leftovers[key] = left + demo_left
+
+    report = {
+        "slug": p["slug"],
+        "url": f"https://demo.aispeaks.io/{p['slug']}/",
+        "theme": p["theme"],
+        "expires": expires.isoformat(),
+        "unfilled": leftovers,
+    }
+    print(json.dumps(report, indent=2))
+
+
+if __name__ == "__main__":
+    main()

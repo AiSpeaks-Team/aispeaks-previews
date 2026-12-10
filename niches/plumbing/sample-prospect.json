@@ -1,0 +1,40 @@
+{
+  "name": "Riverbend Demo Plumbing",
+  "short_name": "Riverbend",
+  "slug": "sample-riverbend-plumbing",
+  "phone": "(713) 555-0142",
+  "city": "Katy",
+  "state": "TX",
+  "region": "West Houston",
+  "areas": [
+    "Katy",
+    "Cypress",
+    "Fulshear",
+    "Richmond",
+    "Sugar Land",
+    "Brookshire"
+  ],
+  "neighborhoods": [
+    "Cinco Ranch",
+    "Grand Lakes",
+    "Seven Meadows",
+    "Firethorne",
+    "Cross Creek Ranch",
+    "Elyson"
+  ],
+  "year_founded": 2009,
+  "rating": 4.8,
+  "review_count": 127,
+  "emergency_24_7": true,
+  "colors": {
+    "primary": "#134E4A",
+    "accent": "#F59E0B"
+  },
+  "theme": "t1",
+  "_note": "Fictional sample for template review. Not a real business.",
+  "copy": {
+    "t3": {
+      "Three generations fixing [City] homes the honest way.": "Fixing [City] homes the honest way since [Year]."
+    }
+  }
+}

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Template 4 · Problem Solver · Redline Plumbing &amp; Drain (Demo)</title>
+<meta name="description" content="Answer 3 quick questions and find out what's wrong with your plumbing, how urgent it is and what it usually costs. Flat-rate plumbing in [City].">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Plumber","name":"Redline Plumbing & Drain","telephone":"+1-555-010-5600","address":{"@type":"PostalAddress","streetAddress":"[Street]","addressLocality":"[City]","addressRegion":"[ST]","postalCode":"[ZIP]"},"areaServed":["[City A]","[City B]"],"openingHours":"Mo-Su 00:00-23:59","priceRange":"$$"}
+</script>
+<style>
+:root{--red:#D7262E;--red-d:#B01B22;--char:#18181B;--char2:#27272A;--ink:#18181B;--muted:#62626B;--line:#E4E4E7;--bg:#FAFAFA;--soft:#FDECEC}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.55;padding-bottom:62px}
+@media(min-width:901px){body{padding-bottom:0}}
+h1,h2,h3.big{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.95;letter-spacing:.5px}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 24px;font-weight:800;text-decoration:none;border:0;cursor:pointer;font-family:inherit;font-size:15px;text-transform:uppercase;letter-spacing:.8px;border-radius:0}
+.btn-r{background:var(--red);color:#fff}.btn-r:hover{background:var(--red-d)}
+.btn-k{background:var(--char);color:#fff}
+.btn-w{background:#fff;color:var(--char)}
+/* header */
+header{position:sticky;top:0;z-index:40;background:#fff;border-bottom:3px solid var(--char)}
+.hb{display:flex;justify-content:space-between;align-items:center;height:70px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo .sq{width:40px;height:40px;background:var(--red);display:grid;place-items:center;color:#fff;font-family:Anton;font-size:24px}
+.logo b{font-family:Anton;font-size:24px;letter-spacing:1px;font-weight:400;line-height:1}
+.logo small{display:block;font-size:10px;letter-spacing:3px;font-weight:800;color:var(--red)}
+.hr{display:flex;align-items:center;gap:0}
+.hr .ph{padding:0 20px;font-weight:800;font-size:18px;text-decoration:none;border-left:1px solid var(--line);line-height:70px}
+.hr .ph small{font-size:11px;color:var(--muted);letter-spacing:1px;margin-right:8px}
+.menu{background:var(--char);color:#fff;border:0;height:70px;width:70px;font-size:26px;cursor:pointer}
+@media(max-width:700px){.hr .ph{display:none}}
+.overlay{position:fixed;inset:0;background:var(--char);z-index:80;display:none;color:#fff;padding:30px}
+.overlay.open{display:block}
+.overlay button{position:absolute;top:18px;right:22px;background:none;border:0;color:#fff;font-size:40px;cursor:pointer}
+.overlay nav{margin-top:70px;display:grid;gap:6px}
+.overlay nav a{font-family:Anton;font-size:clamp(40px,8vw,76px);text-decoration:none;text-transform:uppercase;line-height:1.05}
+.overlay nav a:hover{color:var(--red)}
+.overlay p{margin-top:30px;color:#A1A1AA}
+/* hero */
+.hero{background:var(--char);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-10%;top:0;bottom:0;width:55%;background:var(--red);transform:skewX(-12deg);z-index:0}
+@media(max-width:960px){.hero::after{display:none}}
+.hg{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;padding:60px 22px 70px;align-items:center}
+@media(max-width:960px){.hg{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(52px,8vw,108px)}
+.hero h1 span{color:var(--red)}
+.hero p{color:#D4D4D8;font-size:18px;max-width:480px;margin:18px 0 26px}
+.hero .meta{display:flex;gap:26px;flex-wrap:wrap;font-weight:700;font-size:14px;margin-top:26px;color:#E4E4E7}
+.hero .meta b{display:block;font-family:Anton;font-size:30px;color:#fff;font-weight:400}
+/* wizard */
+.wiz{background:#fff;color:var(--ink);padding:28px;box-shadow:16px 16px 0 var(--char)}
+.wiz .bar{display:flex;gap:6px;margin-bottom:18px}
+.wiz .bar i{flex:1;height:6px;background:var(--line)}
+.wiz .bar i.on{background:var(--red)}
+.wiz .stepl{font-size:12px;font-weight:800;letter-spacing:2px;color:var(--red);text-transform:uppercase}
+.wiz h3{font-family:Anton;font-weight:400;font-size:32px;text-transform:uppercase;margin:4px 0 16px;line-height:1}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts button{text-align:left;border:2px solid var(--line);background:#fff;padding:14px;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer;display:flex;gap:10px;align-items:center}
+.opts button:hover{border-color:var(--red);background:var(--soft)}
+.opts.one{grid-template-columns:1fr}
+.back{background:none;border:0;color:var(--muted);font-weight:700;margin-top:14px;cursor:pointer;font-family:inherit}
+.result .lvl{display:inline-block;color:#fff;font-weight:800;font-size:12px;letter-spacing:1.5px;padding:6px 10px;text-transform:uppercase}
+.result h3{margin-top:12px}
+.result .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.result .row div{background:var(--bg);padding:12px;font-size:13px;color:var(--muted)}
+.result .row b{display:block;color:var(--ink);font-size:17px}
+.result .acts{display:grid;gap:8px}
+.bform{display:none;margin-top:12px;gap:8px}
+.bform.show{display:grid}
+.bform input{padding:13px;border:2px solid var(--line);font-size:16px;font-family:inherit}
+.bform input:focus{outline:none;border-color:var(--red)}
+.consent{display:flex;gap:8px;font-size:11px;color:var(--muted)}
+/* ticker */
+.tick{background:var(--red);color:#fff;overflow:hidden;white-space:nowrap;padding:14px 0;font-family:Anton;font-size:22px;letter-spacing:1px;text-transform:uppercase}
+.tick div{display:inline-block;animation:mq 30s linear infinite}
+.tick span{margin:0 26px}.tick span::after{content:"✕";margin-left:52px;opacity:.5;font-size:14px;vertical-align:middle}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:84px 0}
+.lab{font-weight:800;color:var(--red);letter-spacing:2px;text-transform:uppercase;font-size:13px}
+h2{font-size:clamp(44px,6vw,76px);margin:8px 0 14px}
+.sub{color:var(--muted);max-width:600px;font-size:17px}
+/* price menu */
+.pm{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px}
+@media(max-width:900px){.pm{grid-template-columns:1fr}}
+.menu-list{border-top:3px solid var(--char)}
+.mi{display:grid;grid-template-columns:1fr auto;gap:10px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.mi b{font-size:18px}
+.mi small{display:block;color:var(--muted);font-size:14px;font-weight:500}
+.mi span{font-family:Anton;font-size:28px;color:var(--red)}
+.fine{font-size:13px;color:var(--muted);margin-top:14px}
+/* guarantees */
+.gs{background:var(--char);color:#fff}
+.gs h2{color:#fff}
+.ggrid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:40px;border-top:1px solid #3F3F46}
+@media(max-width:900px){.ggrid{grid-template-columns:1fr 1fr}}
+.g{padding:30px 24px 30px 0;border-right:1px solid #3F3F46}
+.g:last-child{border-right:0}
+.g .n{font-family:Anton;font-size:80px;color:var(--red);line-height:1}
+.g h3{font-size:20px;margin:10px 0 8px;font-weight:800}
+.g p{color:#A1A1AA;font-size:15px}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+@media(max-width:800px){.gal{grid-template-columns:1fr}}
+.ba{aspect-ratio:4/3;background:repeating-linear-gradient(45deg,#F4F4F5 0 14px,#E4E4E7 14px 28px);display:grid;place-items:center;font-weight:800;color:var(--muted);position:relative;text-align:center;padding:10px}
+.ba em{position:absolute;left:0;top:0;background:var(--red);color:#fff;font-style:normal;font-size:12px;padding:6px 10px;letter-spacing:1px}
+/* reviews */
+.rq{background:var(--soft)}
+.slide{max-width:900px}
+.slide blockquote{font-family:Anton;text-transform:uppercase;font-size:clamp(30px,4.4vw,54px);line-height:1.05;margin:16px 0}
+.slide cite{font-style:normal;font-weight:800}
+.smp{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1.5px;background:#fff;padding:4px 10px;margin-left:10px;color:var(--muted)}
+.dots{display:flex;gap:8px;margin-top:24px}
+.dots button{width:40px;height:6px;border:0;background:#F3B7BA;cursor:pointer}
+.dots button.on{background:var(--red)}
+/* faq */
+.fq{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin-top:30px}
+@media(max-width:800px){.fq{grid-template-columns:1fr}}
+.fq div{border-top:3px solid var(--char);padding:18px 0 26px}
+.fq h3{font-size:19px;font-weight:800;margin-bottom:8px}
+.fq p{color:var(--muted)}
+.final{background:var(--red);color:#fff;text-align:center}
+.final h2{color:#fff}
+footer{background:var(--char);color:#A1A1AA;padding:50px 0 24px;font-size:14px}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:24px}
+@media(max-width:760px){.fg{grid-template-columns:1fr 1fr}}
+footer h4{color:#fff;text-transform:uppercase;letter-spacing:1.5px;font-size:13px;margin-bottom:10px}
+footer a{display:block;text-decoration:none;margin:5px 0}
+.legal{border-top:1px solid #3F3F46;margin-top:28px;padding-top:16px;font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.mb{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:1fr 1fr;z-index:50}
+.mb a{padding:18px;text-align:center;font-weight:800;text-decoration:none;color:#fff;background:var(--char);text-transform:uppercase;letter-spacing:1px;font-size:14px}
+.mb a:first-child{background:var(--red)}
+@media(min-width:901px){.mb{display:none}}
+/* chat */
+.chatbtn{position:fixed;right:20px;bottom:78px;z-index:60;width:62px;height:62px;background:var(--red);color:#fff;border:3px solid var(--char);cursor:pointer;font-size:26px;box-shadow:6px 6px 0 var(--char)}
+@media(min-width:901px){.chatbtn{bottom:24px}}
+.chat{position:fixed;right:20px;bottom:156px;z-index:60;width:340px;max-width:calc(100vw - 40px);background:#fff;border:3px solid var(--char);box-shadow:10px 10px 0 var(--char);display:none;flex-direction:column}
+@media(min-width:901px){.chat{bottom:100px}}
+.chat.open{display:flex}
+.chat-h{background:var(--char);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:800;text-transform:uppercase;letter-spacing:1px;font-size:14px}
+.chat-h small{display:block;font-weight:500;text-transform:none;letter-spacing:0;color:#A1A1AA}
+.chat-h button{background:none;border:0;color:#fff;font-size:24px;cursor:pointer}
+.msgs{padding:14px;height:250px;overflow:auto;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+.m{max-width:85%;padding:10px 13px;font-size:14px}
+.m.bot{background:#fff;border:1px solid var(--line);align-self:flex-start}
+.m.me{background:var(--red);color:#fff;align-self:flex-end}
+.quick{display:flex;flex-wrap:wrap;gap:6px;padding:10px;border-top:1px solid var(--line)}
+.quick button{font-size:12px;padding:6px 10px;border:2px solid var(--char);background:#fff;cursor:pointer;font-weight:800;font-family:inherit}
+.chat form{display:flex;border-top:2px solid var(--char)}
+.chat form input{flex:1;border:0;padding:12px;font-size:15px;font-family:inherit}
+.chat form button{border:0;background:var(--red);color:#fff;padding:0 16px;font-weight:800;cursor:pointer;font-family:inherit}
+</style>
+
+<style id="motion">
+@media (prefers-reduced-motion:no-preference){
+.mrv{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)!important}
+.mrv.in{opacity:1;transform:none}
+.hin{animation:hin .85s cubic-bezier(.2,.7,.2,1) both}
+@keyframes hin{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+.ring{position:relative;overflow:visible}
+.ring::before{content:"";position:absolute;inset:-3px;border-radius:inherit;box-shadow:0 0 0 0 currentColor;animation:ringp 2.2s infinite;pointer-events:none}
+@keyframes ringp{0%{box-shadow:0 0 0 0 var(--ringc,rgba(255,255,255,.55))}100%{box-shadow:0 0 0 14px rgba(255,255,255,0)}}
+.pop{animation:pop .6s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:none}}
+.wig{animation:pop .6s cubic-bezier(.2,1.5,.4,1) both,wig 5s 3s infinite}
+@keyframes wig{0%,88%,100%{rotate:0deg}90%{rotate:-12deg}92%{rotate:10deg}94%{rotate:-7deg}96%{rotate:4deg}}
+.slidein{animation:slidein .45s cubic-bezier(.2,.7,.2,1) both}
+@keyframes slidein{from{opacity:0;transform:translateY(-12px) scale(.98)}to{opacity:1;transform:none}}
+.m{animation:slidein .3s ease both}
+}
+.hero .btn-r,.mb a:first-child{--ringc:rgba(215,38,46,.6)}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap hb" style="padding-right:0">
+  <a class="logo" href="#top"><span class="sq">R</span><span><b>REDLINE</b><small>PLUMBING &amp; DRAIN</small></span></a>
+  <div class="hr">
+   <a class="ph" href="tel:+15550105600"><small>24/7</small>(555) 010-5600</a>
+   <button class="menu" id="menu" aria-label="Open menu">☰</button>
+  </div>
+ </div>
+</header>
+<div class="overlay" id="ov" role="dialog" aria-label="Menu">
+ <button id="close" aria-label="Close menu">×</button>
+ <nav><a href="#check">Diagnose It</a><a href="#prices">Prices</a><a href="#promise">Guarantees</a><a href="#work">Our Work</a><a href="#faq">FAQ</a></nav>
+ <p>(555) 010-5600 · Open 24/7 · State Lic. #[00000]</p>
+</div>
+
+<main id="top">
+<section class="hero" style="padding:0" id="check">
+ <div class="wrap hg">
+  <div>
+   <h1>What's wrong?<br><span>Find out in</span><br>3 taps.</h1>
+   <p>Answer three quick questions. We'll tell you how urgent it is, what it usually costs, and get a plumber on the way.</p>
+   <a class="btn btn-r" href="tel:+15550105600">Skip it, call now</a>
+   <div class="meta"><div><b>[4.9]★</b>[000] Google reviews</div><div><b>24/7</b>Live answering</div><div><b>FLAT</b>Rate pricing</div></div>
+  </div>
+  <div class="wiz" id="wiz" aria-live="polite"></div>
+ </div>
+</section>
+
+<div class="tick" aria-hidden="true"><div id="tk"></div></div>
+
+<section id="prices">
+ <div class="wrap pm">
+  <div>
+   <span class="lab">The price menu</span>
+   <h2>No mystery math.</h2>
+   <p class="sub">Most homeowners have been burned by a cheap ad and a big bill. We post our starting prices because we're not hiding anything.</p>
+   <br><a class="btn btn-k" href="#check">Diagnose My Problem</a>
+  </div>
+  <div>
+   <div class="menu-list">
+    <div class="mi"><div><b>Service Call &amp; Diagnosis</b><small>Credited toward your repair</small></div><span>[$00]</span></div>
+    <div class="mi"><div><b>Drain Clearing</b><small>Sink, tub, shower or laundry</small></div><span>[$000]+</span></div>
+    <div class="mi"><div><b>Main Line Clearing</b><small>With camera check</small></div><span>[$000]+</span></div>
+    <div class="mi"><div><b>Toilet Repair</b><small>Flapper, fill valve, wax ring</small></div><span>[$000]+</span></div>
+    <div class="mi"><div><b>Water Heater Repair</b><small>Tank or tankless</small></div><span>[$000]+</span></div>
+    <div class="mi"><div><b>Water Heater Install</b><small>40–50 gal, haul-away included</small></div><span>[$0,000]+</span></div>
+    <div class="mi"><div><b>Leak Detection</b><small>Electronic, non-invasive</small></div><span>[$000]+</span></div>
+   </div>
+   <p class="fine">Placeholder prices. Final price is quoted in writing and approved by you before work starts. Financing available.</p>
+  </div>
+ </div>
+</section>
+
+<section class="gs" id="promise">
+ <div class="wrap">
+  <span class="lab">Our promises</span>
+  <h2>Four rules we<br>don't break.</h2>
+  <div class="ggrid">
+   <div class="g"><div class="n">01</div><h3>On time or [$50] off</h3><p>If we miss your window, you save. Simple.</p></div>
+   <div class="g"><div class="n">02</div><h3>Price locked</h3><p>The price you approve is the price you pay. Period.</p></div>
+   <div class="g"><div class="n">03</div><h3>[1-year] warranty</h3><p>If our fix fails, we come back free.</p></div>
+   <div class="g"><div class="n">04</div><h3>Spotless finish</h3><p>Shoe covers on, mess cleaned up, every time.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="work">
+ <div class="wrap">
+  <span class="lab">Our work</span>
+  <h2>Before. After.</h2>
+  <p class="sub">Real job photos are the #1 trust builder on a plumbing site. Your techs snap them, we post them here.</p>
+  <div class="gal">
+   <div class="ba"><em>WATER HEATER</em>[ Before / After photo ]</div>
+   <div class="ba"><em>REPIPE</em>[ Before / After photo ]</div>
+   <div class="ba"><em>SEWER LINE</em>[ Before / After photo ]</div>
+  </div>
+ </div>
+</section>
+
+<section class="rq">
+ <div class="wrap">
+  <span class="lab">Reviews</span><span class="smp">SAMPLE SLOTS</span>
+  <div class="slide" id="slide"></div>
+  <div class="dots" id="dots"></div>
+ </div>
+</section>
+
+<section id="faq">
+ <div class="wrap">
+  <span class="lab">FAQ</span>
+  <h2>Quick answers.</h2>
+  <div class="fq">
+   <div><h3>Is it an emergency?</h3><p>Burst pipes, sewage backing up, no water, a leaking water heater, or any gas smell. For gas, get outside first and call 911 or your gas company.</p></div>
+   <div><h3>What does a visit cost?</h3><p>[$00] to diagnose, credited toward the repair. Then a flat written price you approve first.</p></div>
+   <div><h3>Do you charge more at night?</h3><p>[Edit to match: No after-hours upcharge / flat after-hours fee of $00.]</p></div>
+   <div><h3>Licensed and insured?</h3><p>Yes. State Lic. #[00000]. Insured, background-checked techs.</p></div>
+   <div><h3>Can I pay over time?</h3><p>Yes. Financing is available on water heaters, repipes and sewer work.</p></div>
+   <div><h3>Where do you work?</h3><p>[City A], [City B], [City C] and nearby. Call to confirm your address.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="final">
+ <div class="wrap"><h2>Fix it today.</h2><p style="font-size:18px;margin-bottom:24px">A real person answers in under 30 seconds.</p><a class="btn btn-k" href="tel:+15550105600">Call (555) 010-5600</a> <a class="btn btn-w" href="#check">Diagnose It</a></div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="fg">
+   <div><h4>Redline Plumbing &amp; Drain</h4><p>[Street Address]<br>[City, ST ZIP]<br>(555) 010-5600 · Open 24/7<br>State Lic. #[00000]</p></div>
+   <div><h4>Fixes</h4><a href="#check">Drains</a><a href="#check">Water Heaters</a><a href="#check">Leaks</a><a href="#check">Sewer</a></div>
+   <div><h4>Why Us</h4><a href="#prices">Price Menu</a><a href="#promise">Guarantees</a><a href="#work">Our Work</a></div>
+   <div><h4>Help</h4><a href="#faq">FAQ</a><a href="#check">Diagnose It</a><a href="tel:+15550105600">Call Us</a></div>
+  </div>
+  <div class="legal"><span>© 2026 Redline Plumbing &amp; Drain (demo). All names, prices and reviews are placeholders.</span><span>Template 4 · Problem Solver · built by Ai Speaks</span></div>
+ </div>
+</footer>
+
+<div class="mb"><a href="tel:+15550105600">Call 24/7</a><a href="#check">Diagnose It</a></div>
+
+<button class="chatbtn" id="cb" aria-label="Chat">💬</button>
+<div class="chat" id="chat" role="dialog" aria-label="Chat">
+ <div class="chat-h"><div>Redline Live<small>Instant replies, 24/7</small></div><button id="cx" aria-label="Close">×</button></div>
+ <div class="msgs" id="msgs"></div>
+ <div class="quick" id="quick"></div>
+ <form id="cf"><input id="ci" placeholder="What's the problem?" aria-label="Message"><button>Send</button></form>
+</div>
+
+<script>
+/* wizard data: area -> symptoms -> [label, level, service, price, note] */
+const A={
+ kitchen:['🍳 Kitchen',[['Sink draining slowly or clogged','sc','Drain Clearing','[$000]+','Avoid chemical cleaners. They rarely reach the real clog.'],['Leak under the sink','sd','Leak Repair','[$000]+','Put a bowl under it and close the valves under the sink.'],['Garbage disposal jammed or humming','sc','Disposal Repair','[$000]+','Turn it off at the switch before reaching in. Never use your hand.'],['Low water pressure at faucet','sc','Fixture Repair','[$000]+','Often a clogged aerator. If several taps are low, it is bigger.']]],
+ bath:['🛁 Bathroom',[['Toilet clogged or overflowing','sd','Toilet Repair','[$000]+','Close the valve behind the toilet. Stop flushing.'],['Toilet keeps running','sc','Toilet Repair','[$000]+','Can waste 25+ gallons a day. Usually a quick fix.'],['Shower or tub draining slowly','sc','Drain Clearing','[$000]+','Hair and soap buildup are the usual culprits.'],['Water on the floor around toilet','sd','Toilet Reseal','[$000]+','Could be a failed wax ring. Water can damage the subfloor.']]],
+ heater:['🔥 Water Heater',[['No hot water at all','sd','Water Heater Repair','[$000]+','Check the breaker or pilot light first.'],['Tank is leaking','em','Water Heater Replacement','[$0,000]+','Shut off power or gas and close the cold-water valve on top.'],['Popping or rumbling noise','sc','Water Heater Flush','[$000]+','Sediment buildup. A flush may extend its life.'],['Rusty or smelly hot water','sd','Water Heater Service','[$000]+','Could be the anode rod or a failing tank.']]],
+ whole:['🏠 Whole House',[['Several drains backing up','em','Main Line Clearing','[$000]+','Stop using water. This points to the main sewer line.'],['Sewage smell inside or outside','em','Sewer Inspection','[$000]+','Keep everyone away from any sewage. Call now.'],['Water bill jumped for no reason','sd','Leak Detection','[$000]+','A hidden or slab leak is likely. We find it without tearing up walls.'],['Low pressure everywhere','sc','Pressure / Repipe Check','[$000]+','Could be the pressure regulator or aging pipes.'],['Smell gas','gas','Gas Line Repair','Call','Leave the home now. From outside, call 911 or your gas company.']]],
+ outside:['🌳 Outside',[['Water pooling or soggy lawn','sd','Water / Sewer Line Repair','[$000]+','Could be a broken supply or sewer line.'],['Outdoor faucet leaking','sc','Hose Bib Repair','[$000]+','Shut it off inside if you can find the valve.'],['Burst or frozen pipe','em','Emergency Pipe Repair','[$000]+','Shut off the main water valve right away.']]],
+ other:['❓ Not sure',[['I just need a plumber','sc','Service Call','[$00]','Tell us what you see or hear. A photo helps.']]]
+};
+const LV={em:['Emergency · call now','#D7262E'],gas:['Danger · get out first','#000'],sd:['Same-day recommended','#EA580C'],sc:['Schedule this week','#15803D']};
+const W=document.getElementById('wiz');let st={};
+function bar(n){return `<div class="bar">${[1,2,3].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div>`}
+function step1(){st={};W.innerHTML=bar(1)+`<div class="stepl">Step 1 of 3</div><h3>Where's the problem?</h3><div class="opts">${Object.entries(A).map(([k,v])=>`<button data-k="${k}">${v[0]}</button>`).join('')}</div>`;W.querySelectorAll('button').forEach(b=>b.onclick=()=>{st.a=b.dataset.k;step2()})}
+function step2(){const a=A[st.a];W.innerHTML=bar(2)+`<div class="stepl">Step 2 of 3 · ${a[0]}</div><h3>What's happening?</h3><div class="opts one">${a[1].map((s,i)=>`<button data-i="${i}">${s[0]}</button>`).join('')}</div><button class="back" id="bk">← Back</button>`;W.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{st.s=a[1][b.dataset.i];step3()});document.getElementById('bk').onclick=step1}
+function step3(){W.innerHTML=bar(3)+`<div class="stepl">Step 3 of 3</div><h3>Is water actively leaking or backing up right now?</h3><div class="opts"><button data-v="1">💧 Yes, right now</button><button data-v="0">👍 No, it's contained</button></div><button class="back" id="bk">← Back</button>`;W.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{st.now=b.dataset.v==='1';result()});document.getElementById('bk').onclick=step2}
+function result(){const s=st.s;let lv=s[1];if(st.now&&lv!=='gas')lv='em';const L=LV[lv];
+ W.innerHTML=`<div class="result"><span class="lvl" style="background:${L[1]}">${L[0]}</span><h3>${s[2]}</h3><p style="color:var(--muted)">${s[4]}</p><div class="row"><div>Typical starting price<b>${s[3]}</b></div><div>Next opening<b>${lv==='em'||lv==='gas'?'Dispatch now':lv==='sd'?'Today':'Tomorrow AM'}</b></div></div><div class="acts"><a class="btn btn-r" href="tel:+15550105600">Call (555) 010-5600</a><button class="btn btn-k" id="bkme">Book online instead</button></div><form class="bform" id="bf"><input placeholder="Name" required autocomplete="name"><input type="tel" placeholder="Mobile phone" required autocomplete="tel"><label class="consent"><input type="checkbox" required> I agree to receive calls and texts (including automated and AI-assisted) about this request. Msg &amp; data rates may apply. Reply STOP to opt out.</label><button class="btn btn-r">Send to dispatch</button></form><button class="back" id="again">↺ Start over</button></div>`;
+ document.getElementById('bkme').onclick=()=>document.getElementById('bf').classList.add('show');
+ document.getElementById('bf').onsubmit=e=>{e.preventDefault();W.innerHTML=`<div class="result"><span class="lvl" style="background:#15803D">Request received</span><h3>${s[2]}: we're on it</h3><p style="color:var(--muted)">Demo. Live, the diagnosis and contact land in the contact manager, the customer gets an instant text, and dispatch is alerted.</p><button class="back" id="again">↺ Start over</button></div>`;document.getElementById('again').onclick=step1};
+ document.getElementById('again').onclick=step1}
+step1();
+/* ticker */
+const T=['Drain Cleaning','Water Heaters','Leak Detection','Slab Leaks','Sewer Lines','Hydro Jetting','Repiping','Toilets','Gas Lines','Water Softeners','Disposals','Camera Inspection'];
+document.getElementById('tk').innerHTML=[...T,...T].map(t=>`<span>${t}</span>`).join('');
+/* reviews slider */
+const RV=[['“Your strongest customer quote goes here, big and bold.”','Customer · [City]'],['“Second review slot. Short, punchy reviews read best at this size.”','Customer · [City]'],['“Third review slot. Pulled automatically from Google.”','Customer · [City]']];
+const sl=document.getElementById('slide'),dt=document.getElementById('dots');let ri=0;
+function showR(i){ri=i;sl.innerHTML=`<div style="color:var(--red);font-size:22px;margin-top:14px">★★★★★</div><blockquote>${RV[i][0]}</blockquote><cite>${RV[i][1]}</cite>`;[...dt.children].forEach((b,j)=>b.classList.toggle('on',j===i))}
+RV.forEach((r,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Review '+(i+1));b.onclick=()=>showR(i);dt.appendChild(b)});showR(0);setInterval(()=>showR((ri+1)%RV.length),6000);
+/* menu */
+const ov=document.getElementById('ov');document.getElementById('menu').onclick=()=>ov.classList.add('open');document.getElementById('close').onclick=()=>ov.classList.remove('open');ov.querySelectorAll('a').forEach(a=>a.onclick=()=>ov.classList.remove('open'));
+/* chat */
+const chat=document.getElementById('chat'),msgs=document.getElementById('msgs'),quick=document.getElementById('quick');
+const R=[[/gas|smell/,'Get out of the house first and call 911 or your gas company from outside. Then call us to repair the line.'],[/burst|flood|leak/,'Shut off your main water valve now if you can. Want a plumber dispatched? Send your number and address.'],[/hot water|heater/,'Is the tank leaking or just not heating? Leaking is an emergency. No heat is usually a same-day fix.'],[/clog|drain|toilet|backup/,'One drain or several? Several means the main line. We can get there today.'],[/price|cost|how much/,'Check the price menu on this page. Diagnosis is [$00], credited to the repair.'],[/book|schedule/,'Use the 3-tap checker at the top of the page, or send your number and we will call you.']];
+function say(t,me){const d=document.createElement('div');d.className='m '+(me?'me':'bot');d.textContent=t;msgs.appendChild(d);msgs.scrollTop=1e5}
+function reply(t){const r=R.find(x=>x[0].test(t.toLowerCase()));setTimeout(()=>say(r?r[1]:'Got it. Drop your number and a plumber will text you in minutes.'),500)}
+['Leak','No hot water','Clog','Prices','Book'].forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{say(t,1);reply(t)};quick.appendChild(b)});
+document.getElementById('cb').onclick=()=>{chat.classList.toggle('open');if(!msgs.children.length)say('Hey! Tell me what is going on and I will point you to the fix.')};
+document.getElementById('cx').onclick=()=>chat.classList.remove('open');
+document.getElementById('cf').onsubmit=e=>{e.preventDefault();const v=document.getElementById('ci').value.trim();if(!v)return;say(v,1);reply(v);e.target.reset()};
+</script>
+
+<script id="motionjs">
+(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const C={hin:'.hero h1,.hero p,.hero .btn-r,.hero .meta,.wiz',ring:'.hero .btn-r,.mb a:first-child',wig:'.chatbtn',rv:'.lab,h2,.sub,.mi,.g,.ba,.fq>div,.final .btn,footer .fg>div',dyn:'.result,.stepl',dynroot:'#wiz'};
+document.querySelectorAll(C.hin).forEach((e,i)=>{e.classList.add('hin');e.style.animationDelay=(i*.11)+'s'});
+document.querySelectorAll(C.ring).forEach(e=>e.classList.add('ring'));
+document.querySelectorAll(C.wig).forEach(e=>e.classList.add('wig'));
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const t=en.target;t.classList.add('in');io.unobserve(t);setTimeout(()=>{t.classList.remove('mrv','in');t.style.transitionDelay=''},1400)}}),{threshold:0,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll(C.rv).forEach(e=>{if(e.closest('.hin'))return;const sib=[...e.parentElement.children].filter(x=>x.matches(C.rv));e.style.transitionDelay=Math.min(Math.max(sib.indexOf(e),0),6)*.09+'s';e.classList.add('mrv');io.observe(e)});
+const obs=new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1&&n.matches&&n.matches(C.dyn)){n.classList.add('slidein')}})));
+document.querySelectorAll(C.dynroot).forEach(r=>obs.observe(r,{childList:true}));
+const W=document.getElementById('wiz');new MutationObserver(()=>{W.classList.remove('slidein');void W.offsetWidth;W.classList.add('slidein')}).observe(W,{childList:true});const S=document.getElementById('slide');new MutationObserver(()=>{S.classList.remove('slidein');void S.offsetWidth;S.classList.add('slidein')}).observe(S,{childList:true});
+})();
+</script>
+</body>
+</html>
