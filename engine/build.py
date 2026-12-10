@@ -240,6 +240,21 @@ def build_jsonld(p, schema_type):
     return json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
 
 
+def match_luminance(hex_color, target):
+    """Keep the brand hue and saturation, move lightness until the color is
+    as bright as the template's original (so contrast stays as designed)."""
+    r, g, b = hex_to_rgb(hex_color)
+    h, l, s = colorsys.rgb_to_hls(r, g, b)
+    lo, hi = 0.0, 1.0
+    for _ in range(30):
+        mid = (lo + hi) / 2
+        if luminance(rgb_to_hex(colorsys.hls_to_rgb(h, mid, s))) < target:
+            lo = mid
+        else:
+            hi = mid
+    return rgb_to_hex(colorsys.hls_to_rgb(h, (lo + hi) / 2, s))
+
+
 def color_overrides(tpl_html, cfg, p):
     orig = root_vars(tpl_html)
     out = {}
@@ -248,14 +263,21 @@ def color_overrides(tpl_html, cfg, p):
         if not val or not re.fullmatch(r"#?[0-9A-Fa-f]{3}([0-9A-Fa-f]{3})?", val.strip()):
             continue
         base = shade(val, "base")
-        for var, mode in cfg["colors"].get(role, {}).items():
-            new = shade(base, mode)
-            o = orig.get(var)
-            # contrast guard: never flip a dark var to light or a light var to dark
-            if o and re.fullmatch(r"#[0-9A-Fa-f]{3,6}", o) and abs(luminance(o) - luminance(new)) > 0.35:
-                out = {k: v for k, v in out.items() if k not in cfg["colors"][role]}
-                break
-            out[var] = new
+        mapping = cfg["colors"].get(role, {})
+        base_var = next((v for v, m in mapping.items() if m == "base"), None)
+        o = orig.get(base_var) if base_var else None
+        if o and re.fullmatch(r"#[0-9A-Fa-f]{3}([0-9A-Fa-f]{3})?", o):
+            lo_, ln = luminance(o), luminance(base)
+            # brand color much darker or lighter than the design expects: match its brightness
+            if ln < lo_ * 0.7 or ln > lo_ * 1.45 + 0.02:
+                adj = match_luminance(base, lo_)
+                l_old = colorsys.rgb_to_hls(*hex_to_rgb(base))[1]
+                l_new = colorsys.rgb_to_hls(*hex_to_rgb(adj))[1]
+                if role == "accent" and abs(l_new - l_old) > 0.15:
+                    continue  # would turn the accent muddy: keep the design's own accent
+                base = adj
+        for var, mode in mapping.items():
+            out[var] = shade(base, mode)
     if not out:
         return ""
     return ":root{" + ";".join(f"{k}:{v}" for k, v in out.items()) + "}"
@@ -374,7 +396,7 @@ def render(tpl_html, key, cfg, niche, p, expires, generated):
     # real logo: swap the header logo's icon (svg / monogram) for the prospect's logo image
     if p.get("logo_url") and re.match(r"https://", p["logo_url"]):
         img = (f'<img class="asx-logo" src="{html.escape(p["logo_url"], quote=True)}" '
-               f'alt="{html.escape(p["name"], quote=True)} logo">')
+               f'alt="{html.escape(p["name"], quote=True)} logo" onerror="this.remove()">')
         bstart = doc.find("<body")
         m = re.compile(r'<a\b[^>]*class="(?:logo|mark)"[^>]*>([\s\S]*?)</a>').search(doc, bstart)
         if m:
