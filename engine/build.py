@@ -271,6 +271,7 @@ PREVIEW_CSS = """
 .asx-themes span{opacity:.75;font-weight:500;margin-right:2px}
 .asx-themes a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:3px 9px;font-weight:600;font-size:12px}
 .asx-themes a.on{background:#fff;color:#0b0f19;border-color:#fff}
+.asx-logo{height:40px;width:auto;max-width:150px;object-fit:contain;background:#fff;border-radius:8px;padding:3px;margin-right:8px;vertical-align:middle;flex:none}
 .asx-fill{border-bottom:2px dashed currentColor;opacity:.85;font-style:italic;cursor:help;white-space:nowrap}
 .asx-exp{position:fixed;inset:0;z-index:100000;background:rgba(8,12,22,.92);display:none;align-items:center;justify-content:center;padding:24px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 .asx-exp.on{display:flex}
@@ -369,6 +370,20 @@ def render(tpl_html, key, cfg, niche, p, expires, generated):
 
     for a, b in cfg.get("monograms", {}).items():
         doc = doc.replace(a, b.replace("{I1}", html.escape(p["_i1"])).replace("{I2}", html.escape(p["_i2"])))
+
+    # real logo: swap the header logo's icon (svg / monogram) for the prospect's logo image
+    if p.get("logo_url") and re.match(r"https://", p["logo_url"]):
+        img = (f'<img class="asx-logo" src="{html.escape(p["logo_url"], quote=True)}" '
+               f'alt="{html.escape(p["name"], quote=True)} logo">')
+        bstart = doc.find("<body")
+        m = re.compile(r'<a\b[^>]*class="(?:logo|mark)"[^>]*>([\s\S]*?)</a>').search(doc, bstart)
+        if m:
+            inner = m.group(1)
+            new_inner, n = re.subn(r'<svg[\s\S]*?</svg>|<i>[\s\S]*?</i>|<span class="sq">[\s\S]*?</span>',
+                                   img, inner, count=1)
+            if not n:
+                new_inner = img + inner
+            doc = doc[:m.start(1)] + new_inner + doc[m.end(1):]
 
     # unused city / neighborhood slots: drop the smallest element holding them
     doc = re.sub(r"<(span|li|a|button|b|label|option)\b[^>]*>\s*\x00DROP\x00\s*</\1>", "", doc)
