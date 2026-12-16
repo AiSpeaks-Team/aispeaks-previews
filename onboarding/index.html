@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Client Onboarding | Ai Speaks</title>
+<style>
+  :root{
+    --navy:#0B1F3A; --navy-2:#132C50; --orange:#FF6B1A; --orange-dk:#E55A0C;
+    --ink:#0F172A; --muted:#5B6B82; --line:#D9E0EA; --bg:#F4F6FA; --ok:#0F9D58; --err:#C62828;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{background:var(--navy);color:#fff;padding:36px 20px 72px;text-align:center}
+  header .brand{font-weight:800;letter-spacing:.04em;font-size:15px;text-transform:uppercase;color:var(--orange)}
+  header h1{margin:10px 0 8px;font-size:clamp(26px,4vw,38px);line-height:1.15}
+  header p{margin:0 auto;max-width:620px;color:#C9D4E5;font-size:16px}
+  main{max-width:760px;margin:-48px auto 48px;padding:0 16px}
+  .card{background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(11,31,58,.10);padding:28px 24px;margin-bottom:18px}
+  .card h2{margin:0 0 4px;font-size:19px;color:var(--navy);display:flex;gap:10px;align-items:center}
+  .card h2 .n{background:var(--orange);color:#fff;border-radius:999px;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;flex:none}
+  .card .hint{margin:0 0 18px;color:var(--muted);font-size:14px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+  .full{grid-column:1/-1}
+  @media(max-width:620px){.grid{grid-template-columns:1fr}}
+  label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+  label .opt{font-weight:400;color:var(--muted)}
+  input[type=text],input[type=email],input[type=tel],input[type=url],select,textarea{
+    width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
+  textarea{min-height:88px;resize:vertical}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--orange);outline-offset:1px;border-color:var(--orange)}
+  .color-row{display:flex;gap:8px;align-items:center}
+  .color-row input[type=color]{width:46px;height:44px;padding:2px;border:1px solid var(--line);border-radius:10px;background:#fff;flex:none}
+  .field-err{color:var(--err);font-size:13px;margin-top:4px;display:none}
+  .invalid input,.invalid select,.invalid textarea{border-color:var(--err)}
+  .invalid .field-err{display:block}
+  .consent{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:#334155;margin-bottom:12px}
+  .consent input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:var(--orange)}
+  .consent a{color:var(--navy);font-weight:600}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  button{background:var(--orange);color:#fff;border:0;border-radius:999px;padding:15px 28px;font:700 16px system-ui,sans-serif;cursor:pointer;width:100%}
+  button:hover{background:var(--orange-dk)}
+  button:disabled{opacity:.6;cursor:wait}
+  #form-status{margin-top:12px;font-size:14px;text-align:center}
+  .form-error{color:var(--err)}
+  .success{text-align:center;padding:40px 24px}
+  .success .check{width:64px;height:64px;border-radius:999px;background:var(--ok);color:#fff;font-size:34px;display:inline-flex;align-items:center;justify-content:center}
+  .success h2{justify-content:center;font-size:24px;margin-top:16px}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 32px}
+  footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">Ai Speaks</div>
+  <h1>Welcome aboard. Let's build your system.</h1>
+  <p>About 10 minutes. Everything here goes straight to our build team, so we can set up your website, your AI receptionist and your automations without bugging you twice.</p>
+</header>
+
+<main>
+<form id="lead-form" novalidate>
+
+  <!-- 1. Contact -->
+  <section class="card">
+    <h2><span class="n">1</span>You and your business</h2>
+    <p class="hint">Who we're working with and how to reach you.</p>
+    <div class="grid">
+      <div><label for="first_name">First name</label><input type="text" id="first_name" name="first_name" autocomplete="given-name" required><div class="field-err">Required</div></div>
+      <div><label for="last_name">Last name</label><input type="text" id="last_name" name="last_name" autocomplete="family-name" required><div class="field-err">Required</div></div>
+      <div><label for="email">Your email</label><input type="email" id="email" name="email" autocomplete="email" required><div class="field-err">Enter a valid email</div></div>
+      <div><label for="phone">Your mobile</label><input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="(281) 555-0123" required><div class="field-err">Enter a 10-digit US number</div></div>
+      <div><label for="business_name">Business name <span class="opt">(as customers know it)</span></label><input type="text" id="business_name" name="business_name" required><div class="field-err">Required</div></div>
+      <div><label for="legal_business_name">Legal business name <span class="opt">(if different)</span></label><input type="text" id="legal_business_name" name="legal_business_name"></div>
+      <div><label for="business_phone">Business phone customers call</label><input type="tel" id="business_phone" name="business_phone" placeholder="(281) 555-0100" required><div class="field-err">Enter a 10-digit US number</div></div>
+      <div><label for="business_email">Business email <span class="opt">(optional)</span></label><input type="email" id="business_email" name="business_email"><div class="field-err">Enter a valid email</div></div>
+      <div class="full"><label for="address1">Business street address</label><input type="text" id="address1" name="address1" autocomplete="street-address"></div>
+      <div><label for="city">City</label><input type="text" id="city" name="city" autocomplete="address-level2"></div>
+      <div class="grid" style="gap:14px 12px">
+        <div><label for="state">State</label><input type="text" id="state" name="state" value="TX" autocomplete="address-level1"></div>
+        <div><label for="postal_code">ZIP</label><input type="text" id="postal_code" name="postal_code" inputmode="numeric" autocomplete="postal-code"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Business details -->
+  <section class="card">
+    <h2><span class="n">2</span>What you do and where</h2>
+    <p class="hint">This becomes your website copy and what your AI receptionist knows.</p>
+    <div class="grid">
+      <div><label for="year_founded">Year founded</label><input type="text" id="year_founded" name="year_founded" inputmode="numeric" placeholder="2009"></div>
+      <div><label for="license_number">License number <span class="opt">(if licensed)</span></label><input type="text" id="license_number" name="license_number" placeholder="M-12345"></div>
+      <div class="full"><label for="services_offered">Every service you offer</label><textarea id="services_offered" name="services_offered" placeholder="Drain cleaning, water heaters, slab leaks, repiping..." required></textarea><div class="field-err">Required</div></div>
+      <div class="full"><label for="top_services_to_promote">Top 3 services you want more of</label><input type="text" id="top_services_to_promote" name="top_services_to_promote" placeholder="Water heaters, repipes, sewer lines"></div>
+      <div class="full"><label for="service_area_cities">Cities and neighborhoods you serve</label><textarea id="service_area_cities" name="service_area_cities" placeholder="Katy, Cypress, Fulshear, Richmond..." required></textarea><div class="field-err">Required</div></div>
+      <div class="full"><label for="business_hours">Business hours</label><input type="text" id="business_hours" name="business_hours" placeholder="Mon–Fri 7am–6pm, Sat 8am–2pm" required><div class="field-err">Required</div></div>
+      <div>
+        <label for="offers_247_emergency">Do you take 24/7 emergency calls?</label>
+        <select id="offers_247_emergency" name="offers_247_emergency" required>
+          <option value="">Choose one</option><option>Yes</option><option>No</option>
+        </select><div class="field-err">Choose one</div>
+      </div>
+      <div>
+        <label for="bilingual_service_needed">Need Spanish-speaking support?</label>
+        <select id="bilingual_service_needed" name="bilingual_service_needed">
+          <option value="">Choose one</option><option>Yes</option><option>No</option>
+        </select>
+      </div>
+      <div class="full"><label for="after_hours_policy">What should happen with after-hours calls?</label><textarea id="after_hours_policy" name="after_hours_policy" placeholder="Book next morning unless it's flooding, then text my on-call tech..."></textarea></div>
+      <div>
+        <label for="business_team_size">Team size</label>
+        <select id="business_team_size" name="business_team_size">
+          <option value="">Choose one</option><option>Just me</option><option>2–5</option><option>6–20</option><option>20+</option>
+        </select>
+      </div>
+      <div>
+        <label for="business_timezone">Time zone</label>
+        <select id="business_timezone" name="business_timezone">
+          <option>Central</option><option>Eastern</option><option>Mountain</option><option>Pacific</option><option>Arizona</option><option>Alaska</option><option>Hawaii</option>
+        </select>
+      </div>
+      <div class="full"><label for="business_tagline">A line that sums you up <span class="opt">(optional)</span></label><input type="text" id="business_tagline" name="business_tagline" placeholder="Honest plumbing, on time, every time"></div>
+    </div>
+  </section>
+
+  <!-- 3. Brand -->
+  <section class="card">
+    <h2><span class="n">3</span>Your brand and online presence</h2>
+    <p class="hint">Links are fine. Skip anything you don't have yet.</p>
+    <div class="grid">
+      <div class="full"><label for="website_url">Current website <span class="opt">(if any)</span></label><input type="url" id="website_url" name="website_url" placeholder="https://"><div class="field-err">Use a full link starting with https://</div></div>
+      <div class="full"><label for="google_business_profile_url">Google Business Profile link</label><input type="url" id="google_business_profile_url" name="google_business_profile_url" placeholder="https://maps.google.com/..."><div class="field-err">Use a full link starting with https://</div></div>
+      <div><label for="facebook_page_url">Facebook page</label><input type="url" id="facebook_page_url" name="facebook_page_url" placeholder="https://facebook.com/..."><div class="field-err">Use a full link starting with https://</div></div>
+      <div><label for="instagram_url">Instagram</label><input type="url" id="instagram_url" name="instagram_url" placeholder="https://instagram.com/..."><div class="field-err">Use a full link starting with https://</div></div>
+      <div>
+        <label for="brand_primary_color">Main brand color</label>
+        <div class="color-row"><input type="color" id="primary_picker" value="#0B1F3A" aria-label="Pick main color"><input type="text" id="brand_primary_color" name="brand_primary_color" placeholder="#0B1F3A or 'navy blue'"></div>
+      </div>
+      <div>
+        <label for="brand_accent_color">Accent color</label>
+        <div class="color-row"><input type="color" id="accent_picker" value="#FF6B1A" aria-label="Pick accent color"><input type="text" id="brand_accent_color" name="brand_accent_color" placeholder="#FF6B1A or 'orange'"></div>
+      </div>
+      <div class="full"><label for="logo_url">Link to your logo <span class="opt">(image link, if you have one)</span></label><input type="url" id="logo_url" name="logo_url" placeholder="https://..."><div class="field-err">Use a full link starting with https://</div></div>
+      <div class="full">
+        <label for="brand_assets_folder_link">Shared folder with your files</label>
+        <input type="url" id="brand_assets_folder_link" name="brand_assets_folder_link" placeholder="Google Drive or Dropbox folder link">
+        <p class="hint" style="margin:6px 0 0">Drop in your logo, team/truck/job photos, any call recordings, scripts or FAQs. Set sharing to "anyone with the link can view."</p>
+        <div class="field-err">Use a full link starting with https://</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Calls -->
+  <section class="card">
+    <h2><span class="n">4</span>How your calls work today</h2>
+    <p class="hint">So your AI receptionist hands off the right way.</p>
+    <div class="grid">
+      <div class="full"><label for="how_calls_are_answered">Who answers your calls right now?</label><input type="text" id="how_calls_are_answered" name="how_calls_are_answered" placeholder="Me from the truck, my wife in the office, voicemail after 5..."></div>
+      <div><label for="handoff_notification_phone">Text new jobs and urgent calls to</label><input type="tel" id="handoff_notification_phone" name="handoff_notification_phone" placeholder="Mobile number"><div class="field-err">Enter a 10-digit US number</div></div>
+      <div><label for="handoff_notification_email">Email new jobs to</label><input type="email" id="handoff_notification_email" name="handoff_notification_email"><div class="field-err">Enter a valid email</div></div>
+      <div class="full"><label for="current_software">Software you use now <span class="opt">(optional)</span></label><input type="text" id="current_software" name="current_software" placeholder="Housecall Pro, Jobber, QuickBooks, none..."></div>
+    </div>
+  </section>
+
+  <!-- Consent + submit -->
+  <section class="card">
+    <label class="consent" id="consent_sms_wrap">
+      <input type="checkbox" id="consent_sms" name="consent_sms">
+      <span>I agree to receive text messages from Duplicity AI dba Ai Speaks at the number provided about my account, setup and services. Message and data rates may apply. Message frequency varies. Reply STOP to opt out or HELP for help.</span>
+    </label>
+    <label class="consent" id="consent_privacy_wrap">
+      <input type="checkbox" id="consent_privacy" name="consent_privacy">
+      <span>I agree to the <a href="https://aispeaks.io/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="https://aispeaks.io/website-terms-of-use" target="_blank" rel="noopener">Terms of Service</a>.</span>
+    </label>
+    <div class="field-err" id="consent-err">Please check both boxes to continue.</div>
+
+    <div class="hp" aria-hidden="true">
+      <label for="fax_number">Fax number</label>
+      <input type="text" id="fax_number" name="fax_number" tabindex="-1" autocomplete="off">
+    </div>
+
+    <button type="submit" id="submit-btn">Send it to the build team</button>
+    <div id="form-status" role="status" aria-live="polite"></div>
+  </section>
+</form>
+
+<section class="card success" id="success" hidden>
+  <div class="check">✓</div>
+  <h2>Got it. We're building.</h2>
+  <p>Your info is with the Ai Speaks build team. Alfred or Adam will reach out within one business day with next steps.</p>
+  <p class="hint">Questions? Call or text <a href="tel:+12818005080">(281) 800-5080</a>.</p>
+</section>
+</main>
+
+<footer>
+  Ai Speaks · 5900 Balcones Dr. #100, Austin, TX 78731 · <a href="tel:+12818005080">(281) 800-5080</a>
+</footer>
+
+<script>
+(function () {
+  // GHL Inbound Webhook for workflow "[CoWork] Client Onboarding Intake (web page)"
+  var WEBHOOK_URL = 'https://services.leadconnectorhq.com/hooks/KD3tDIseBZEDisAbrLRN/webhook-trigger/4664370f-e513-582c-beff-d6f24bc82e01';
+
+  var form = document.getElementById('lead-form');
+  var btn = document.getElementById('submit-btn');
+  var status = document.getElementById('form-status');
+
+  // Color pickers mirror into the text fields
+  [['primary_picker','brand_primary_color'],['accent_picker','brand_accent_color']].forEach(function (p) {
+    var picker = document.getElementById(p[0]), text = document.getElementById(p[1]);
+    picker.addEventListener('input', function () { text.value = picker.value.toUpperCase(); });
+  });
+
+  function toE164(v) {
+    var d = String(v || '').replace(/\D/g, '');
+    if (d.length === 10) return '+1' + d;
+    if (d.length === 11 && d.charAt(0) === '1') return '+' + d;
+    return '';
+  }
+  function isEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+  function isUrl(v) { return /^https?:\/\/\S+\.\S+/i.test(v); }
+
+  function mark(el, bad) {
+    var wrap = el.closest('div');
+    if (wrap) wrap.classList.toggle('invalid', bad);
+    return !bad;
+  }
+
+  function validate() {
+    var ok = true, first = null;
+    form.querySelectorAll('input, select, textarea').forEach(function (el) {
+      if (el.type === 'checkbox' || el.type === 'color' || el.name === 'fax_number' || !el.name) return;
+      var v = el.value.trim(), bad = false;
+      if (el.required && !v) bad = true;
+      else if (v && el.type === 'email') bad = !isEmail(v);
+      else if (v && el.type === 'tel') bad = !toE164(v);
+      else if (v && el.type === 'url') bad = !isUrl(v);
+      if (!mark(el, bad)) { ok = false; if (!first) first = el; }
+    });
+    var consentOk = document.getElementById('consent_sms').checked && document.getElementById('consent_privacy').checked;
+    document.getElementById('consent-err').style.display = consentOk ? 'none' : 'block';
+    if (!consentOk) { ok = false; if (!first) first = document.getElementById('consent_sms'); }
+    if (first) first.focus();
+    return ok;
+  }
+
+  function params() {
+    var q = new URLSearchParams(window.location.search), out = {};
+    ['utm_source','utm_medium','utm_campaign','utm_term','utm_content'].forEach(function (k) { out[k] = q.get(k) || ''; });
+    return out;
+  }
+
+  function collectPayload() {
+    var data = {};
+    form.querySelectorAll('input, select, textarea').forEach(function (el) {
+      if (!el.name || el.type === 'checkbox' || el.type === 'color' || el.name === 'fax_number') return;
+      data[el.name] = el.value.trim();
+    });
+    data.phone = toE164(data.phone);
+    data.business_phone = toE164(data.business_phone);
+    data.handoff_notification_phone = data.handoff_notification_phone ? toE164(data.handoff_notification_phone) : '';
+    data.consent_sms = document.getElementById('consent_sms').checked;
+    data.consent_privacy = document.getElementById('consent_privacy').checked;
+    var p = params();
+    Object.keys(p).forEach(function (k) { data[k] = p[k]; });
+    data.source_page = window.location.pathname;
+    data.referrer = document.referrer || '';
+    data.submitted_at = new Date().toISOString();
+    data.form_name = 'client-onboarding-v1';
+    return data;
+  }
+
+  function showSuccess() {
+    form.hidden = true;
+    document.getElementById('success').hidden = false;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    status.textContent = ''; status.className = '';
+    if (document.getElementById('fax_number').value) { showSuccess(); return; } // honeypot
+    if (!validate()) { status.textContent = 'A few fields need attention.'; status.className = 'form-error'; return; }
+
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+    try {
+      var res = await fetch(WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(collectPayload())
+      });
+      if (!res.ok) throw new Error(res.status);
+      showSuccess();
+    } catch (err) {
+      btn.disabled = false;
+      btn.textContent = 'Send it to the build team';
+      status.textContent = 'Something went wrong. Please call or text us at (281) 800-5080.';
+      status.className = 'form-error';
+    }
+  });
+})();
+</script>
+</body>
+</html>
