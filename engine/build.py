@@ -238,6 +238,12 @@ def build_jsonld(p, schema_type):
         data["foundingDate"] = str(p["year_founded"])
     if p.get("hours_schema"):
         data["openingHours"] = p["hours_schema"]
+    if p.get("services"):
+        data["hasOfferCatalog"] = {"@type": "OfferCatalog", "name": "Services",
+                                   "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": sv}}
+                                                       for sv in p["services"][:12]]}
+    if p.get("logo_url", "").startswith("https://"):
+        data["logo"] = p["logo_url"]
     return json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
 
 
@@ -391,6 +397,93 @@ def apply_copy(tpl_html, key, p, cfg):
     return tpl_html
 
 
+
+SERVICE_NAMES = [("water heater", "Water heater repair and replacement"), ("drain", "Drain cleaning"),
+                 ("leak", "Leak detection and repair"), ("sewer", "Sewer line repair"), ("repip", "Repiping"),
+                 ("toilet", "Toilet and fixture repair"), ("gas line", "Gas line service"), ("tankless", "Tankless water heaters"),
+                 ("backflow", "Backflow testing"), ("water softener", "Water softeners and filtration")]
+CHIP_LABELS = ("owner name", "year founded", "license #", "your price", "warranty term", "your #", "rating")
+
+
+def _clean_text(h):
+    t = re.sub(r"<[^>]+>", " ", h)
+    t = html.unescape(re.sub(r"\s+", " ", t)).strip()
+    return t
+
+
+def _faq_ok(q, a):
+    if not q or not a or "?" not in q:
+        return False
+    low = a.lower()
+    return "[" not in a and not any(c in low for c in CHIP_LABELS)
+
+
+def extract_faqs(doc):
+    """Visible Q&As in the built page: <details>, .fq h3/p pairs, and JS F=[[q,a],...] arrays."""
+    out = []
+    for q, a in re.findall(r"<details[^>]*>\s*<summary[^>]*>([\s\S]*?)</summary>([\s\S]*?)</details>", doc):
+        out.append((_clean_text(q), _clean_text(a), "html"))
+    for blk in re.findall(r'<div class="fq">([\s\S]*?)</section>', doc):
+        for q, a in re.findall(r"<h3>([\s\S]*?)</h3>\s*<p>([\s\S]*?)</p>", blk):
+            out.append((_clean_text(q), _clean_text(a), "html"))
+    m = re.search(r"const F=(\[\[[\s\S]*?\]\]);", doc)
+    if m:
+        try:
+            arr = json.loads(m.group(1).replace("\\'", "\u2019").replace("'", '"'))
+            for q, a in arr:
+                out.append((_clean_text(q), _clean_text(a), "js"))
+        except Exception:
+            pass
+    seen, res = set(), []
+    for q, a, src in out:
+        if q not in seen:
+            seen.add(q)
+            res.append((q, a, src))
+    return res
+
+
+def prerender_js_faqs(doc):
+    """FAQs drawn only by JavaScript are invisible to most crawlers: write the same markup into the page."""
+    m = re.search(r"const F=(\[\[[\s\S]*?\]\]);", doc)
+    if not m:
+        return doc
+    try:
+        arr = json.loads(m.group(1).replace("\\'", "\u2019").replace("'", '"'))
+    except Exception:
+        return doc
+    if 'id="faqs"' in doc:
+        inner = "".join(f'<div class="q"><button>{q}</button><div>{a}</div></div>' for q, a in arr)
+        doc = doc.replace('id="faqs" style="text-align:left"></div>', f'id="faqs" style="text-align:left">{inner}</div>', 1)
+        doc = doc.replace('id="faqs"></div>', f'id="faqs">{inner}</div>', 1)
+    if '<div id="accs"></div>' in doc:
+        inner = "".join(f'<div class="acc"><button>{q}<i>+</i></button><div class="a"><div>{a}</div></div></div>' for q, a in arr)
+        doc = doc.replace('<div id="accs"></div>', f'<div id="accs">{inner}</div>', 1)
+    return doc
+
+
+def faq_jsonld(faqs):
+    items = [{"@type": "Question", "name": q,
+              "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a, _ in faqs if _faq_ok(q, a)]
+    if not items:
+        return ""
+    data = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": items}
+    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace("</", "<\\/") + "</script>"
+
+
+def meta_description(p, niche):
+    areas = [a for a in p["areas"] if a != p["city"]][:3]
+    where = p["city"] + (", " + ", ".join(areas) if areas else "")
+    pro = niche.get("ghl_fields", {}).get("niche_pro", "pro")
+    svc = ", ".join((p.get("services") or [])[:3])
+    d = f'{p["name"]}: local {pro} in {p["city"]}, {p["state"]} serving {where}.'
+    if svc:
+        d += f" {svc}."
+    if p.get("emergency_24_7"):
+        d += " Emergency service 24/7."
+    d += f' Call {p["_display_phone"]}.'
+    return d[:300]
+
+
 def render(tpl_html, key, cfg, niche, p, expires, generated):
     tpl_html = apply_copy(tpl_html, key, p, cfg)
     segs = SEG_RE.split(tpl_html)
@@ -519,6 +612,9 @@ def render(tpl_html, key, cfg, niche, p, expires, generated):
             ("We answer 24/7.", "Call us right away."),
             ("A real neighbor answers 24/7", "Call a real neighbor"),
             ('<span class="em">24/7</span>', ""),
+            (" any time for burst pipes, backups or a leaking water heater.",
+             " for burst pipes, backups or a leaking water heater."),
+            ("Do you handle emergencies?','Yes. Call", "Do you handle emergencies?','Call"),
             ("Yes. Our phone is answered 24/7 and an on-call plumber handles true emergencies like burst pipes and sewer backups.",
              "Call us and we will get you the right help fast. Ask about after-hours service."),
         ]:
@@ -541,7 +637,30 @@ def render(tpl_html, key, cfg, niche, p, expires, generated):
 
     # head additions
     colors = color_overrides(tpl_html, cfg, p)
+    doc = prerender_js_faqs(doc)
+    # services in structured data: the prospect's own list, else the services this page visibly names
+    if not p.get("services"):
+        vis = re.sub(r"<script[\s\S]*?</script>|<style[\s\S]*?</style>|<[^>]+>", " ", doc).lower()
+        named = [nm for kw, nm in SERVICE_NAMES if kw in vis]
+        if named:
+            def add_svc(m):
+                try:
+                    d = json.loads(m.group(1).replace("<\\/", "</"))
+                except Exception:
+                    return m.group(0)
+                d["hasOfferCatalog"] = {"@type": "OfferCatalog", "name": "Services", "itemListElement": [
+                    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": nm}} for nm in named]}
+                return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False).replace("</", "<\\/") + "</script>"
+            doc = re.sub(r'<script type="application/ld\+json">(\{"@context": "https://schema.org", "@type": "(?:Plumber|LocalBusiness)"[\s\S]*?)</script>',
+                         add_svc, doc, count=1)
+    desc = html.escape(meta_description(p, niche), quote=True)
+    doc = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{desc}">', doc, count=1)
+    if '<meta name="description"' not in doc:
+        doc = doc.replace("</title>", f'</title><meta name="description" content="{desc}">', 1)
+    canon = f'https://demo.aispeaks.io/{p["slug"]}/' + ("" if key == p["theme"] else f"{key}/")
     head_add = ('<meta name="robots" content="noindex,nofollow">'
+                f'<link rel="canonical" href="{canon}">'
+                + faq_jsonld(extract_faqs(doc)) +
                 f"<style>{PREVIEW_CSS}{colors}</style>")
     doc = doc.replace("</head>", head_add + "</head>", 1)
 
@@ -549,6 +668,37 @@ def render(tpl_html, key, cfg, niche, p, expires, generated):
     doc = re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + preview_bar(p, niche["templates"], key, expires), doc, count=1)
     doc = doc.replace("</body>", expired_box(p) + preview_script(expires) + open_ping_script(p["slug"], key) + "</body>", 1)
     return doc
+
+
+def write_launch_pack(base, p, niche):
+    """Files the client's LIVE site ships with (the demo itself stays noindex). Kept in <slug>/_launch/."""
+    d = os.path.join(base, "_launch")
+    os.makedirs(d, exist_ok=True)
+    site = (p.get("website") or "https://www.example-client-site.com").rstrip("/")
+    bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "PerplexityBot",
+            "Google-Extended", "Bingbot", "Googlebot", "Applebot"]
+    robots = "".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots) + "User-agent: *\nAllow: /\n\n" + f"Sitemap: {site}/sitemap.xml\n"
+    pages = ["/"] + list(p.get("site_pages") or [])
+    sm = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+          + "".join(f"  <url><loc>{html.escape(site + u)}</loc></url>\n" for u in pages) + "</urlset>\n")
+    pro = niche.get("ghl_fields", {}).get("niche_pro", "pro")
+    lines = [f"# {p['name']}", "", f"> Local {pro} in {p['city']}, {p['state']}.", "",
+             "## Facts", f"- Phone: {p['_display_phone']}",
+             f"- Service area: {', '.join([p['city']] + [a for a in p['areas'] if a != p['city']])}"]
+    if p.get("address"):
+        lines.append(f"- Address: {p['address']}, {p['city']}, {p['state']} {p.get('zip', '')}".rstrip())
+    if p.get("hours"):
+        lines.append(f"- Hours: {p['hours']}")
+    if p.get("emergency_24_7"):
+        lines.append("- Emergency service: 24/7")
+    if p.get("year_founded"):
+        lines.append(f"- In business since: {p['year_founded']}")
+    if p.get("services"):
+        lines += ["", "## Services"] + [f"- {sv}" for sv in p["services"]]
+    lines += ["", "## Pages"] + [f"- [{u.strip('/') or 'Home'}]({site}{u})" for u in pages]
+    for name, body in (("robots.txt", robots), ("sitemap.xml", sm), ("llms.txt", "\n".join(lines) + "\n")):
+        with open(os.path.join(d, name), "w") as fh:
+            fh.write(body)
 
 
 def main():
@@ -588,6 +738,8 @@ def main():
         demo_left = [n for n in (cfg["demo_full"], cfg["demo_short"], "555") if n in body]
         if left or demo_left:
             leftovers[key] = left + demo_left
+
+    write_launch_pack(base, p, niche)
 
     report = {
         "slug": p["slug"],
