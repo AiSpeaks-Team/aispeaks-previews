@@ -204,6 +204,13 @@ footer a{display:block;text-decoration:none;margin:4px 0}
 .asx-hm img,.asx-hm video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .asx-hm::after{content:"";position:absolute;inset:0;background:var(--asx-ov);opacity:var(--asx-op)}
 @media (prefers-reduced-motion:reduce){.asx-hm video{display:none}}
+.asx-photo{background-size:cover!important;background-position:center!important;color:transparent!important;border:0!important}
+.asx-photo>*:not(em):not(.smp):not(.play):not(b):not(small){display:none}
+.asx-map{padding:0!important;overflow:hidden;background:#dfe4ec!important}
+.asx-map iframe{width:100%;height:100%;min-height:inherit;border:0;display:block}
+.asx-vid{background-size:cover!important;background-position:center!important}
+.asx-tile{background-size:cover!important;background-position:center!important;color:#fff!important}
+.asx-tile h3,.asx-tile p{color:#fff!important}
 .asx-fill{border-bottom:2px dashed currentColor;opacity:.85;font-style:italic;cursor:help;white-space:nowrap}
 .asx-exp{position:fixed;inset:0;z-index:100000;background:rgba(8,12,22,.92);display:none;align-items:center;justify-content:center;padding:24px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 .asx-exp.on{display:flex}
@@ -291,7 +298,7 @@ footer a{display:block;text-decoration:none;margin:4px 0}
     <li><b>Water heater leaking?</b> Turn off its power or gas, then close the cold-water valve on top.</li>
    </ul>
   </div>
-  <div class="ph">[ Photo: tech pointing to a main shutoff valve ]</div>
+  <div class="ph asx-photo" style="background-image:url('https://files.leadconnectorhq.com/file/6b22d59a6d7ec56cae23ec10/aispeaks-plumbing-t2-search-schedule-hero.jpg')" role="img" aria-label="Sample job photo"></div>
  </div>
 </section>
 
@@ -325,7 +332,7 @@ footer a{display:block;text-decoration:none;margin:4px 0}
    <div class="zip"><input id="zip" inputmode="numeric" maxlength="5" placeholder="Enter your ZIP"><button class="btn btn-accent" id="zipbtn">Check</button></div>
    <div id="zipmsg" aria-live="polite"></div>
   </div>
-  <div class="ph">[ Service area map ]</div>
+  <div class="ph asx-map"><iframe title="Service area map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Katy%2C%20TX&amp;z=10&amp;output=embed"></iframe></div>
  </div>
 </section>
 

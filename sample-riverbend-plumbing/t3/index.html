@@ -188,6 +188,13 @@ footer a{display:block;text-decoration:none;margin:5px 0}
 .asx-hm img,.asx-hm video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .asx-hm::after{content:"";position:absolute;inset:0;background:var(--asx-ov);opacity:var(--asx-op)}
 @media (prefers-reduced-motion:reduce){.asx-hm video{display:none}}
+.asx-photo{background-size:cover!important;background-position:center!important;color:transparent!important;border:0!important}
+.asx-photo>*:not(em):not(.smp):not(.play):not(b):not(small){display:none}
+.asx-map{padding:0!important;overflow:hidden;background:#dfe4ec!important}
+.asx-map iframe{width:100%;height:100%;min-height:inherit;border:0;display:block}
+.asx-vid{background-size:cover!important;background-position:center!important}
+.asx-tile{background-size:cover!important;background-position:center!important;color:#fff!important}
+.asx-tile h3,.asx-tile p{color:#fff!important}
 .asx-fill{border-bottom:2px dashed currentColor;opacity:.85;font-style:italic;cursor:help;white-space:nowrap}
 .asx-exp{position:fixed;inset:0;z-index:100000;background:rgba(8,12,22,.92);display:none;align-items:center;justify-content:center;padding:24px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 .asx-exp.on{display:flex}
@@ -239,11 +246,11 @@ footer a{display:block;text-decoration:none;margin:5px 0}
 <section id="family" style="padding-top:20px">
  <div class="wrap">
   <div class="fam">
-   <div class="ph">[ Photo: the owner and family with the original truck ]</div>
+   <div class="ph asx-photo" style="background-image:url('https://files.leadconnectorhq.com/file/6b22d59a96391cdf192b0daf/aispeaks-plumbing-t4-problem-solver-hero.jpg')" role="img" aria-label="Sample job photo"></div>
    <div>
     <span class="eb">Our story</span>
     <h2>We live here too.</h2>
-    <p class="sub">[Founder's story in two or three sentences: who started the business, why, and what hasn't changed since. Mention a neighborhood, a school, a local team. Real details build trust.]</p>
+    <p class="sub">Riverbend Demo Plumbing is a local plumbing company serving Katy and nearby communities.</p>
     <p class="sub" style="margin-top:12px">When you call, you get a person who knows your street. When we show up, we're on time, we're careful, and we never sell you something you don't need.</p>
     <div class="sig"><span class="asx-fill" title="Confirmed with you on our call">owner name</span>, Owner</div>
    </div>
@@ -299,7 +306,7 @@ footer a{display:block;text-decoration:none;margin:5px 0}
    <p class="sub">If you're nearby and don't see your neighborhood, call anyway. We probably cover it.</p>
    <ul class="nb"><li>Cinco Ranch</li><li>Grand Lakes</li><li>Seven Meadows</li><li>Firethorne</li><li>Cross Creek Ranch</li><li>Elyson</li></ul>
   </div>
-  <div class="ph" style="min-height:320px">[ Map of service neighborhoods ]</div>
+  <div class="ph asx-map" style="min-height:320px"><iframe title="Service area map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Katy%2C%20TX&amp;z=10&amp;output=embed"></iframe></div>
  </div>
 </section>
 
@@ -308,9 +315,9 @@ footer a{display:block;text-decoration:none;margin:5px 0}
   <span class="eb">From the toolbox</span>
   <h2>Plumbing tips from our family to yours</h2>
   <div class="tips">
-   <article class="tip"><div class="ph">[ Blog photo ]</div><div class="t"><h3>5 signs your water heater is on its way out</h3><p>Rusty water, popping sounds and a tank over 10 years old.</p></div></article>
-   <article class="tip"><div class="ph">[ Blog photo ]</div><div class="t"><h3>Why we never recommend drain chemicals</h3><p>They can eat away at pipes and rarely fix the real clog.</p></div></article>
-   <article class="tip"><div class="ph">[ Blog photo ]</div><div class="t"><h3>Where's your main shutoff? Find it today.</h3><p>Sixty seconds now can save thousands later.</p></div></article>
+   <article class="tip"><div class="ph asx-photo" style="background-image:url('https://files.leadconnectorhq.com/file/6b22d59ae58ef61ceef54875/aispeaks-plumbing-t5-book-first-pro-hero.jpg')" role="img" aria-label="Sample job photo"></div><div class="t"><h3>5 signs your water heater is on its way out</h3><p>Rusty water, popping sounds and a tank over 10 years old.</p></div></article>
+   <article class="tip"><div class="ph asx-photo" style="background-image:url('https://files.leadconnectorhq.com/file/6b22d59a08b5b4cd19d3b949/aispeaks-plumbing-t6-hot-cold-hero.jpg')" role="img" aria-label="Sample job photo"></div><div class="t"><h3>Why we never recommend drain chemicals</h3><p>They can eat away at pipes and rarely fix the real clog.</p></div></article>
+   <article class="tip"><div class="ph asx-photo" style="background-image:url('https://files.leadconnectorhq.com/file/6b22d59e18af561da11581dc/aispeaks-plumbing-t7-photo-quote-hero.jpg')" role="img" aria-label="Sample job photo"></div><div class="t"><h3>Where's your main shutoff? Find it today.</h3><p>Sixty seconds now can save thousands later.</p></div></article>
   </div>
  </div>
 </section>

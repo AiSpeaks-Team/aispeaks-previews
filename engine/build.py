@@ -23,6 +23,7 @@ import html
 import json
 import os
 import re
+import urllib.parse
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -299,6 +300,13 @@ PREVIEW_CSS = """
 .asx-hm img,.asx-hm video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .asx-hm::after{content:"";position:absolute;inset:0;background:var(--asx-ov);opacity:var(--asx-op)}
 @media (prefers-reduced-motion:reduce){.asx-hm video{display:none}}
+.asx-photo{background-size:cover!important;background-position:center!important;color:transparent!important;border:0!important}
+.asx-photo>*:not(em):not(.smp):not(.play):not(b):not(small){display:none}
+.asx-map{padding:0!important;overflow:hidden;background:#dfe4ec!important}
+.asx-map iframe{width:100%;height:100%;min-height:inherit;border:0;display:block}
+.asx-vid{background-size:cover!important;background-position:center!important}
+.asx-tile{background-size:cover!important;background-position:center!important;color:#fff!important}
+.asx-tile h3,.asx-tile p{color:#fff!important}
 .asx-fill{border-bottom:2px dashed currentColor;opacity:.85;font-style:italic;cursor:help;white-space:nowrap}
 .asx-exp{position:fixed;inset:0;z-index:100000;background:rgba(8,12,22,.92);display:none;align-items:center;justify-content:center;padding:24px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 .asx-exp.on{display:flex}
@@ -429,6 +437,54 @@ def render(tpl_html, key, cfg, niche, p, expires, generated):
                      f'<img src="{img_u}" alt="" loading="eager">{vid}</div>')
             attrs = mh.group(2).replace('class="hero"', 'class="hero asx-hero"', 1)
             doc = doc[:mh.start()] + f"<{mh.group(1)}{attrs}>" + media + doc[mh.end():]
+
+    # section media: fill photo slots with the niche's own photo set (never this page's hero first),
+    # maps with a live map of the prospect's city, video-review slots and service tiles with photos
+    pool = [t.get("hero_media", {}).get("image") for t in niche["templates"].values() if t.get("hero_media", {}).get("image")]
+    own = (cfg.get("hero_media") or {}).get("image")
+    if pool:
+        if own in pool:
+            i = pool.index(own)
+            pool = pool[i + 1:] + pool[:i] + [own]
+        nxt = iter(pool * 4)
+        def bg(extra=""):
+            u = html.escape(next(nxt), quote=True)
+            return f"background-image:{extra}url('{u}')"
+        bstart = doc.find("<body")
+        head, body = doc[:bstart], doc[bstart:]
+        city_q = urllib.parse.quote(f'{p["city"]}, {p["state"]}')
+        def ph(m):
+            tag, attrs, inner = m.group(1), m.group(2), m.group(3)
+            txt = re.sub(r"<[^>]+>", "", inner)
+            if not re.search(r"\[\s*(Photo|Blog photo|Before|Service area map|Map)", txt, re.I):
+                return m.group(0)
+            if re.search(r"map", txt, re.I):
+                frame = (f'<iframe title="Service area map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" '
+                         f'src="https://maps.google.com/maps?q={city_q}&amp;z=10&amp;output=embed"></iframe>')
+                attrs2 = re.sub(r'class="([^"]*)"', r'class="\1 asx-map"', attrs, 1)
+                return f"<{tag}{attrs2}>{frame}</{tag}>"
+            inner2 = re.sub(r"\[\s*(Photo|Blog photo|Before)[^\]]*\]", "", inner)
+            attrs2 = re.sub(r'class="([^"]*)"', r'class="\1 asx-photo"', attrs, 1)
+            st = bg()
+            if 'style="' in attrs2:
+                attrs2 = attrs2.replace('style="', f'style="{st};', 1)
+            else:
+                attrs2 += f' style="{st}"'
+            return f'<{tag}{attrs2} role="img" aria-label="Sample job photo">{inner2}</{tag}>'
+        body = re.sub(r'<(div)\b([^>]*\bclass="(?:ph|ba)"[^>]*)>([\s\S]*?)</div>', ph, body)
+        def vid(m):
+            n = m.group(2)
+            return (f'<div class="vid asx-vid" style="{bg("linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.75)),")}">'
+                    + m.group(1).replace(f"“Video review #{n}”", "Your customer’s video review"))
+        body = re.sub(r'<div class="vid">((?:(?!</div>)[\s\S])*?“Video review #(\d)”)', vid, body)
+        body = re.sub(r'<a class="bx( big| wide)?"',
+                      lambda m: f'<a class="bx{m.group(1) or ""} asx-tile" style="{bg("linear-gradient(180deg,rgba(15,23,32,.25),rgba(15,23,32,.82)),")}"', body)
+        doc = head + body
+
+    # long-form placeholders containing apostrophes (missed by TOKEN_RE)
+    about = html.escape(p.get("about") or
+                        f'{p["name"]} is a local plumbing company serving {p["city"]} and nearby communities.')
+    doc = re.sub(r"\[(?:Company story|Founder(?:'|&#x27;|&#39;)s story)[^\]<]*\]", about, doc)
 
     # unused city / neighborhood slots: drop the smallest element holding them
     doc = re.sub(r"<(span|li|a|button|b|label|option)\b[^>]*>\s*\x00DROP\x00\s*</\1>", "", doc)

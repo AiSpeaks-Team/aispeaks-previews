@@ -199,6 +199,13 @@ footer a:hover{color:var(--brand)}
 .asx-hm img,.asx-hm video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .asx-hm::after{content:"";position:absolute;inset:0;background:var(--asx-ov);opacity:var(--asx-op)}
 @media (prefers-reduced-motion:reduce){.asx-hm video{display:none}}
+.asx-photo{background-size:cover!important;background-position:center!important;color:transparent!important;border:0!important}
+.asx-photo>*:not(em):not(.smp):not(.play):not(b):not(small){display:none}
+.asx-map{padding:0!important;overflow:hidden;background:#dfe4ec!important}
+.asx-map iframe{width:100%;height:100%;min-height:inherit;border:0;display:block}
+.asx-vid{background-size:cover!important;background-position:center!important}
+.asx-tile{background-size:cover!important;background-position:center!important;color:#fff!important}
+.asx-tile h3,.asx-tile p{color:#fff!important}
 .asx-fill{border-bottom:2px dashed currentColor;opacity:.85;font-style:italic;cursor:help;white-space:nowrap}
 .asx-exp{position:fixed;inset:0;z-index:100000;background:rgba(8,12,22,.92);display:none;align-items:center;justify-content:center;padding:24px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 .asx-exp.on{display:flex}
@@ -317,11 +324,11 @@ footer a:hover{color:var(--brand)}
 
 <section id="about">
  <div class="wrap ab">
-  <div class="ph">[ Photo: your team in front of your trucks ]</div>
+  <div class="ph asx-photo" style="background-image:url('https://files.leadconnectorhq.com/file/6b22d59a08b5b4cd19d3b93d/aispeaks-plumbing-t3-hometown-hero.jpg')" role="img" aria-label="Sample job photo"></div>
   <div>
    <div class="kicker">About us</div>
    <h2>Local plumbers who treat your home like their own</h2>
-   <p class="sub">[Company story: who founded it, how long you've served the area, what you promise every customer. Two or three sentences.]</p>
+   <p class="sub">Riverbend Demo Plumbing is a local plumbing company serving Katy and nearby communities.</p>
    <div class="badges">
     <div>Licensed &amp; Insured<small>Lic. #<span class="asx-fill" title="Confirmed with you on our call">license #</span></small></div>
     <div>Background-Checked<small>Every technician</small></div>

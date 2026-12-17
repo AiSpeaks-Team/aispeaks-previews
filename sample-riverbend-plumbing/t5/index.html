@@ -207,6 +207,13 @@ footer a{display:block;text-decoration:none;margin:5px 0}
 .asx-hm img,.asx-hm video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .asx-hm::after{content:"";position:absolute;inset:0;background:var(--asx-ov);opacity:var(--asx-op)}
 @media (prefers-reduced-motion:reduce){.asx-hm video{display:none}}
+.asx-photo{background-size:cover!important;background-position:center!important;color:transparent!important;border:0!important}
+.asx-photo>*:not(em):not(.smp):not(.play):not(b):not(small){display:none}
+.asx-map{padding:0!important;overflow:hidden;background:#dfe4ec!important}
+.asx-map iframe{width:100%;height:100%;min-height:inherit;border:0;display:block}
+.asx-vid{background-size:cover!important;background-position:center!important}
+.asx-tile{background-size:cover!important;background-position:center!important;color:#fff!important}
+.asx-tile h3,.asx-tile p{color:#fff!important}
 .asx-fill{border-bottom:2px dashed currentColor;opacity:.85;font-style:italic;cursor:help;white-space:nowrap}
 .asx-exp{position:fixed;inset:0;z-index:100000;background:rgba(8,12,22,.92);display:none;align-items:center;justify-content:center;padding:24px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 .asx-exp.on{display:flex}
@@ -297,7 +304,7 @@ footer a{display:block;text-decoration:none;margin:5px 0}
    <div class="h2"><div><div class="k">Commercial</div><h2>Built for businesses that can't close</h2></div></div>
    <div class="com">
     <div class="cc"><h3>Who we serve</h3><p class="sub">Restaurants, property managers, offices, retail, schools and multi-family.</p><ul><li>Backflow testing</li><li>Grease traps</li><li>Hydro jetting</li><li>Commercial water heaters</li><li>Preventive maintenance</li><li>After-hours service</li><li>Tenant work orders</li><li>Code compliance</li></ul><br><a class="btn btn-k" href="#book" onclick="setMode('com')">Request Commercial Service</a></div>
-    <div class="ph">[ Photo: tech on a commercial job site ]</div>
+    <div class="ph asx-photo" style="background-image:url('https://files.leadconnectorhq.com/file/6b22d59a08b5b4cd19d3b949/aispeaks-plumbing-t6-hot-cold-hero.jpg')" role="img" aria-label="Sample job photo"></div>
    </div>
   </section>
 
