@@ -325,5 +325,17 @@
     "no_emergency_service": "If Offers 24/7 Emergency = No, rewrite 24/7 lines with the prospect copy map (the AI line answering 24/7 stays true with Ai Speaks)."
   },
   "section_media_folder": "AiSpeaks-Plumbing-Sections",
-  "section_media_urls": {}
+  "section_media_urls": {},
+  "ghl_fields": {
+    "niche_key": "plumbing",
+    "niche_name": "plumbing",
+    "niche_pro": "plumber",
+    "niche_pro_plural": "plumbers",
+    "niche_customer": "homeowner",
+    "niche_job_example": "under a sink",
+    "niche_urgent_example": "a pipe bursts at 2 a.m.",
+    "niche_top_jobs": "water heaters and repipes",
+    "niche_small_jobs": "clogged sinks",
+    "niche_pro_search": "a plumber near you"
+  }
 }

@@ -346,6 +346,24 @@ def expired_box(p):
     )
 
 
+# Demo-opened ping: tells GHL ("[CoWork] Demo Opened -> Engaged", workflow 4a24f9fd) that a prospect
+# opened their demo. Sends only the page slug, which template and a timestamp: no personal data,
+# no cookies. Once per browser per demo. Empty URL = switched off.
+OPEN_PING_URL = "https://services.leadconnectorhq.com/hooks/KD3tDIseBZEDisAbrLRN/webhook-trigger/7d3e9a52-4b1f-5c8e-9a61-2f0b7c4d8e15"
+
+
+def open_ping_script(slug, key):
+    if not OPEN_PING_URL or re.match(r"(sample|test)-", slug):
+        return ""
+    return (
+        "<script>(function(){try{var U=" + json.dumps(OPEN_PING_URL) + ",S=" + json.dumps(slug) + ",K='asx-opened-'+S;"
+        "if(!U||/[?&]noping\\b/.test(location.search)||localStorage.getItem(K))return;localStorage.setItem(K,'1');"
+        "fetch(U,{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,"
+        "body:JSON.stringify({slug:S,page:" + json.dumps(key) + ",opened_at:new Date().toISOString()})}).catch(function(){})"
+        "}catch(e){}})();</script>"
+    )
+
+
 def preview_script(expires):
     # expiry at 11:59 pm Central on the last day
     iso = expires.strftime("%Y-%m-%d") + "T23:59:59-06:00"
@@ -465,10 +483,10 @@ def render(tpl_html, key, cfg, niche, p, expires, generated):
             if re.search(r"map", txt, re.I):
                 frame = (f'<iframe title="Service area map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" '
                          f'src="https://maps.google.com/maps?q={city_q}&amp;z=10&amp;output=embed"></iframe>')
-                attrs2 = re.sub(r'class="([^"]*)"', r'class="\1 asx-map"', attrs, 1)
+                attrs2 = re.sub(r'class="([^"]*)"', r'class="\1 asx-map"', attrs, count=1)
                 return f"<{tag}{attrs2}>{frame}</{tag}>"
             inner2 = re.sub(r"\[\s*(Photo|Blog photo|Before)[^\]]*\]", "", inner)
-            attrs2 = re.sub(r'class="([^"]*)"', r'class="\1 asx-photo"', attrs, 1)
+            attrs2 = re.sub(r'class="([^"]*)"', r'class="\1 asx-photo"', attrs, count=1)
             st = bg()
             if 'style="' in attrs2:
                 attrs2 = attrs2.replace('style="', f'style="{st};', 1)
@@ -513,7 +531,7 @@ def render(tpl_html, key, cfg, niche, p, expires, generated):
 
     # body additions
     doc = re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + preview_bar(p, niche["templates"], key, expires), doc, count=1)
-    doc = doc.replace("</body>", expired_box(p) + preview_script(expires) + "</body>", 1)
+    doc = doc.replace("</body>", expired_box(p) + preview_script(expires) + open_ping_script(p["slug"], key) + "</body>", 1)
     return doc
 
 
