@@ -1,0 +1,30 @@
+# Lanco Plumbing
+
+> Local plumber in Dickinson, TX.
+
+## Facts
+- Phone: (281) 337-3703
+- Service area: Dickinson
+- Address: 3624 Highway 3, Dickinson, TX 77539
+- Hours: Mon–Fri 8am–5pm
+
+## Pages
+- [Home](http://www.lancoplumbinginc.com/)
+- [services](http://www.lancoplumbinginc.com/services/)
+- [services/water-heaters](http://www.lancoplumbinginc.com/services/water-heaters/)
+- [services/drain-cleaning](http://www.lancoplumbinginc.com/services/drain-cleaning/)
+- [services/leak-detection](http://www.lancoplumbinginc.com/services/leak-detection/)
+- [services/emergency-plumbing](http://www.lancoplumbinginc.com/services/emergency-plumbing/)
+- [services/toilets-fixtures](http://www.lancoplumbinginc.com/services/toilets-fixtures/)
+- [services/sewer-repiping](http://www.lancoplumbinginc.com/services/sewer-repiping/)
+- [services/gas-lines](http://www.lancoplumbinginc.com/services/gas-lines/)
+- [services/water-quality](http://www.lancoplumbinginc.com/services/water-quality/)
+- [areas](http://www.lancoplumbinginc.com/areas/)
+- [areas/dickinson](http://www.lancoplumbinginc.com/areas/dickinson/)
+- [about](http://www.lancoplumbinginc.com/about/)
+- [faq](http://www.lancoplumbinginc.com/faq/)
+- [blog](http://www.lancoplumbinginc.com/blog/)
+- [blog/find-your-main-water-shutoff](http://www.lancoplumbinginc.com/blog/find-your-main-water-shutoff/)
+- [blog/signs-your-water-heater-needs-attention](http://www.lancoplumbinginc.com/blog/signs-your-water-heater-needs-attention/)
+- [blog/what-to-do-when-a-drain-backs-up](http://www.lancoplumbinginc.com/blog/what-to-do-when-a-drain-backs-up/)
+- [contact](http://www.lancoplumbinginc.com/contact/)

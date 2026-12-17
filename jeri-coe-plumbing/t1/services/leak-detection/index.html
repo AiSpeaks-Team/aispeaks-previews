@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leak Detection &amp; Repair in Tomball, TX | Jeri Coe Plumbing</title>
+<meta name="description" content="Jeri Coe Plumbing finds and fixes hidden leaks in walls, ceilings, yards and slabs in Tomball, TX and nearby. A water bill that jumps for no reason, a meter that keeps spinning with everything off, or a warm spot on the floor are signs of a hidden leak. Call (713) 890-2684.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{--brand:#0B1F3A;--brand2:#14305A;--accent:#FF6B1A;--accent-d:#E0560B;--ink:#0E1726;--muted:#5B6B82;--bg:#F3F5F9;--card:#fff;--line:#E0E6EE;--ok:#15803D;--warn:#B45309;--bad:#B91C1C}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;padding-bottom:70px}
+h1,h2,h3{font-family:"Barlow Condensed",sans-serif;line-height:1.05;letter-spacing:.2px}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;border-radius:10px;padding:14px 20px;text-decoration:none;border:0;cursor:pointer;font-size:16px;font-family:inherit}
+.btn-accent{background:var(--accent);color:#fff}.btn-accent:hover{background:var(--accent-d)}
+.btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5)}
+.btn-dark{background:var(--brand);color:#fff}
+/* alert + header */
+.alert{background:var(--accent);color:#fff;font-size:14px;font-weight:600;text-align:center;padding:8px 12px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#fff;margin-right:8px;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.25}}
+header{background:var(--brand);color:#fff;position:sticky;top:0;z-index:40;border-bottom:1px solid rgba(255,255,255,.08)}
+.hbar{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Barlow Condensed";font-size:26px;font-weight:800;text-decoration:none;letter-spacing:.5px}
+.logo small{display:block;font-family:Inter;font-size:10px;font-weight:600;letter-spacing:2px;opacity:.7}
+nav.main{display:flex;gap:22px;font-weight:600;font-size:15px}
+nav.main a{text-decoration:none;opacity:.85}nav.main a:hover{opacity:1;color:var(--accent)}
+.hcta{display:flex;gap:10px}
+.hcta .btn{padding:11px 16px;font-size:15px}
+@media(max-width:900px){nav.main,.hcta .hide-m{display:none}}
+@media(max-width:480px){.hcta .btn{font-size:13px;padding:10px 12px;white-space:nowrap}.logo{font-size:22px}}
+/* hero */
+.hero{background:radial-gradient(1200px 500px at 85% -10%,#1d457d 0,transparent 60%),var(--brand);color:#fff;padding:46px 0 56px}
+.hero h1{font-size:clamp(40px,6vw,68px);font-weight:800;text-transform:uppercase}
+.hero h1 span{color:var(--accent)}
+.hero p.lead{font-size:18px;opacity:.85;max-width:620px;margin:12px 0 26px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:760px){.tiles{grid-template-columns:repeat(2,1fr)}}
+.tile{background:var(--brand2);border:2px solid rgba(255,255,255,.1);border-radius:14px;padding:18px 14px;color:#fff;text-align:left;cursor:pointer;font-family:inherit;transition:.15s}
+.tile:hover,.tile.on{border-color:var(--accent);transform:translateY(-2px)}
+.tile svg{width:30px;height:30px;stroke:var(--accent);fill:none;stroke-width:2;margin-bottom:8px}
+.tile b{display:block;font-size:16px}.tile span{font-size:13px;opacity:.7}
+.triage{display:none;margin-top:18px;background:#fff;color:var(--ink);border-radius:16px;padding:24px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.triage.show{display:grid;grid-template-columns:1.3fr 1fr;gap:24px}
+@media(max-width:760px){.triage.show{grid-template-columns:1fr}}
+.badge{display:inline-block;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 10px;border-radius:99px;color:#fff}
+.b-em{background:var(--bad)}.b-sd{background:var(--warn)}.b-sc{background:var(--ok)}
+.triage h3{font-size:30px;margin:10px 0 8px}
+.triage ol{padding-left:20px}.triage li{margin:6px 0}
+.tri-cta{background:var(--bg);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.tri-cta .num{font-size:14px;color:var(--muted)}
+.hero-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;font-size:14px;opacity:.85}
+.hero-row div{display:flex;align-items:center;gap:6px}
+/* trust */
+.trust{background:#fff;border-bottom:1px solid var(--line)}
+.trust .wrap{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:20px}
+@media(max-width:900px){.trust .wrap{grid-template-columns:repeat(2,1fr)}}
+.trust div{display:flex;gap:10px;align-items:center;font-size:14px;font-weight:600}
+.trust svg{flex:none;width:34px;height:34px;fill:none;stroke:var(--accent);stroke-width:2}
+.trust small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+section{padding:64px 0}
+.eyebrow{color:var(--accent);font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:13px}
+h2{font-size:clamp(32px,4.5vw,48px);text-transform:uppercase;margin:6px 0 14px}
+.sub{color:var(--muted);max-width:640px}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+.step{background:#fff;border-radius:14px;padding:24px;border:1px solid var(--line)}
+.step .n{font-family:"Barlow Condensed";font-size:46px;font-weight:800;color:var(--accent);line-height:1}
+.step h3{font-size:24px;margin:6px 0}
+/* services */
+.svc-top{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.search{position:relative;flex:1;max-width:420px}
+.search input{width:100%;padding:14px 16px 14px 44px;border:2px solid var(--line);border-radius:12px;font-size:16px;font-family:inherit}
+.search input:focus{outline:none;border-color:var(--accent)}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:20px;stroke:var(--muted);fill:none;stroke-width:2}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+@media(max-width:900px){.svc{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.svc{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.card h3{font-size:22px}
+.card p{font-size:14px;color:var(--muted);flex:1}
+.card a{font-weight:700;color:var(--accent-d);text-decoration:none;font-size:14px}
+.tag{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--bad)}
+.none{display:none;padding:20px;background:#fff;border-radius:12px;margin-top:16px;border:1px dashed var(--line)}
+/* shutoff */
+.dark{background:var(--brand);color:#fff}
+.dark .sub{color:rgba(255,255,255,.75)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.checks{list-style:none;display:grid;gap:12px;margin-top:16px}
+.checks li{background:rgba(255,255,255,.06);border-left:4px solid var(--accent);padding:12px 14px;border-radius:8px}
+.ph{background:repeating-linear-gradient(45deg,#e7ebf2 0 14px,#dfe4ec 14px 28px);border-radius:16px;min-height:300px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:600;text-align:center;padding:20px}
+.dark .ph{background:repeating-linear-gradient(45deg,#16325a 0 14px,#12294b 14px 28px);color:rgba(255,255,255,.6)}
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+@media(max-width:860px){.revs{grid-template-columns:1fr}}
+.rev{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;position:relative}
+.stars{color:var(--accent);letter-spacing:2px}
+.sample{position:absolute;top:14px;right:14px;font-size:10px;font-weight:700;background:var(--bg);color:var(--muted);padding:3px 8px;border-radius:99px;letter-spacing:1px}
+.rev p{margin:10px 0;font-size:15px}.rev b{font-size:14px}
+/* money band */
+.band{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.band{grid-template-columns:1fr}}
+.band>div{border-radius:16px;padding:28px;background:#fff;border:1px solid var(--line)}
+.band>div.hot{background:var(--accent);color:#fff;border:0}
+.band h3{font-size:30px;margin-bottom:6px}
+/* area */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.chips span{background:#fff;border:1px solid var(--line);padding:8px 14px;border-radius:99px;font-size:14px;font-weight:600}
+.zip{display:flex;gap:8px;max-width:420px}
+.zip input{flex:1;padding:13px;border:2px solid var(--line);border-radius:10px;font-size:16px}
+#zipmsg{margin-top:8px;font-weight:600}
+/* faq */
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"+";color:var(--accent);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin-top:10px;color:var(--muted)}
+/* booking */
+.book{background:#fff;border-radius:18px;padding:30px;border:1px solid var(--line);box-shadow:0 10px 40px rgba(11,31,58,.08)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form .full{grid-column:1/-1}
+@media(max-width:600px){.form{grid-template-columns:1fr}}
+label{font-size:13px;font-weight:700;display:block;margin-bottom:5px}
+input,select,textarea{font-family:inherit}
+.form input,.form select,.form textarea{width:100%;padding:13px;border:2px solid var(--line);border-radius:10px;font-size:16px;background:#fff}
+.form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--accent)}
+.wins{display:flex;gap:8px;flex-wrap:wrap}
+.wins label{margin:0}
+.wins input{display:none}
+.wins span{display:block;padding:10px 14px;border:2px solid var(--line);border-radius:10px;font-weight:600;font-size:14px;cursor:pointer}
+.wins input:checked+span{border-color:var(--accent);background:#FFF1E8;color:var(--accent-d)}
+.consent{font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:flex-start;font-weight:400}
+.consent input{width:auto;margin-top:3px}
+.done{display:none;text-align:center;padding:30px}
+.done h3{font-size:34px;color:var(--ok)}
+/* footer */
+footer{background:#07152A;color:rgba(255,255,255,.75);padding:44px 0 24px;font-size:14px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:24px}
+@media(max-width:760px){.fgrid{grid-template-columns:1fr 1fr}}
+footer h4{color:#fff;margin-bottom:10px;font-size:14px;letter-spacing:1px;text-transform:uppercase}
+footer a{display:block;text-decoration:none;margin:4px 0}
+.legal{border-top:1px solid rgba(255,255,255,.1);margin-top:28px;padding-top:16px;font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+/* sticky mobile */
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:none;grid-template-columns:1fr 1fr;background:var(--brand)}
+.mbar a{padding:16px;text-align:center;color:#fff;font-weight:700;text-decoration:none}
+.mbar a:first-child{background:var(--accent)}
+@media(max-width:900px){.mbar{display:grid}}
+/* chat */
+.chatbtn{position:fixed;right:18px;bottom:86px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--accent);border:0;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center}
+@media(min-width:901px){.chatbtn{bottom:22px}}
+.chatbtn svg{width:28px;fill:#fff}
+.chat{position:fixed;right:18px;bottom:156px;z-index:60;width:340px;max-width:calc(100vw - 36px);background:#fff;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.3);display:none;flex-direction:column;overflow:hidden}
+@media(min-width:901px){.chat{bottom:92px}}
+.chat.open{display:flex}
+.chat-h{background:var(--brand);color:#fff;padding:14px 16px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.chat-h small{display:block;font-weight:400;opacity:.7;font-size:12px}
+.chat-h button{background:none;border:0;color:#fff;font-size:22px;cursor:pointer}
+.msgs{padding:14px;height:260px;overflow:auto;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+.m{max-width:85%;padding:10px 12px;border-radius:12px;font-size:14px}
+.m.bot{background:#fff;border:1px solid var(--line);align-self:flex-start}
+.m.me{background:var(--accent);color:#fff;align-self:flex-end}
+.quick{display:flex;flex-wrap:wrap;gap:6px;padding:10px;border-top:1px solid var(--line)}
+.quick button{font-size:12px;padding:6px 10px;border-radius:99px;border:1px solid var(--accent);background:#fff;color:var(--accent-d);cursor:pointer;font-weight:600}
+.chat form{display:flex;border-top:1px solid var(--line)}
+.chat form input{flex:1;border:0;padding:12px;font-size:15px}
+.chat form button{border:0;background:var(--accent);color:#fff;padding:0 16px;font-weight:700;cursor:pointer}
+</style>
+
+<style id="motion">
+@media (prefers-reduced-motion:no-preference){
+.mrv{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)!important}
+.mrv.in{opacity:1;transform:none}
+.hin{animation:hin .85s cubic-bezier(.2,.7,.2,1) both}
+@keyframes hin{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+.ring{position:relative;overflow:visible}
+.ring::before{content:"";position:absolute;inset:-3px;border-radius:inherit;box-shadow:0 0 0 0 currentColor;animation:ringp 2.2s infinite;pointer-events:none}
+@keyframes ringp{0%{box-shadow:0 0 0 0 var(--ringc,rgba(255,255,255,.55))}100%{box-shadow:0 0 0 14px rgba(255,255,255,0)}}
+.pop{animation:pop .6s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:none}}
+.wig{animation:pop .6s cubic-bezier(.2,1.5,.4,1) both,wig 5s 3s infinite}
+@keyframes wig{0%,88%,100%{rotate:0deg}90%{rotate:-12deg}92%{rotate:10deg}94%{rotate:-7deg}96%{rotate:4deg}}
+.slidein{animation:slidein .45s cubic-bezier(.2,.7,.2,1) both}
+@keyframes slidein{from{opacity:0;transform:translateY(-12px) scale(.98)}to{opacity:1;transform:none}}
+.m{animation:slidein .3s ease both}
+}
+.hcta .btn-accent,.mbar a:first-child{--ringc:rgba(255,107,26,.6)}
+</style>
+<meta name="robots" content="noindex,nofollow"><link rel="canonical" href="https://demo.aispeaks.io/jeri-coe-plumbing/t1/services/leak-detection/"><style>
+.asx-bar{position:relative;z-index:9999;background:#0b0f19;color:#fff;font:600 13px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center;text-align:center}
+.asx-bar b{color:#fff}.asx-bar .asx-dim{opacity:.75;font-weight:500}
+.asx-bar a.asx-cta{background:#FF6B1A;color:#fff;text-decoration:none;padding:7px 12px;border-radius:999px;font-weight:700;white-space:nowrap}
+.asx-themes{display:flex;gap:4px;align-items:center;flex-wrap:wrap;justify-content:center}
+.asx-themes span{opacity:.75;font-weight:500;margin-right:2px}
+.asx-themes a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:3px 9px;font-weight:600;font-size:12px}
+.asx-themes a.on{background:#fff;color:#0b0f19;border-color:#fff}
+.asx-logo{height:40px;width:auto;max-width:150px;object-fit:contain;background:#fff;border-radius:8px;padding:3px;margin-right:8px;vertical-align:middle;flex:none}
+.asx-hero{position:relative;overflow:hidden;isolation:isolate}
+.asx-hm{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.asx-hm img,.asx-hm video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.asx-hm::after{content:"";position:absolute;inset:0;background:var(--asx-ov);opacity:var(--asx-op)}
+@media (prefers-reduced-motion:reduce){.asx-hm video{display:none}}
+.asx-photo{background-size:cover!important;background-position:center!important;color:transparent!important;border:0!important}
+.asx-photo>*:not(em):not(.smp):not(.play):not(b):not(small){display:none}
+.asx-map{padding:0!important;overflow:hidden;background:#dfe4ec!important}
+.asx-map iframe{width:100%;height:100%;min-height:inherit;border:0;display:block}
+.asx-vid{background-size:cover!important;background-position:center!important}
+.asx-tile{background-size:cover!important;background-position:center!important;color:#fff!important}
+.asx-tile h3,.asx-tile p{color:#fff!important}
+.asx-fill{border-bottom:2px dashed currentColor;opacity:.85;font-style:italic;cursor:help;white-space:nowrap}
+.asx-exp{position:fixed;inset:0;z-index:100000;background:rgba(8,12,22,.92);display:none;align-items:center;justify-content:center;padding:24px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.asx-exp.on{display:flex}
+.asx-exp div{background:#fff;color:#0b0f19;max-width:460px;border-radius:16px;padding:28px;text-align:center}
+.asx-exp h2{font-size:24px;margin:0 0 10px}.asx-exp p{margin:0 0 18px;color:#475569}
+.asx-exp a{display:inline-block;background:#FF6B1A;color:#fff;text-decoration:none;padding:12px 18px;border-radius:10px;font-weight:700;margin:4px}
+.asx-exp a.alt{background:#0b0f19}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Plumber", "name": "Jeri Coe Plumbing", "telephone": "+1-713-890-2684", "address": {"@type": "PostalAddress", "addressLocality": "Tomball", "addressRegion": "TX", "postalCode": "77375"}, "areaServed": ["Tomball", "Cypress", "Spring", "Magnolia"], "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Services", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Water Heater Repair & Replacement"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Drain Cleaning"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Leak Detection & Repair"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Emergency Plumbing"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Toilets, Faucets & Fixtures"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Sewer Lines & Repiping"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Gas Line Service"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Water Softeners & Filtration"}}]}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://demo.aispeaks.io/jeri-coe-plumbing/t1/"}, {"@type": "ListItem", "position": 2, "name": "Services", "item": "https://demo.aispeaks.io/jeri-coe-plumbing/t1/services/"}, {"@type": "ListItem", "position": 3, "name": "Leak Detection & Repair", "item": "https://demo.aispeaks.io/jeri-coe-plumbing/t1/services/leak-detection/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Leak Detection & Repair", "serviceType": "Leak detection", "url": "https://demo.aispeaks.io/jeri-coe-plumbing/t1/services/leak-detection/", "areaServed": ["Tomball", "Cypress", "Spring", "Magnolia"], "provider": {"@type": "Plumber", "name": "Jeri Coe Plumbing", "telephone": "+1-713-890-2684"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I check for a hidden leak?", "acceptedAnswer": {"@type": "Answer", "text": "Turn off every faucet and appliance that uses water, then watch your water meter for 15 to 30 minutes. If it moves, water is going somewhere and it is worth a leak check."}}, {"@type": "Question", "name": "What does leak detection cost?", "acceptedAnswer": {"@type": "Answer", "text": "Leak location: about $150 to $500. Slab leak repair: about $1,500 to $4,500 or more. What moves the price: how hard the leak is to reach, direct repair versus reroute, and patching walls or floors afterward. (Typical range in many U.S. markets, shown for planning only. Your price depends on the details below, and you get a written quote before any work starts if you ask for one.)"}}, {"@type": "Question", "name": "What is a slab leak?", "acceptedAnswer": {"@type": "Answer", "text": "A slab leak is a leak in a water line that runs under a concrete foundation. It can be repaired by opening the floor at the leak, or by rerouting the line through walls or the attic; a plumber can explain which fits your home."}}, {"@type": "Question", "name": "Does homeowners insurance cover leaks?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on your policy. Many policies treat sudden damage differently from slow leaks, and some cover the damage but not the pipe repair. Check with your insurer; a plumber can document what they find."}}, {"@type": "Question", "name": "Can a small leak wait?", "acceptedAnswer": {"@type": "Answer", "text": "Small leaks tend to grow, and hidden water can cause mold and rot before you see it. It is usually cheaper to find and fix it early."}}, {"@type": "Question", "name": "Do you offer leak detection in Cypress?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We handle leak detection in Tomball, Cypress, Spring, Magnolia. Call (713) 890-2684."}}]}</script><style>
+.asx-pg{max-width:1080px;margin:0 auto;padding:22px 20px 56px;color:var(--ink,#111);line-height:1.6;font-size:17px}
+.asx-pg *{box-sizing:border-box}
+.asx-pg a{color:var(--P)}
+.asx-crumbs{font-size:13px;color:var(--muted,#555);margin:0 0 10px}
+.asx-crumbs a{color:inherit}
+.asx-sub{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 22px;padding:0;list-style:none}
+.asx-sub a{display:inline-block;padding:7px 13px;border:1px solid var(--line,#ddd);border-radius:999px;text-decoration:none;color:var(--ink,#111);font-weight:600;font-size:14px;background:#fff}
+.asx-sub a.on{background:var(--P);border-color:var(--P);color:#fff}
+.asx-pg h1{font-size:clamp(30px,4.4vw,46px);line-height:1.08;margin:6px 0 14px;color:var(--P)}
+.asx-pg h2{font-size:clamp(22px,2.6vw,30px);line-height:1.15;margin:40px 0 12px;color:var(--P)}
+.asx-pg h3{font-size:18px;margin:0 0 6px}
+.asx-ans{border-left:5px solid var(--A);background:#fff;padding:16px 18px;border-radius:10px;font-size:18px;box-shadow:0 1px 0 var(--line,#e5e5e5)}
+.asx-ans b{color:var(--P)}
+.asx-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:16px 0 0;padding:0;list-style:none}
+.asx-facts li{background:#fff;border:1px solid var(--line,#e5e5e5);border-radius:10px;padding:10px 12px;font-size:15px}
+.asx-facts li span{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted,#666);font-weight:700}
+.asx-btns{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0}
+.asx-btn{display:inline-block;background:var(--A);color:var(--ON)!important;text-decoration:none;font-weight:800;padding:12px 18px;border-radius:10px}
+.asx-btn.alt{background:var(--P);color:#fff!important}
+.asx-pg ul.asx-list{padding-left:20px;margin:8px 0}
+.asx-pg ul.asx-list li{margin:4px 0}
+.asx-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:12px 0 0}
+.asx-card{display:block;background:#fff;border:1px solid var(--line,#e5e5e5);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink,#111)!important}
+.asx-card b{display:block;color:var(--P);font-size:17px;margin-bottom:4px}
+.asx-card small{color:var(--muted,#666);font-size:14px}
+.asx-qa details{background:#fff;border:1px solid var(--line,#e5e5e5);border-radius:10px;margin:8px 0;padding:0}
+.asx-qa summary{cursor:pointer;font-weight:700;padding:13px 16px;list-style:none}
+.asx-qa summary::-webkit-details-marker{display:none}
+.asx-qa summary:after{content:"+";float:right;color:var(--A);font-weight:800}
+.asx-qa details[open] summary:after{content:"\2212"}
+.asx-qa details p{margin:0;padding:0 16px 14px}
+.asx-cost{background:#fff;border:1px dashed var(--A);border-radius:10px;padding:12px 14px;font-size:15px}
+.asx-cost small{display:block;color:var(--muted,#666);margin-top:6px}
+.asx-sec{margin:0;padding:0}
+.asx-band{background:var(--P);color:#fff;border-radius:14px;padding:22px;margin:44px 0 0}
+.asx-band h2{color:#fff;margin:0 0 6px}
+.asx-band p{margin:0}
+.asx-meta{font-size:14px;color:var(--muted,#666)}
+.asx-explore{max-width:1100px;margin:0 auto;padding:40px 20px}
+@media(max-width:640px){.asx-pg{font-size:16px}.asx-ans{font-size:16px}}
+</style></head>
+<body><div class="asx-bar" role="region" aria-label="Ai Speaks preview"><span>Preview built for <b>Jeri Coe Plumbing</b> by Ai Speaks</span><span class="asx-dim">Live through Jan 2 · <span id="asx-left"></span></span><span class="asx-themes"><span>Try a design:</span><a href="/jeri-coe-plumbing/t1/services/leak-detection/" class="on" title="Rapid Response">1</a><a href="/jeri-coe-plumbing/t2/services/leak-detection/" title="Search &amp; Schedule">2</a><a href="/jeri-coe-plumbing/t3/services/leak-detection/" title="Hometown">3</a><a href="/jeri-coe-plumbing/t4/services/leak-detection/" title="Problem Solver">4</a><a href="/jeri-coe-plumbing/t5/services/leak-detection/" title="Book-First Pro">5</a><a href="/jeri-coe-plumbing/t6/services/leak-detection/" title="Hot &amp; Cold">6</a><a href="/jeri-coe-plumbing/t7/services/leak-detection/" title="Photo Quote">7</a></span><a class="asx-cta" href="https://api.leadconnectorhq.com/widget/booking/YhuZbXDNMGYocFzZ39Zn" target="_blank" rel="noopener">Keep this site: book a free Mic Check</a></div>
+
+<div class="alert"><span class="dot"></span>Plumbers on call right now · Nights &amp; weekends answered by a real person or our AI assistant</div>
+
+<header>
+ <div class="wrap hbar">
+  <a href="/jeri-coe-plumbing/t1/" class="logo" aria-label="Jeri Coe Plumbing home">
+   <svg width="34" height="34" viewBox="0 0 24 24"><path d="M12 2s7 7.6 7 12.5A7 7 0 0 1 5 14.5C5 9.6 12 2 12 2z" fill="#FF6B1A"/><path d="M9 15a3 3 0 0 0 3 3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+   <div>JERI COE<small>PLUMBING</small></div>
+  </a>
+  <nav class="main"><a href="/jeri-coe-plumbing/t1/#services">Services</a><a href="/jeri-coe-plumbing/t1/#how">How It Works</a><a href="/jeri-coe-plumbing/t1/#reviews">Reviews</a><a href="/jeri-coe-plumbing/t1/#area">Service Area</a><a href="/jeri-coe-plumbing/t1/#faq">FAQ</a></nav>
+  <div class="hcta">
+   <a class="btn btn-ghost hide-m" href="/jeri-coe-plumbing/t1/#book">Book Online</a>
+   <a class="btn btn-accent" href="tel:+17138902684">☎ (713) 890-2684</a>
+  </div>
+ </div>
+</header>
+
+<main id="top"><div class="asx-pg" style="--P:var(--brand);--A:var(--accent);--ON:#fff"><p class="asx-crumbs"><a href="/jeri-coe-plumbing/t1/">Home</a> › <a href="/jeri-coe-plumbing/t1/services/">Services</a> › Leak Detection &amp; Repair</p><nav aria-label="Site"><ul class="asx-sub"><li><a href="/jeri-coe-plumbing/t1/">Home</a></li><li><a href="/jeri-coe-plumbing/t1/services/" class="on">Services</a></li><li><a href="/jeri-coe-plumbing/t1/areas/">Areas</a></li><li><a href="/jeri-coe-plumbing/t1/about/">About</a></li><li><a href="/jeri-coe-plumbing/t1/faq/">FAQ</a></li><li><a href="/jeri-coe-plumbing/t1/blog/">Tips</a></li><li><a href="/jeri-coe-plumbing/t1/contact/">Contact</a></li></ul></nav><h1>Leak Detection &amp; Repair in Tomball, TX</h1><div class="asx-ans"><b>Jeri Coe Plumbing</b> is a local plumber serving <b>Tomball, TX</b> and nearby Cypress, Spring, Magnolia, and finds and fixes hidden leaks in walls, ceilings, yards and slabs. Call <a href="tel:+17138902684"><b>(713) 890-2684</b></a> to book. A water bill that jumps for no reason, a meter that keeps spinning with everything off, or a warm spot on the floor are signs of a hidden leak. Finding it first saves tearing out more than you need to.</div><ul class="asx-facts"><li><span>Call</span><a href="tel:+17138902684">(713) 890-2684</a></li><li><span>Service area</span>Tomball, Cypress, Spring, Magnolia</li><li><span>Hours</span>Call (713) 890-2684 for current hours</li><li><span>Licensed & insured</span><span class="asx-fill" title="Confirmed with you on our call">license #</span></li></ul><div class="asx-btns"><a class="asx-btn" href="tel:+17138902684">Call (713) 890-2684</a><a class="asx-btn alt" href="/jeri-coe-plumbing/t1/contact/">Book or ask a question</a></div><div class="asx-sec"><h2>What we handle</h2><ul class="asx-list"><li>Pinpoint hidden leaks with listening and pressure-test equipment</li><li>Slab leak location and repair or reroute</li><li>Leaks in walls, ceilings and under cabinets</li><li>Yard and service-line leaks</li><li>Repair options explained before any wall or floor is opened</li></ul></div><div class="asx-sec"><h2>Signs you need leak detection</h2><ul class="asx-list"><li>Water bill higher than normal with no change in use</li><li>Water meter moving when every faucet is off</li><li>Damp spots, stains or bubbling paint on walls or ceilings</li><li>Warm spots on a slab floor</li><li>The sound of running water when nothing is on</li></ul></div><div class="asx-sec"><h2>Typical cost</h2><div class="asx-cost"><b>Leak location: about $150 to $500. Slab leak repair: about $1,500 to $4,500 or more. What moves the price: how hard the leak is to reach, direct repair versus reroute, and patching walls or floors afterward.</b><small>Typical range in many U.S. markets, shown for planning only. Your price depends on the details below, and you get a written quote before any work starts if you ask for one.</small></div></div><div class="asx-sec asx-qa"><h2>Questions homeowners ask</h2><details><summary>How do I check for a hidden leak?</summary><p>Turn off every faucet and appliance that uses water, then watch your water meter for 15 to 30 minutes. If it moves, water is going somewhere and it is worth a leak check.</p></details><details><summary>What does leak detection cost?</summary><p>Leak location: about $150 to $500. Slab leak repair: about $1,500 to $4,500 or more. What moves the price: how hard the leak is to reach, direct repair versus reroute, and patching walls or floors afterward. <small>(Typical range in many U.S. markets, shown for planning only. Your price depends on the details below, and you get a written quote before any work starts if you ask for one.)</small></p></details><details><summary>What is a slab leak?</summary><p>A slab leak is a leak in a water line that runs under a concrete foundation. It can be repaired by opening the floor at the leak, or by rerouting the line through walls or the attic; a plumber can explain which fits your home.</p></details><details><summary>Does homeowners insurance cover leaks?</summary><p>It depends on your policy. Many policies treat sudden damage differently from slow leaks, and some cover the damage but not the pipe repair. Check with your insurer; a plumber can document what they find.</p></details><details><summary>Can a small leak wait?</summary><p>Small leaks tend to grow, and hidden water can cause mold and rot before you see it. It is usually cheaper to find and fix it early.</p></details><details><summary>Do you offer leak detection in Cypress?</summary><p>Yes. We handle leak detection in Tomball, Cypress, Spring, Magnolia. Call (713) 890-2684.</p></details></div><div class="asx-sec"><h2>Where we do leak detection</h2><div class="asx-cards"><a class="asx-card" href="/jeri-coe-plumbing/t1/areas/tomball/"><b>Plumber in Tomball</b><small>Services, questions and how to book in Tomball, TX.</small></a><a class="asx-card" href="/jeri-coe-plumbing/t1/areas/cypress/"><b>Plumber in Cypress</b><small>Services, questions and how to book in Cypress, TX.</small></a><a class="asx-card" href="/jeri-coe-plumbing/t1/areas/spring/"><b>Plumber in Spring</b><small>Services, questions and how to book in Spring, TX.</small></a><a class="asx-card" href="/jeri-coe-plumbing/t1/areas/magnolia/"><b>Plumber in Magnolia</b><small>Services, questions and how to book in Magnolia, TX.</small></a></div></div><div class="asx-sec"><h2>Other services</h2><div class="asx-cards"><a class="asx-card" href="/jeri-coe-plumbing/t1/services/water-heaters/"><b>Water heaters</b><small>No hot water, a leaking tank, rusty water or a heater that pops and rumbles usually means a part is failing or the tank is near the end of its life.</small></a><a class="asx-card" href="/jeri-coe-plumbing/t1/services/drain-cleaning/"><b>Drain cleaning</b><small>One slow drain is usually a local clog.</small></a><a class="asx-card" href="/jeri-coe-plumbing/t1/services/emergency-plumbing/"><b>Emergency plumbing</b><small>When water is coming in where it should not, the first job is stopping it.</small></a><a class="asx-card" href="/jeri-coe-plumbing/t1/services/toilets-fixtures/"><b>Toilets &amp; fixtures</b><small>Running toilets, dripping faucets and wobbly fixtures waste water every day.</small></a><a class="asx-card" href="/jeri-coe-plumbing/t1/services/sewer-repiping/"><b>Sewer &amp; repiping</b><small>Tree roots, sagging lines and old pipe materials cause repeat backups and leaks.</small></a><a class="asx-card" href="/jeri-coe-plumbing/t1/services/gas-lines/"><b>Gas lines</b><small>Gas work needs to be done right the first time.</small></a><a class="asx-card" href="/jeri-coe-plumbing/t1/services/water-quality/"><b>Water quality</b><small>Hard water leaves spots, scale on fixtures and buildup inside water heaters.</small></a></div></div><div class="asx-sec asx-band"><h2>Talk to a plumber</h2><p>Leak detection in Tomball and nearby. Call or send a question.</p><div class="asx-btns"><a class="asx-btn" href="tel:+17138902684">Call (713) 890-2684</a><a class="asx-btn alt" href="/jeri-coe-plumbing/t1/contact/">Book or ask a question</a></div></div></div></main>
+
+<footer>
+ <div class="wrap">
+  <div class="fgrid">
+   <div><div class="logo" style="color:#fff;margin-bottom:10px">JERI COE</div><p>Tomball, TX 77375<br>(713) 890-2684 · Open 24/7<br>State Lic. #<span class="asx-fill" title="Confirmed with you on our call">license #</span></p></div>
+   <div><h4>Emergency</h4><a href="/jeri-coe-plumbing/t1/#services">Burst Pipes</a><a href="/jeri-coe-plumbing/t1/#services">Sewer Backup</a><a href="/jeri-coe-plumbing/t1/#services">Water Heater Leak</a><a href="/jeri-coe-plumbing/t1/#services">Gas Line</a></div>
+   <div><h4>Services</h4><a href="/jeri-coe-plumbing/t1/#services">Drain Cleaning</a><a href="/jeri-coe-plumbing/t1/#services">Water Heaters</a><a href="/jeri-coe-plumbing/t1/#services">Leak Detection</a><a href="/jeri-coe-plumbing/t1/#services">Repiping</a></div>
+   <div><h4>Company</h4><a href="/jeri-coe-plumbing/t1/#reviews">Reviews</a><a href="/jeri-coe-plumbing/t1/#area">Service Area</a><a href="/jeri-coe-plumbing/t1/#faq">FAQ</a><a href="/jeri-coe-plumbing/t1/#book">Book Online</a></div>
+  </div>
+  <div class="legal"><span>© 2026 Jeri Coe Plumbing. Preview site built by Ai Speaks.</span><span>Template 1 · Rapid Response · built by Ai Speaks</span></div>
+ </div>
+</footer>
+
+<div class="mbar"><a href="tel:+17138902684">☎ Call Now</a><a href="/jeri-coe-plumbing/t1/#book">Book Online</a></div>
+
+<button class="chatbtn" id="cb" aria-label="Chat with us"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4z"/></svg></button>
+<div class="chat" id="chat" role="dialog" aria-label="Chat">
+ <div class="chat-h"><div>Jeri Coe Assistant<small>Replies instantly, 24/7</small></div><button id="cx" aria-label="Close">×</button></div>
+ <div class="msgs" id="msgs"></div>
+ <div class="quick" id="quick"></div>
+ <form id="cf"><input id="ci" placeholder="Type your plumbing issue…" aria-label="Message"><button>Send</button></form>
+</div>
+
+<script>(function(){var d=document,g=d.getElementById.bind(d),q=d.querySelector.bind(d),M={"h1": "\u003cdiv id=\"h1\">\u003c/div>", "tiles": "\u003cdiv class=\"tiles\" id=\"tiles\">\u003c/div>", "triage": "\u003cdiv class=\"triage\" id=\"triage\" aria-live=\"polite\">\u003c/div>", "how": "\u003cdiv id=\"how\">\u003c/div>", "services": "\u003cdiv id=\"services\">\u003c/div>", "svcq": "\u003cinput id=\"svcq\" type=\"search\" placeholder=\"Search: “leaking”, “no hot water”, “smell”…\" aria-label=\"Search services\">", "svc": "\u003cdiv class=\"svc\" id=\"svc\">\u003c/div>", "none": "\u003cdiv class=\"none\" id=\"none\">Not seeing your issue? \u003ca href=\"#book\" style=\"color:var(--accent-d);font-weight:700\">Describe it here\u003c/a> and we'll call you back in minutes.\u003c/div>", "area": "\u003cdiv id=\"area\">\u003c/div>", "zip": "\u003cinput id=\"zip\" inputmode=\"numeric\" maxlength=\"5\" placeholder=\"Enter your ZIP\">", "zipbtn": "\u003cbutton class=\"btn btn-accent\" id=\"zipbtn\">Check\u003c/button>", "zipmsg": "\u003cdiv id=\"zipmsg\" aria-live=\"polite\">\u003c/div>", "book": "\u003cdiv id=\"book\">\u003c/div>", "bookform": "\u003cdiv id=\"bookform\">\u003c/div>", "f": "\u003cform class=\"form\" id=\"f\">\n     \u003cdiv>\u003clabel for=\"n\">Name\u003c/label>\u003cinput id=\"n\" required autocomplete=\"name\">\u003c/div>\n     \u003cdiv>\u003clabel for=\"p\">Mobile phone\u003c/label>\u003cinput id=\"p\" required type=\"tel\" autocomplete=\"tel\">\u003c/div>\n     \u003cdiv class=\"full\">\u003clabel for=\"iss\">What's going on?\u003c/label>\u003cselect id=\"iss\" required>\u003coption value=\"\">Choose an issue\u003c/option>\u003c/select>\u003c/div>\n     \u003cdiv class=\"full\">\u003clabel>When do you need us?\u003c/label>\u003cdiv class=\"wins\">\n      \u003clabel>\u003cinput type=\"radio\" name=\"w\" value=\"ASAP\" checked>\u003cspan>ASAP 🚨\u003c/span>\u003c/label>\n      \u003clabel>\u003cinput type=\"radio\" name=\"w\" value=\"Today\">\u003cspan>Later today\u003c/span>\u003c/label>\n      \u003clabel>\u003cinput type=\"radio\" name=\"w\" value=\"Tomorrow\">\u003cspan>Tomorrow\u003c/span>\u003c/label>\n      \u003clabel>\u003cinput type=\"radio\" name=\"w\" value=\"This week\">\u003cspan>This week\u003c/span>\u003c/label>\n     \u003c/div>\u003c/div>\n     \u003clabel class=\"consent full\">\u003cinput type=\"checkbox\" required> I agree to receive calls and texts (including automated and AI-assisted) about my request. Msg &amp; data rates may apply. Reply STOP to opt out.\u003c/label>\n     \u003cdiv class=\"full\">\u003cbutton class=\"btn btn-accent\" style=\"width:100%\">Request My Plumber →\u003c/button>\u003c/div>\n    \u003c/form>", "n": "\u003cinput id=\"n\" required autocomplete=\"name\">", "p": "\u003cinput id=\"p\" required type=\"tel\" autocomplete=\"tel\">", "iss": "\u003cselect id=\"iss\" required>\u003coption value=\"\">Choose an issue\u003c/option>\u003c/select>", "done": "\u003cdiv id=\"done\">\u003c/div>"},C={},h=null;function hold(){if(!h){h=d.createElement('div');h.hidden=true;h.setAttribute('aria-hidden','true');(d.body||d.documentElement).appendChild(h)}return h}function make(i){if(C[i])return C[i];var e;if(M[i]){var t=d.createElement('template');t.innerHTML=M[i];e=t.content.firstElementChild}if(!e)e=d.createElement('div');hold().appendChild(e);C[i]=e;return e}window.__asxMake=make;window.__asxHas=function(i){return !!g(i)};d.getElementById=function(i){return g(i)||make(i)};d.querySelector=function(s){var r=q(s);if(r)return r;var m=/^#([\w-]+)$/.exec(s);return m?make(m[1]):d.createElement('div')};})();</script><script>(function(){var I=["area", "book", "h1", "how", "iss", "n", "none", "p", "services", "svc", "tiles"];I.forEach(function(i){if(/^[A-Za-z_$][\w$]*$/.test(i)&&!window.__asxHas(i)){try{window[i]=window.__asxMake(i)}catch(e){}}})})();</script><script>try{
+const ICON={drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',fire:'<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-6 2 1 3 3 3 3s1-3 0-7z"/>',drain:'<circle cx="12" cy="12" r="8"/><path d="M8 12h8M12 8v8"/>',toilet:'<path d="M6 4h6v7H6zM4 11h16c0 4-3 7-8 7s-8-3-8-7zM9 18v3h6v-3"/>',sewer:'<path d="M3 17c3 0 3-2 6-2s3 2 6 2 3-2 6-2M3 12h18M7 12V5h10v7"/>',gas:'<path d="M12 2v4M5 8h14l-2 13H7z"/>',heater:'<rect x="7" y="3" width="10" height="18" rx="3"/><path d="M10 8h4M12 14v3"/>',q:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.7M12 17h.01"/>'};
+const TRI=[
+ {k:'leak',t:'Burst pipe / leak',s:'Water spraying or pooling',i:'drop',u:'em',steps:['Shut off the main water valve (see guide below).','Turn off power to wet areas if it is safe to reach the breaker.','Move valuables and snap photos for insurance.']},
+ {k:'hot',t:'No hot water',s:'Cold showers, pilot out',i:'fire',u:'sd',steps:['Check the breaker (electric) or pilot light (gas).','Look for water at the base of the tank.','Note the age on the label. Over 10 years usually means replace.']},
+ {k:'clog',t:'Clogged drain',s:'Slow or backed up',i:'drain',u:'sc',steps:['Stop running water into that drain.','Skip chemical drain cleaners. They can damage pipes.','More than one drain slow? That points to the main line. Call us.']},
+ {k:'toilet',t:'Toilet trouble',s:'Clogged, running, leaking',i:'toilet',u:'sc',steps:['Close the valve behind the toilet (turn clockwise).','Do not keep flushing a clogged toilet.','A running toilet can waste 25+ gallons a day.']},
+ {k:'sewer',t:'Sewer backup',s:'Sewage or gurgling',i:'sewer',u:'em',steps:['Stop using all water: no flushing, showers or laundry.','Keep kids and pets away from the area.','Call now. This is a health hazard.']},
+ {k:'gas',t:'Gas smell',s:'Rotten-egg odor',i:'gas',u:'em',steps:['Leave the home now. Do not flip switches or use flames.','From outside, call 911 or your gas company.','Once it is safe, call us for gas line repair.']},
+ {k:'wh',t:'Water heater leaking',s:'Puddle around the tank',i:'heater',u:'em',steps:['Turn off power (electric) or set the gas to OFF.','Close the cold-water valve on top of the tank.','Keep clear. The water may be scalding.']},
+ {k:'other',t:'Something else',s:'Faucet, disposal, more',i:'q',u:'sc',steps:['Tell us what you see or hear.','A photo by text helps us bring the right parts.','We will confirm a time that works for you.']}
+];
+const U={em:['Emergency · Call now','b-em'],sd:['Same-day recommended','b-sd'],sc:['Schedule a visit','b-sc']};
+const tiles=document.getElementById('tiles'),tri=document.getElementById('triage');
+TRI.forEach(x=>{const b=document.createElement('button');b.className='tile';b.innerHTML=`<svg viewBox="0 0 24 24">${ICON[x.i]}</svg><b>${x.t}</b><span>${x.s}</span>`;b.onclick=()=>{document.querySelectorAll('.tile').forEach(t=>t.classList.remove('on'));b.classList.add('on');showTri(x)};tiles.appendChild(b)});
+function showTri(x){const u=U[x.u];tri.innerHTML=`<div><span class="badge ${u[1]}">${u[0]}</span><h3>${x.t}: do this right now</h3><ol>${x.steps.map(s=>`<li>${s}</li>`).join('')}</ol></div><div class="tri-cta"><b>Get a plumber out</b><a class="btn btn-accent" href="tel:+17138902684">☎ Call (713) 890-2684</a><a class="btn btn-dark" href="/jeri-coe-plumbing/t1/#book" onclick="pick('${x.t}')">Book Online</a><span class="num">Average answer time: under 30 seconds</span></div>`;tri.classList.add('show');tri.scrollIntoView({behavior:'smooth',block:'nearest'})}
+const SVC=[
+ ['Emergency Plumbing','Burst pipes, flooding and no-water calls handled day or night.','burst flood emergency leak spraying night weekend',1],
+ ['Drain Cleaning','Kitchen, bath and laundry drains cleared and camera-checked.','clog clogged slow drain sink shower tub backup',0],
+ ['Water Heater Repair','Pilot, element, thermostat and valve fixes for tank and tankless.','no hot water heater pilot lukewarm noise popping',0],
+ ['Water Heater Replacement','Same-day installs with haul-away of your old tank.','new water heater replace tank tankless install leaking old',0],
+ ['Leak Detection','Electronic detection finds hidden leaks without tearing up walls.','leak hidden wet spot high water bill slab drip',0],
+ ['Slab Leak Repair','Warm floor spots or the sound of running water? We pinpoint and repair it.','slab foundation warm floor running water leak',0],
+ ['Sewer Line Repair','Camera inspection, repair and trenchless replacement.','sewer backup smell gurgle main line roots',1],
+ ['Hydro Jetting','High-pressure cleaning that clears grease and roots from main lines.','jetting grease roots main line',0],
+ ['Toilet Repair','Running, clogged, rocking or leaking toilets fixed fast.','toilet running clogged leaking flush',0],
+ ['Gas Line Service','Leak checks, repair and new lines for appliances.','gas smell line stove dryer leak',1],
+ ['Faucets & Fixtures','Leaky faucets, disposals, sinks and shower valves.','faucet drip disposal sink shower valve fixture',0],
+ ['Repiping','Whole-home repipes for old, corroded or low-pressure pipes.','repipe low pressure rusty water old pipes galvanized polybutylene',0],
+ ['Water Softeners & Filtration','Hard water, odd taste or spots? We test and install the right system.','water softener filter hard water taste smell spots',0],
+ ['Sump & Frozen Pipes','Sump pump repair and thawing or fixing frozen lines.','sump pump frozen freeze pipe winter',0],
+ ['Camera Inspection','See inside your lines before you buy or repair.','camera inspection video buying home',0]
+];
+const svc=document.getElementById('svc'),none=document.getElementById('none'),iss=document.getElementById('iss');
+function renderSvc(q=''){q=q.toLowerCase().trim();let c=0;svc.innerHTML='';SVC.forEach(s=>{if(q&&!(s[0]+' '+s[1]+' '+s[2]).toLowerCase().includes(q))return;c++;svc.insertAdjacentHTML('beforeend',`<article class="card">${s[3]?'<span class="tag">24/7 Emergency</span>':''}<h3>${s[0]}</h3><p>${s[1]}</p><a href="/jeri-coe-plumbing/t1/#book" onclick="pick('${s[0]}')">Book this →</a></article>`)});none.style.display=c?'none':'block'}
+renderSvc();document.getElementById('svcq').oninput=e=>renderSvc(e.target.value);
+[...TRI.map(t=>t.t),...SVC.map(s=>s[0])].forEach(o=>{if(![...iss.options].some(x=>x.text===o))iss.add(new Option(o,o))});
+function pick(v){iss.value=v}
+document.getElementById('zipbtn').onclick=()=>{const z=document.getElementById('zip').value,m=document.getElementById('zipmsg');m.textContent=/^\d{5}$/.test(z)?`✔ Good news, we serve ${z}. Book below for the next open slot.`:'Enter a 5-digit ZIP code.';m.style.color=/^\d{5}$/.test(z)?'var(--ok)':'var(--bad)'};
+document.getElementById('f').onsubmit=e=>{e.preventDefault();document.getElementById('bookform').style.display='none';document.getElementById('done').style.display='block'};
+/* chat */
+const chat=document.getElementById('chat'),msgs=document.getElementById('msgs'),quick=document.getElementById('quick');
+const R=[[/gas|smell/,'If you smell gas, leave the home now and call 911 or your gas company from outside. When it is safe, we can repair the line. Want me to book that?'],[/burst|flood|spray|leak/,'Sounds urgent. Shut off your main water valve if you can. Want me to send the on-call plumber now? Just share your address and best number.'],[/hot water|heater/,'Got it. Is the tank leaking, or just no hot water? Either way we can usually get there today.'],[/clog|drain|toilet|backup/,'We can clear that. Is it one drain or several? Several usually means the main line. I can book you a slot today or tomorrow.'],[/price|cost|how much/,'Our diagnostic fee is your price, and you approve a flat price before any work starts. No surprises.'],[/book|schedule|appointment/,'Easy. Tap “Book Online” or give me your name and number and I will lock in a time.']];
+function say(t,me){const d=document.createElement('div');d.className='m '+(me?'me':'bot');d.textContent=t;msgs.appendChild(d);msgs.scrollTop=1e5}
+function reply(t){const r=R.find(x=>x[0].test(t.toLowerCase()));setTimeout(()=>say(r?r[1]:'Thanks! A team member will text you shortly. Want to book a time now?'),500)}
+['I have a leak','No hot water','Clogged drain','How much?','Book a visit'].forEach(q=>{const b=document.createElement('button');b.textContent=q;b.onclick=()=>{say(q,1);reply(q)};quick.appendChild(b)});
+document.getElementById('cb').onclick=()=>{chat.classList.toggle('open');if(!msgs.children.length)say('Hi! I am the Jeri Coe assistant. What is going on with your plumbing?')};
+document.getElementById('cx').onclick=()=>chat.classList.remove('open');
+document.getElementById('cf').onsubmit=e=>{e.preventDefault();const v=document.getElementById('ci').value.trim();if(!v)return;say(v,1);reply(v);e.target.reset()};
+
+}catch(e){}</script>
+
+<script id="motionjs">try{
+(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const C={hin:'.hero h1,.hero .lead,.hero p[style],.tile,.hero-row',ring:'.hcta .btn-accent,.mbar a:first-child',wig:'.chatbtn',rv:'.trust .wrap>div,.eyebrow,h2,.sub,.step,.checks li,.rev,.band>div,.chips span,.zip,details,.book,.ph,footer .fgrid>div',dyn:'.card',dynroot:'#svc'};
+document.querySelectorAll(C.hin).forEach((e,i)=>{e.classList.add('hin');e.style.animationDelay=(i*.11)+'s'});
+document.querySelectorAll(C.ring).forEach(e=>e.classList.add('ring'));
+document.querySelectorAll(C.wig).forEach(e=>e.classList.add('wig'));
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const t=en.target;t.classList.add('in');io.unobserve(t);setTimeout(()=>{t.classList.remove('mrv','in');t.style.transitionDelay=''},1400)}}),{threshold:0,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll(C.rv).forEach(e=>{if(e.closest('.hin'))return;const sib=[...e.parentElement.children].filter(x=>x.matches(C.rv));e.style.transitionDelay=Math.min(Math.max(sib.indexOf(e),0),6)*.09+'s';e.classList.add('mrv');io.observe(e)});
+const obs=new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1&&n.matches&&n.matches(C.dyn)){n.classList.add('slidein')}})));
+document.querySelectorAll(C.dynroot).forEach(r=>obs.observe(r,{childList:true}));
+document.getElementById('triage').addEventListener('animationend',()=>{});const tr=document.getElementById('triage');new MutationObserver(()=>{tr.classList.remove('slidein');void tr.offsetWidth;tr.classList.add('slidein')}).observe(tr,{childList:true});
+})();
+
+}catch(e){}</script>
+<div class="asx-exp" id="asx-exp" role="dialog" aria-label="Preview expired"><div><h2>This preview has expired</h2><p>The site we built for Jeri Coe Plumbing is on pause. Want it back? Book a free 15-minute Mic Check and we will turn it back on.</p><a href="https://api.leadconnectorhq.com/widget/booking/YhuZbXDNMGYocFzZ39Zn" target="_blank" rel="noopener">Book a free Mic Check</a><a class="alt" href="tel:+12818005080">Call (281) 800-5080</a></div></div><script>try{(function(){var E=new Date('2027-01-02T23:59:59-06:00').getTime();function t(){var n=Date.now(),l=E-n,el=document.getElementById('asx-left');if(l<=0){document.getElementById('asx-exp').classList.add('on');if(el)el.textContent='expired';return}var d=Math.floor(l/864e5),h=Math.floor(l%864e5/36e5);if(el)el.textContent=d+' days '+h+' hrs left'}t();setInterval(t,60000)})();
+}catch(e){}</script><script>try{(function(){try{var U="https://services.leadconnectorhq.com/hooks/KD3tDIseBZEDisAbrLRN/webhook-trigger/7d3e9a52-4b1f-5c8e-9a61-2f0b7c4d8e15",S="jeri-coe-plumbing",K='asx-opened-'+S;if(!U||location.protocol!=='https:'||location.hostname!=='demo.aispeaks.io'||/[?&]noping\b/.test(location.search)||localStorage.getItem(K))return;localStorage.setItem(K,'1');fetch(U,{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify({slug:S,page:"t1",opened_at:new Date().toISOString()})}).catch(function(){})}catch(e){}})();
+}catch(e){}</script></body>
+</html>
