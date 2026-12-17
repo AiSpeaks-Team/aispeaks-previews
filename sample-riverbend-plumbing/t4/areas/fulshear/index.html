@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plumber in Fulshear, TX | Riverbend Demo Plumbing</title>
+<meta name="description" content="Plumber in Fulshear, TX: Riverbend Demo Plumbing handles water heaters, drain cleaning, leak detection, emergency plumbing and more. Questions answered. Call (713) 555-0142.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{--red:#D7262E;--red-d:#B01B22;--char:#18181B;--char2:#27272A;--ink:#18181B;--muted:#62626B;--line:#E4E4E7;--bg:#FAFAFA;--soft:#FDECEC}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.55;padding-bottom:62px}
+@media(min-width:901px){body{padding-bottom:0}}
+h1,h2,h3.big{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.95;letter-spacing:.5px}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 24px;font-weight:800;text-decoration:none;border:0;cursor:pointer;font-family:inherit;font-size:15px;text-transform:uppercase;letter-spacing:.8px;border-radius:0}
+.btn-r{background:var(--red);color:#fff}.btn-r:hover{background:var(--red-d)}
+.btn-k{background:var(--char);color:#fff}
+.btn-w{background:#fff;color:var(--char)}
+/* header */
+header{position:sticky;top:0;z-index:40;background:#fff;border-bottom:3px solid var(--char)}
+.hb{display:flex;justify-content:space-between;align-items:center;height:70px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo .sq{width:40px;height:40px;background:var(--red);display:grid;place-items:center;color:#fff;font-family:Anton;font-size:24px}
+.logo b{font-family:Anton;font-size:24px;letter-spacing:1px;font-weight:400;line-height:1}
+.logo small{display:block;font-size:10px;letter-spacing:3px;font-weight:800;color:var(--red)}
+.hr{display:flex;align-items:center;gap:0}
+.hr .ph{padding:0 20px;font-weight:800;font-size:18px;text-decoration:none;border-left:1px solid var(--line);line-height:70px}
+.hr .ph small{font-size:11px;color:var(--muted);letter-spacing:1px;margin-right:8px}
+.menu{background:var(--char);color:#fff;border:0;height:70px;width:70px;font-size:26px;cursor:pointer}
+@media(max-width:700px){.hr .ph{display:none}}
+.overlay{position:fixed;inset:0;background:var(--char);z-index:80;display:none;color:#fff;padding:30px}
+.overlay.open{display:block}
+.overlay button{position:absolute;top:18px;right:22px;background:none;border:0;color:#fff;font-size:40px;cursor:pointer}
+.overlay nav{margin-top:70px;display:grid;gap:6px}
+.overlay nav a{font-family:Anton;font-size:clamp(40px,8vw,76px);text-decoration:none;text-transform:uppercase;line-height:1.05}
+.overlay nav a:hover{color:var(--red)}
+.overlay p{margin-top:30px;color:#A1A1AA}
+/* hero */
+.hero{background:var(--char);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-10%;top:0;bottom:0;width:55%;background:var(--red);transform:skewX(-12deg);z-index:0}
+@media(max-width:960px){.hero::after{display:none}}
+.hg{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;padding:60px 22px 70px;align-items:center}
+@media(max-width:960px){.hg{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(52px,8vw,108px)}
+.hero h1 span{color:var(--red)}
+.hero p{color:#D4D4D8;font-size:18px;max-width:480px;margin:18px 0 26px}
+.hero .meta{display:flex;gap:26px;flex-wrap:wrap;font-weight:700;font-size:14px;margin-top:26px;color:#E4E4E7}
+.hero .meta b{display:block;font-family:Anton;font-size:30px;color:#fff;font-weight:400}
+/* wizard */
+.wiz{background:#fff;color:var(--ink);padding:28px;box-shadow:16px 16px 0 var(--char)}
+.wiz .bar{display:flex;gap:6px;margin-bottom:18px}
+.wiz .bar i{flex:1;height:6px;background:var(--line)}
+.wiz .bar i.on{background:var(--red)}
+.wiz .stepl{font-size:12px;font-weight:800;letter-spacing:2px;color:var(--red);text-transform:uppercase}
+.wiz h3{font-family:Anton;font-weight:400;font-size:32px;text-transform:uppercase;margin:4px 0 16px;line-height:1}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts button{text-align:left;border:2px solid var(--line);background:#fff;padding:14px;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer;display:flex;gap:10px;align-items:center}
+.opts button:hover{border-color:var(--red);background:var(--soft)}
+.opts.one{grid-template-columns:1fr}
+.back{background:none;border:0;color:var(--muted);font-weight:700;margin-top:14px;cursor:pointer;font-family:inherit}
+.result .lvl{display:inline-block;color:#fff;font-weight:800;font-size:12px;letter-spacing:1.5px;padding:6px 10px;text-transform:uppercase}
+.result h3{margin-top:12px}
+.result .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.result .row div{background:var(--bg);padding:12px;font-size:13px;color:var(--muted)}
+.result .row b{display:block;color:var(--ink);font-size:17px}
+.result .acts{display:grid;gap:8px}
+.bform{display:none;margin-top:12px;gap:8px}
+.bform.show{display:grid}
+.bform input{padding:13px;border:2px solid var(--line);font-size:16px;font-family:inherit}
+.bform input:focus{outline:none;border-color:var(--red)}
+.consent{display:flex;gap:8px;font-size:11px;color:var(--muted)}
+/* ticker */
+.tick{background:var(--red);color:#fff;overflow:hidden;white-space:nowrap;padding:14px 0;font-family:Anton;font-size:22px;letter-spacing:1px;text-transform:uppercase}
+.tick div{display:inline-block;animation:mq 30s linear infinite}
+.tick span{margin:0 26px}.tick span::after{content:"✕";margin-left:52px;opacity:.5;font-size:14px;vertical-align:middle}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:84px 0}
+.lab{font-weight:800;color:var(--red);letter-spacing:2px;text-transform:uppercase;font-size:13px}
+h2{font-size:clamp(44px,6vw,76px);margin:8px 0 14px}
+.sub{color:var(--muted);max-width:600px;font-size:17px}
+/* price menu */
+.pm{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px}
+@media(max-width:900px){.pm{grid-template-columns:1fr}}
+.menu-list{border-top:3px solid var(--char)}
+.mi{display:grid;grid-template-columns:1fr auto;gap:10px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.mi b{font-size:18px}
+.mi small{display:block;color:var(--muted);font-size:14px;font-weight:500}
+.mi span{font-family:Anton;font-size:28px;color:var(--red)}
+.fine{font-size:13px;color:var(--muted);margin-top:14px}
+/* guarantees */
+.gs{background:var(--char);color:#fff}
+.gs h2{color:#fff}
+.ggrid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:40px;border-top:1px solid #3F3F46}
+@media(max-width:900px){.ggrid{grid-template-columns:1fr 1fr}}
+.g{padding:30px 24px 30px 0;border-right:1px solid #3F3F46}
+.g:last-child{border-right:0}
+.g .n{font-family:Anton;font-size:80px;color:var(--red);line-height:1}
+.g h3{font-size:20px;margin:10px 0 8px;font-weight:800}
+.g p{color:#A1A1AA;font-size:15px}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+@media(max-width:800px){.gal{grid-template-columns:1fr}}
+.ba{aspect-ratio:4/3;background:repeating-linear-gradient(45deg,#F4F4F5 0 14px,#E4E4E7 14px 28px);display:grid;place-items:center;font-weight:800;color:var(--muted);position:relative;text-align:center;padding:10px}
+.ba em{position:absolute;left:0;top:0;background:var(--red);color:#fff;font-style:normal;font-size:12px;padding:6px 10px;letter-spacing:1px}
+/* reviews */
+.rq{background:var(--soft)}
+.slide{max-width:900px}
+.slide blockquote{font-family:Anton;text-transform:uppercase;font-size:clamp(30px,4.4vw,54px);line-height:1.05;margin:16px 0}
+.slide cite{font-style:normal;font-weight:800}
+.smp{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1.5px;background:#fff;padding:4px 10px;margin-left:10px;color:var(--muted)}
+.dots{display:flex;gap:8px;margin-top:24px}
+.dots button{width:40px;height:6px;border:0;background:#F3B7BA;cursor:pointer}
+.dots button.on{background:var(--red)}
+/* faq */
+.fq{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin-top:30px}
+@media(max-width:800px){.fq{grid-template-columns:1fr}}
+.fq div{border-top:3px solid var(--char);padding:18px 0 26px}
+.fq h3{font-size:19px;font-weight:800;margin-bottom:8px}
+.fq p{color:var(--muted)}
+.final{background:var(--red);color:#fff;text-align:center}
+.final h2{color:#fff}
+footer{background:var(--char);color:#A1A1AA;padding:50px 0 24px;font-size:14px}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:24px}
+@media(max-width:760px){.fg{grid-template-columns:1fr 1fr}}
+footer h4{color:#fff;text-transform:uppercase;letter-spacing:1.5px;font-size:13px;margin-bottom:10px}
+footer a{display:block;text-decoration:none;margin:5px 0}
+.legal{border-top:1px solid #3F3F46;margin-top:28px;padding-top:16px;font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.mb{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:1fr 1fr;z-index:50}
+.mb a{padding:18px;text-align:center;font-weight:800;text-decoration:none;color:#fff;background:var(--char);text-transform:uppercase;letter-spacing:1px;font-size:14px}
+.mb a:first-child{background:var(--red)}
+@media(min-width:901px){.mb{display:none}}
+/* chat */
+.chatbtn{position:fixed;right:20px;bottom:78px;z-index:60;width:62px;height:62px;background:var(--red);color:#fff;border:3px solid var(--char);cursor:pointer;font-size:26px;box-shadow:6px 6px 0 var(--char)}
+@media(min-width:901px){.chatbtn{bottom:24px}}
+.chat{position:fixed;right:20px;bottom:156px;z-index:60;width:340px;max-width:calc(100vw - 40px);background:#fff;border:3px solid var(--char);box-shadow:10px 10px 0 var(--char);display:none;flex-direction:column}
+@media(min-width:901px){.chat{bottom:100px}}
+.chat.open{display:flex}
+.chat-h{background:var(--char);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:800;text-transform:uppercase;letter-spacing:1px;font-size:14px}
+.chat-h small{display:block;font-weight:500;text-transform:none;letter-spacing:0;color:#A1A1AA}
+.chat-h button{background:none;border:0;color:#fff;font-size:24px;cursor:pointer}
+.msgs{padding:14px;height:250px;overflow:auto;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+.m{max-width:85%;padding:10px 13px;font-size:14px}
+.m.bot{background:#fff;border:1px solid var(--line);align-self:flex-start}
+.m.me{background:var(--red);color:#fff;align-self:flex-end}
+.quick{display:flex;flex-wrap:wrap;gap:6px;padding:10px;border-top:1px solid var(--line)}
+.quick button{font-size:12px;padding:6px 10px;border:2px solid var(--char);background:#fff;cursor:pointer;font-weight:800;font-family:inherit}
+.chat form{display:flex;border-top:2px solid var(--char)}
+.chat form input{flex:1;border:0;padding:12px;font-size:15px;font-family:inherit}
+.chat form button{border:0;background:var(--red);color:#fff;padding:0 16px;font-weight:800;cursor:pointer;font-family:inherit}
+</style>
+
+<style id="motion">
+@media (prefers-reduced-motion:no-preference){
+.mrv{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)!important}
+.mrv.in{opacity:1;transform:none}
+.hin{animation:hin .85s cubic-bezier(.2,.7,.2,1) both}
+@keyframes hin{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+.ring{position:relative;overflow:visible}
+.ring::before{content:"";position:absolute;inset:-3px;border-radius:inherit;box-shadow:0 0 0 0 currentColor;animation:ringp 2.2s infinite;pointer-events:none}
+@keyframes ringp{0%{box-shadow:0 0 0 0 var(--ringc,rgba(255,255,255,.55))}100%{box-shadow:0 0 0 14px rgba(255,255,255,0)}}
+.pop{animation:pop .6s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:none}}
+.wig{animation:pop .6s cubic-bezier(.2,1.5,.4,1) both,wig 5s 3s infinite}
+@keyframes wig{0%,88%,100%{rotate:0deg}90%{rotate:-12deg}92%{rotate:10deg}94%{rotate:-7deg}96%{rotate:4deg}}
+.slidein{animation:slidein .45s cubic-bezier(.2,.7,.2,1) both}
+@keyframes slidein{from{opacity:0;transform:translateY(-12px) scale(.98)}to{opacity:1;transform:none}}
+.m{animation:slidein .3s ease both}
+}
+.hero .btn-r,.mb a:first-child{--ringc:rgba(215,38,46,.6)}
+</style>
+<meta name="robots" content="noindex,nofollow"><link rel="canonical" href="https://demo.aispeaks.io/sample-riverbend-plumbing/t4/areas/fulshear/"><style>
+.asx-bar{position:relative;z-index:9999;background:#0b0f19;color:#fff;font:600 13px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center;text-align:center}
+.asx-bar b{color:#fff}.asx-bar .asx-dim{opacity:.75;font-weight:500}
+.asx-bar a.asx-cta{background:#FF6B1A;color:#fff;text-decoration:none;padding:7px 12px;border-radius:999px;font-weight:700;white-space:nowrap}
+.asx-themes{display:flex;gap:4px;align-items:center;flex-wrap:wrap;justify-content:center}
+.asx-themes span{opacity:.75;font-weight:500;margin-right:2px}
+.asx-themes a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:3px 9px;font-weight:600;font-size:12px}
+.asx-themes a.on{background:#fff;color:#0b0f19;border-color:#fff}
+.asx-logo{height:40px;width:auto;max-width:150px;object-fit:contain;background:#fff;border-radius:8px;padding:3px;margin-right:8px;vertical-align:middle;flex:none}
+.asx-hero{position:relative;overflow:hidden;isolation:isolate}
+.asx-hm{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.asx-hm img,.asx-hm video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.asx-hm::after{content:"";position:absolute;inset:0;background:var(--asx-ov);opacity:var(--asx-op)}
+@media (prefers-reduced-motion:reduce){.asx-hm video{display:none}}
+.asx-photo{background-size:cover!important;background-position:center!important;color:transparent!important;border:0!important}
+.asx-photo>*:not(em):not(.smp):not(.play):not(b):not(small){display:none}
+.asx-map{padding:0!important;overflow:hidden;background:#dfe4ec!important}
+.asx-map iframe{width:100%;height:100%;min-height:inherit;border:0;display:block}
+.asx-vid{background-size:cover!important;background-position:center!important}
+.asx-tile{background-size:cover!important;background-position:center!important;color:#fff!important}
+.asx-tile h3,.asx-tile p{color:#fff!important}
+.asx-fill{border-bottom:2px dashed currentColor;opacity:.85;font-style:italic;cursor:help;white-space:nowrap}
+.asx-exp{position:fixed;inset:0;z-index:100000;background:rgba(8,12,22,.92);display:none;align-items:center;justify-content:center;padding:24px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.asx-exp.on{display:flex}
+.asx-exp div{background:#fff;color:#0b0f19;max-width:460px;border-radius:16px;padding:28px;text-align:center}
+.asx-exp h2{font-size:24px;margin:0 0 10px}.asx-exp p{margin:0 0 18px;color:#475569}
+.asx-exp a{display:inline-block;background:#FF6B1A;color:#fff;text-decoration:none;padding:12px 18px;border-radius:10px;font-weight:700;margin:4px}
+.asx-exp a.alt{background:#0b0f19}
+:root{--red:#1E7D76;--red-d:#196661;--soft:#EFF6F5}</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Plumber", "name": "Riverbend Demo Plumbing", "telephone": "+1-713-555-0142", "address": {"@type": "PostalAddress", "addressLocality": "Katy", "addressRegion": "TX"}, "areaServed": ["Katy", "Cypress", "Fulshear", "Richmond", "Sugar Land", "Brookshire"], "foundingDate": "2009", "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Services", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Water Heater Repair & Replacement"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Drain Cleaning"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Leak Detection & Repair"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Emergency Plumbing"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Toilets, Faucets & Fixtures"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Sewer Lines & Repiping"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Gas Line Service"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Water Softeners & Filtration"}}]}, "logo": "https://demo.aispeaks.io/niches/plumbing/sample-logo.svg"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://demo.aispeaks.io/sample-riverbend-plumbing/t4/"}, {"@type": "ListItem", "position": 2, "name": "Areas", "item": "https://demo.aispeaks.io/sample-riverbend-plumbing/t4/areas/"}, {"@type": "ListItem", "position": 3, "name": "Plumber in Fulshear", "item": "https://demo.aispeaks.io/sample-riverbend-plumbing/t4/areas/fulshear/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do you serve Fulshear, TX?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Riverbend Demo Plumbing serves Fulshear and nearby Katy, Cypress, Richmond, Sugar Land. Call (713) 555-0142 to book."}}, {"@type": "Question", "name": "How do I get a plumber to my Fulshear home?", "acceptedAnswer": {"@type": "Answer", "text": "Call (713) 555-0142 . Tell us the problem and your address, and you get an arrival window for Fulshear."}}, {"@type": "Question", "name": "What plumbing jobs do you handle in Fulshear?", "acceptedAnswer": {"@type": "Answer", "text": "Water heaters; Drain cleaning; Leak detection; Emergency plumbing; Toilets & fixtures; Sewer & repiping; Gas lines; Water quality."}}, {"@type": "Question", "name": "Is there a trip fee to Fulshear?", "acceptedAnswer": {"@type": "Answer", "text": "Ask when you call. Any service or trip fee for Fulshear is shared before anyone heads your way."}}, {"@type": "Question", "name": "What does a water heater or drain job cost in Fulshear?", "acceptedAnswer": {"@type": "Answer", "text": "Water heaters: Tank replacement: about $1,300 to $3,500 installed. Tankless: about $2,500 to $6,000 or more installed. Drain cleaning: Single drain clog: about $150 to $450. Main line clearing: about $250 to $800. Hydro-jetting: about $400 to $1,000 or more. These are typical planning ranges to confirm; you get the real price for your Fulshear home before work starts."}}]}</script><style>
+.asx-pg{max-width:1080px;margin:0 auto;padding:22px 20px 56px;color:var(--ink,#111);line-height:1.6;font-size:17px}
+.asx-pg *{box-sizing:border-box}
+.asx-pg a{color:var(--P)}
+.asx-crumbs{font-size:13px;color:var(--muted,#555);margin:0 0 10px}
+.asx-crumbs a{color:inherit}
+.asx-sub{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 22px;padding:0;list-style:none}
+.asx-sub a{display:inline-block;padding:7px 13px;border:1px solid var(--line,#ddd);border-radius:999px;text-decoration:none;color:var(--ink,#111);font-weight:600;font-size:14px;background:#fff}
+.asx-sub a.on{background:var(--P);border-color:var(--P);color:#fff}
+.asx-pg h1{font-size:clamp(30px,4.4vw,46px);line-height:1.08;margin:6px 0 14px;color:var(--P)}
+.asx-pg h2{font-size:clamp(22px,2.6vw,30px);line-height:1.15;margin:40px 0 12px;color:var(--P)}
+.asx-pg h3{font-size:18px;margin:0 0 6px}
+.asx-ans{border-left:5px solid var(--A);background:#fff;padding:16px 18px;border-radius:10px;font-size:18px;box-shadow:0 1px 0 var(--line,#e5e5e5)}
+.asx-ans b{color:var(--P)}
+.asx-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:16px 0 0;padding:0;list-style:none}
+.asx-facts li{background:#fff;border:1px solid var(--line,#e5e5e5);border-radius:10px;padding:10px 12px;font-size:15px}
+.asx-facts li span{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted,#666);font-weight:700}
+.asx-btns{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0}
+.asx-btn{display:inline-block;background:var(--A);color:var(--ON)!important;text-decoration:none;font-weight:800;padding:12px 18px;border-radius:10px}
+.asx-btn.alt{background:var(--P);color:#fff!important}
+.asx-pg ul.asx-list{padding-left:20px;margin:8px 0}
+.asx-pg ul.asx-list li{margin:4px 0}
+.asx-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:12px 0 0}
+.asx-card{display:block;background:#fff;border:1px solid var(--line,#e5e5e5);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink,#111)!important}
+.asx-card b{display:block;color:var(--P);font-size:17px;margin-bottom:4px}
+.asx-card small{color:var(--muted,#666);font-size:14px}
+.asx-qa details{background:#fff;border:1px solid var(--line,#e5e5e5);border-radius:10px;margin:8px 0;padding:0}
+.asx-qa summary{cursor:pointer;font-weight:700;padding:13px 16px;list-style:none}
+.asx-qa summary::-webkit-details-marker{display:none}
+.asx-qa summary:after{content:"+";float:right;color:var(--A);font-weight:800}
+.asx-qa details[open] summary:after{content:"\2212"}
+.asx-qa details p{margin:0;padding:0 16px 14px}
+.asx-cost{background:#fff;border:1px dashed var(--A);border-radius:10px;padding:12px 14px;font-size:15px}
+.asx-cost small{display:block;color:var(--muted,#666);margin-top:6px}
+.asx-sec{margin:0;padding:0}
+.asx-band{background:var(--P);color:#fff;border-radius:14px;padding:22px;margin:44px 0 0}
+.asx-band h2{color:#fff;margin:0 0 6px}
+.asx-band p{margin:0}
+.asx-meta{font-size:14px;color:var(--muted,#666)}
+.asx-explore{max-width:1100px;margin:0 auto;padding:40px 20px}
+@media(max-width:640px){.asx-pg{font-size:16px}.asx-ans{font-size:16px}}
+</style></head>
+<body><div class="asx-bar" role="region" aria-label="Ai Speaks preview"><span>Preview built for <b>Riverbend Demo Plumbing</b> by Ai Speaks</span><span class="asx-dim">Live through Jan 2 · <span id="asx-left"></span></span><span class="asx-themes"><span>Try a design:</span><a href="/sample-riverbend-plumbing/t1/areas/fulshear/" title="Rapid Response">1</a><a href="/sample-riverbend-plumbing/t2/areas/fulshear/" title="Search &amp; Schedule">2</a><a href="/sample-riverbend-plumbing/t3/areas/fulshear/" title="Hometown">3</a><a href="/sample-riverbend-plumbing/t4/areas/fulshear/" class="on" title="Problem Solver">4</a><a href="/sample-riverbend-plumbing/t5/areas/fulshear/" title="Book-First Pro">5</a><a href="/sample-riverbend-plumbing/t6/areas/fulshear/" title="Hot &amp; Cold">6</a><a href="/sample-riverbend-plumbing/t7/areas/fulshear/" title="Photo Quote">7</a></span><a class="asx-cta" href="https://api.leadconnectorhq.com/widget/booking/YhuZbXDNMGYocFzZ39Zn" target="_blank" rel="noopener">Keep this site: book a free Mic Check</a></div>
+
+<header>
+ <div class="wrap hb" style="padding-right:0">
+  <a class="logo" href="/sample-riverbend-plumbing/t4/"><img class="asx-logo" src="https://demo.aispeaks.io/niches/plumbing/sample-logo.svg" alt="Riverbend Demo Plumbing logo" onerror="this.remove()"><span><b>RIVERBEND</b><small>PLUMBING</small></span></a>
+  <div class="hr">
+   <a class="ph" href="tel:+17135550142"><small>24/7</small>(713) 555-0142</a>
+   <button class="menu" id="menu" aria-label="Open menu">☰</button>
+  </div>
+ </div>
+</header>
+<div class="overlay" id="ov" role="dialog" aria-label="Menu">
+ <button id="close" aria-label="Close menu">×</button>
+ <nav><a href="/sample-riverbend-plumbing/t4/#check">Diagnose It</a><a href="/sample-riverbend-plumbing/t4/#prices">Prices</a><a href="/sample-riverbend-plumbing/t4/#promise">Guarantees</a><a href="/sample-riverbend-plumbing/t4/#work">Our Work</a><a href="/sample-riverbend-plumbing/t4/#faq">FAQ</a></nav>
+ <p>(713) 555-0142 · Open 24/7 · State Lic. #<span class="asx-fill" title="Confirmed with you on our call">license #</span></p>
+</div>
+
+<main id="top"><div class="asx-pg" style="--P:var(--char);--A:var(--red);--ON:#fff"><p class="asx-crumbs"><a href="/sample-riverbend-plumbing/t4/">Home</a> › <a href="/sample-riverbend-plumbing/t4/areas/">Areas</a> › Plumber in Fulshear</p><nav aria-label="Site"><ul class="asx-sub"><li><a href="/sample-riverbend-plumbing/t4/">Home</a></li><li><a href="/sample-riverbend-plumbing/t4/services/">Services</a></li><li><a href="/sample-riverbend-plumbing/t4/areas/" class="on">Areas</a></li><li><a href="/sample-riverbend-plumbing/t4/about/">About</a></li><li><a href="/sample-riverbend-plumbing/t4/faq/">FAQ</a></li><li><a href="/sample-riverbend-plumbing/t4/blog/">Tips</a></li><li><a href="/sample-riverbend-plumbing/t4/contact/">Contact</a></li></ul></nav><h1>Plumber in Fulshear, TX</h1><div class="asx-ans"><b>Riverbend Demo Plumbing</b> is a local plumber based in Katy, serving <b>Fulshear, TX</b> and nearby Katy, Cypress, Richmond, Sugar Land, and handles water heaters, drain cleaning, leak detection, emergency plumbing, toilets & fixtures and more. Call <a href="tel:+17135550142"><b>(713) 555-0142</b></a> to book.</div><ul class="asx-facts"><li><span>Call</span><a href="tel:+17135550142">(713) 555-0142</a></li><li><span>Service area</span>Katy, Cypress, Fulshear, Richmond, Sugar Land, Brookshire</li><li><span>Hours</span>Call (713) 555-0142 for current hours · emergencies 24/7</li><li><span>Licensed & insured</span><span class="asx-fill" title="Confirmed with you on our call">license #</span></li><li><span>Serving the area since</span>2009</li></ul><div class="asx-btns"><a class="asx-btn" href="tel:+17135550142">Call (713) 555-0142</a><a class="asx-btn alt" href="/sample-riverbend-plumbing/t4/contact/">Book or ask a question</a></div><div class="asx-sec"><h2>Plumbing services in Fulshear</h2><div class="asx-cards"><a class="asx-card" href="/sample-riverbend-plumbing/t4/services/water-heaters/"><b>Water heaters in Fulshear</b><small>No hot water, a leaking tank, rusty water or a heater that pops and rumbles usually means a part is failing or the tank is near the end of its life.</small></a><a class="asx-card" href="/sample-riverbend-plumbing/t4/services/drain-cleaning/"><b>Drain cleaning in Fulshear</b><small>One slow drain is usually a local clog.</small></a><a class="asx-card" href="/sample-riverbend-plumbing/t4/services/leak-detection/"><b>Leak detection in Fulshear</b><small>A water bill that jumps for no reason, a meter that keeps spinning with everything off, or a warm spot on the floor are signs of a hidden leak.</small></a><a class="asx-card" href="/sample-riverbend-plumbing/t4/services/emergency-plumbing/"><b>Emergency plumbing in Fulshear</b><small>When water is coming in where it should not, the first job is stopping it.</small></a><a class="asx-card" href="/sample-riverbend-plumbing/t4/services/toilets-fixtures/"><b>Toilets &amp; fixtures in Fulshear</b><small>Running toilets, dripping faucets and wobbly fixtures waste water every day.</small></a><a class="asx-card" href="/sample-riverbend-plumbing/t4/services/sewer-repiping/"><b>Sewer &amp; repiping in Fulshear</b><small>Tree roots, sagging lines and old pipe materials cause repeat backups and leaks.</small></a><a class="asx-card" href="/sample-riverbend-plumbing/t4/services/gas-lines/"><b>Gas lines in Fulshear</b><small>Gas work needs to be done right the first time.</small></a><a class="asx-card" href="/sample-riverbend-plumbing/t4/services/water-quality/"><b>Water quality in Fulshear</b><small>Hard water leaves spots, scale on fixtures and buildup inside water heaters.</small></a></div></div><div class="asx-sec asx-qa"><h2>Questions Fulshear homeowners ask</h2><details><summary>Do you serve Fulshear, TX?</summary><p>Yes. Riverbend Demo Plumbing serves Fulshear and nearby Katy, Cypress, Richmond, Sugar Land. Call (713) 555-0142 to book.</p></details><details><summary>How do I get a plumber to my Fulshear home?</summary><p>Call <a href="tel:+17135550142">(713) 555-0142</a>. Tell us the problem and your address, and you get an arrival window for Fulshear.</p></details><details><summary>What plumbing jobs do you handle in Fulshear?</summary><p>Water heaters; Drain cleaning; Leak detection; Emergency plumbing; Toilets &amp; fixtures; Sewer &amp; repiping; Gas lines; Water quality.</p></details><details><summary>Is there a trip fee to Fulshear?</summary><p>Ask when you call. Any service or trip fee for Fulshear is shared before anyone heads your way.</p></details><details><summary>What does a water heater or drain job cost in Fulshear?</summary><p>Water heaters: Tank replacement: about $1,300 to $3,500 installed. Tankless: about $2,500 to $6,000 or more installed. Drain cleaning: Single drain clog: about $150 to $450. Main line clearing: about $250 to $800. Hydro-jetting: about $400 to $1,000 or more. These are typical planning ranges to confirm; you get the real price for your Fulshear home before work starts.</p></details></div><div class="asx-sec"><h2>Typical costs in Fulshear</h2><ul class="asx-list"><li><a href="/sample-riverbend-plumbing/t4/services/water-heaters/">Water heaters</a>: Tank replacement: about $1,300 to $3,500 installed. Tankless: about $2,500 to $6,000 or more installed.</li><li><a href="/sample-riverbend-plumbing/t4/services/drain-cleaning/">Drain cleaning</a>: Single drain clog: about $150 to $450. Main line clearing: about $250 to $800. Hydro-jetting: about $400 to $1,000 or more.</li><li><a href="/sample-riverbend-plumbing/t4/services/leak-detection/">Leak detection</a>: Leak location: about $150 to $500. Slab leak repair: about $1,500 to $4,500 or more.</li><li><a href="/sample-riverbend-plumbing/t4/services/emergency-plumbing/">Emergency plumbing</a>: Service or diagnostic call: about $75 to $250. After-hours and weekend visits often cost more.</li><li><a href="/sample-riverbend-plumbing/t4/services/toilets-fixtures/">Toilets &amp; fixtures</a>: Toilet repair: about $150 to $350. Toilet replacement: about $350 to $900 installed. Faucet replacement: about $200 to $500 installed.</li></ul><p class="asx-meta">Typical range in many U.S. markets, shown for planning only. Your price depends on the details below, and you get a written quote before any work starts if you ask for one.</p></div><div class="asx-sec"><h2>Nearby areas we serve</h2><p><a href="/sample-riverbend-plumbing/t4/areas/katy/">Katy</a> · <a href="/sample-riverbend-plumbing/t4/areas/cypress/">Cypress</a> · <a href="/sample-riverbend-plumbing/t4/areas/richmond/">Richmond</a> · <a href="/sample-riverbend-plumbing/t4/areas/sugar-land/">Sugar Land</a> · <a href="/sample-riverbend-plumbing/t4/areas/brookshire/">Brookshire</a></p></div><div class="asx-sec asx-band"><h2>Talk to a plumber</h2><p>Need a plumber in Fulshear? Call or send a question.</p><div class="asx-btns"><a class="asx-btn" href="tel:+17135550142">Call (713) 555-0142</a><a class="asx-btn alt" href="/sample-riverbend-plumbing/t4/contact/">Book or ask a question</a></div></div></div></main>
+
+<footer>
+ <div class="wrap">
+  <div class="fg">
+   <div><h4>Riverbend Demo Plumbing</h4><p>Katy, TX<br>(713) 555-0142 · Open 24/7<br>State Lic. #<span class="asx-fill" title="Confirmed with you on our call">license #</span></p></div>
+   <div><h4>Fixes</h4><a href="/sample-riverbend-plumbing/t4/#check">Drains</a><a href="/sample-riverbend-plumbing/t4/#check">Water Heaters</a><a href="/sample-riverbend-plumbing/t4/#check">Leaks</a><a href="/sample-riverbend-plumbing/t4/#check">Sewer</a></div>
+   <div><h4>Why Us</h4><a href="/sample-riverbend-plumbing/t4/#prices">Price Menu</a><a href="/sample-riverbend-plumbing/t4/#promise">Guarantees</a><a href="/sample-riverbend-plumbing/t4/#work">Our Work</a></div>
+   <div><h4>Help</h4><a href="/sample-riverbend-plumbing/t4/#faq">FAQ</a><a href="/sample-riverbend-plumbing/t4/#check">Diagnose It</a><a href="tel:+17135550142">Call Us</a></div>
+  </div>
+  <div class="legal"><span>© 2026 Riverbend Demo Plumbing. Preview site built by Ai Speaks.</span><span>Template 4 · Problem Solver · built by Ai Speaks</span></div>
+ </div>
+</footer>
+
+<div class="mb"><a href="tel:+17135550142">Call 24/7</a><a href="/sample-riverbend-plumbing/t4/#check">Diagnose It</a></div>
+
+<button class="chatbtn" id="cb" aria-label="Chat">💬</button>
+<div class="chat" id="chat" role="dialog" aria-label="Chat">
+ <div class="chat-h"><div>Riverbend Live<small>Instant replies, 24/7</small></div><button id="cx" aria-label="Close">×</button></div>
+ <div class="msgs" id="msgs"></div>
+ <div class="quick" id="quick"></div>
+ <form id="cf"><input id="ci" placeholder="What's the problem?" aria-label="Message"><button>Send</button></form>
+</div>
+
+<script>(function(){var d=document,g=d.getElementById.bind(d),q=d.querySelector.bind(d),M={"check": "\u003cdiv id=\"check\">\u003c/div>", "wiz": "\u003cdiv class=\"wiz\" id=\"wiz\" aria-live=\"polite\">\u003c/div>", "tk": "\u003cdiv id=\"tk\">\u003c/div>", "slide": "\u003cdiv class=\"slide\" id=\"slide\">\u003c/div>", "dots": "\u003cdiv class=\"dots\" id=\"dots\">\u003c/div>"},C={},h=null;function hold(){if(!h){h=d.createElement('div');h.hidden=true;h.setAttribute('aria-hidden','true');(d.body||d.documentElement).appendChild(h)}return h}function make(i){if(C[i])return C[i];var e;if(M[i]){var t=d.createElement('template');t.innerHTML=M[i];e=t.content.firstElementChild}if(!e)e=d.createElement('div');hold().appendChild(e);C[i]=e;return e}window.__asxMake=make;window.__asxHas=function(i){return !!g(i)};d.getElementById=function(i){return g(i)||make(i)};d.querySelector=function(s){var r=q(s);if(r)return r;var m=/^#([\w-]+)$/.exec(s);return m?make(m[1]):d.createElement('div')};})();</script><script>(function(){var I=[];I.forEach(function(i){if(/^[A-Za-z_$][\w$]*$/.test(i)&&!window.__asxHas(i)){try{window[i]=window.__asxMake(i)}catch(e){}}})})();</script><script>try{
+/* wizard data: area -> symptoms -> [label, level, service, price, note] */
+const A={
+ kitchen:['🍳 Kitchen',[['Sink draining slowly or clogged','sc','Drain Clearing','your price+','Avoid chemical cleaners. They rarely reach the real clog.'],['Leak under the sink','sd','Leak Repair','your price+','Put a bowl under it and close the valves under the sink.'],['Garbage disposal jammed or humming','sc','Disposal Repair','your price+','Turn it off at the switch before reaching in. Never use your hand.'],['Low water pressure at faucet','sc','Fixture Repair','your price+','Often a clogged aerator. If several taps are low, it is bigger.']]],
+ bath:['🛁 Bathroom',[['Toilet clogged or overflowing','sd','Toilet Repair','your price+','Close the valve behind the toilet. Stop flushing.'],['Toilet keeps running','sc','Toilet Repair','your price+','Can waste 25+ gallons a day. Usually a quick fix.'],['Shower or tub draining slowly','sc','Drain Clearing','your price+','Hair and soap buildup are the usual culprits.'],['Water on the floor around toilet','sd','Toilet Reseal','your price+','Could be a failed wax ring. Water can damage the subfloor.']]],
+ heater:['🔥 Water Heater',[['No hot water at all','sd','Water Heater Repair','your price+','Check the breaker or pilot light first.'],['Tank is leaking','em','Water Heater Replacement','your price+','Shut off power or gas and close the cold-water valve on top.'],['Popping or rumbling noise','sc','Water Heater Flush','your price+','Sediment buildup. A flush may extend its life.'],['Rusty or smelly hot water','sd','Water Heater Service','your price+','Could be the anode rod or a failing tank.']]],
+ whole:['🏠 Whole House',[['Several drains backing up','em','Main Line Clearing','your price+','Stop using water. This points to the main sewer line.'],['Sewage smell inside or outside','em','Sewer Inspection','your price+','Keep everyone away from any sewage. Call now.'],['Water bill jumped for no reason','sd','Leak Detection','your price+','A hidden or slab leak is likely. We find it without tearing up walls.'],['Low pressure everywhere','sc','Pressure / Repipe Check','your price+','Could be the pressure regulator or aging pipes.'],['Smell gas','gas','Gas Line Repair','Call','Leave the home now. From outside, call 911 or your gas company.']]],
+ outside:['🌳 Outside',[['Water pooling or soggy lawn','sd','Water / Sewer Line Repair','your price+','Could be a broken supply or sewer line.'],['Outdoor faucet leaking','sc','Hose Bib Repair','your price+','Shut it off inside if you can find the valve.'],['Burst or frozen pipe','em','Emergency Pipe Repair','your price+','Shut off the main water valve right away.']]],
+ other:['❓ Not sure',[['I just need a plumber','sc','Service Call','your price','Tell us what you see or hear. A photo helps.']]]
+};
+const LV={em:['Emergency · call now','#D7262E'],gas:['Danger · get out first','#000'],sd:['Same-day recommended','#EA580C'],sc:['Schedule this week','#15803D']};
+const W=document.getElementById('wiz');let st={};
+function bar(n){return `<div class="bar">${[1,2,3].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div>`}
+function step1(){st={};W.innerHTML=bar(1)+`<div class="stepl">Step 1 of 3</div><h3>Where's the problem?</h3><div class="opts">${Object.entries(A).map(([k,v])=>`<button data-k="${k}">${v[0]}</button>`).join('')}</div>`;W.querySelectorAll('button').forEach(b=>b.onclick=()=>{st.a=b.dataset.k;step2()})}
+function step2(){const a=A[st.a];W.innerHTML=bar(2)+`<div class="stepl">Step 2 of 3 · ${a[0]}</div><h3>What's happening?</h3><div class="opts one">${a[1].map((s,i)=>`<button data-i="${i}">${s[0]}</button>`).join('')}</div><button class="back" id="bk">← Back</button>`;W.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{st.s=a[1][b.dataset.i];step3()});document.getElementById('bk').onclick=step1}
+function step3(){W.innerHTML=bar(3)+`<div class="stepl">Step 3 of 3</div><h3>Is water actively leaking or backing up right now?</h3><div class="opts"><button data-v="1">💧 Yes, right now</button><button data-v="0">👍 No, it's contained</button></div><button class="back" id="bk">← Back</button>`;W.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{st.now=b.dataset.v==='1';result()});document.getElementById('bk').onclick=step2}
+function result(){const s=st.s;let lv=s[1];if(st.now&&lv!=='gas')lv='em';const L=LV[lv];
+ W.innerHTML=`<div class="result"><span class="lvl" style="background:${L[1]}">${L[0]}</span><h3>${s[2]}</h3><p style="color:var(--muted)">${s[4]}</p><div class="row"><div>Typical starting price<b>${s[3]}</b></div><div>Next opening<b>${lv==='em'||lv==='gas'?'Dispatch now':lv==='sd'?'Today':'Tomorrow AM'}</b></div></div><div class="acts"><a class="btn btn-r" href="tel:+17135550142">Call (713) 555-0142</a><button class="btn btn-k" id="bkme">Book online instead</button></div><form class="bform" id="bf"><input placeholder="Name" required autocomplete="name"><input type="tel" placeholder="Mobile phone" required autocomplete="tel"><label class="consent"><input type="checkbox" required> I agree to receive calls and texts (including automated and AI-assisted) about this request. Msg &amp; data rates may apply. Reply STOP to opt out.</label><button class="btn btn-r">Send to dispatch</button></form><button class="back" id="again">↺ Start over</button></div>`;
+ document.getElementById('bkme').onclick=()=>document.getElementById('bf').classList.add('show');
+ document.getElementById('bf').onsubmit=e=>{e.preventDefault();W.innerHTML=`<div class="result"><span class="lvl" style="background:#15803D">Request received</span><h3>${s[2]}: we're on it</h3><p style="color:var(--muted)">Demo. Live, the diagnosis and contact land in the contact manager, the customer gets an instant text, and dispatch is alerted.</p><button class="back" id="again">↺ Start over</button></div>`;document.getElementById('again').onclick=step1};
+ document.getElementById('again').onclick=step1}
+step1();
+/* ticker */
+const T=['Drain Cleaning','Water Heaters','Leak Detection','Slab Leaks','Sewer Lines','Hydro Jetting','Repiping','Toilets','Gas Lines','Water Softeners','Disposals','Camera Inspection'];
+document.getElementById('tk').innerHTML=[...T,...T].map(t=>`<span>${t}</span>`).join('');
+/* reviews slider */
+const RV=[['“Your strongest customer quote goes here, big and bold.”','Customer · Katy'],['“Second review slot. Short, punchy reviews read best at this size.”','Customer · Katy'],['“Third review slot. Pulled automatically from Google.”','Customer · Katy']];
+const sl=document.getElementById('slide'),dt=document.getElementById('dots');let ri=0;
+function showR(i){ri=i;sl.innerHTML=`<div style="color:var(--red);font-size:22px;margin-top:14px">★★★★★</div><blockquote>${RV[i][0]}</blockquote><cite>${RV[i][1]}</cite>`;[...dt.children].forEach((b,j)=>b.classList.toggle('on',j===i))}
+RV.forEach((r,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Review '+(i+1));b.onclick=()=>showR(i);dt.appendChild(b)});showR(0);setInterval(()=>showR((ri+1)%RV.length),6000);
+/* menu */
+const ov=document.getElementById('ov');document.getElementById('menu').onclick=()=>ov.classList.add('open');document.getElementById('close').onclick=()=>ov.classList.remove('open');ov.querySelectorAll('a').forEach(a=>a.onclick=()=>ov.classList.remove('open'));
+/* chat */
+const chat=document.getElementById('chat'),msgs=document.getElementById('msgs'),quick=document.getElementById('quick');
+const R=[[/gas|smell/,'Get out of the house first and call 911 or your gas company from outside. Then call us to repair the line.'],[/burst|flood|leak/,'Shut off your main water valve now if you can. Want a plumber dispatched? Send your number and address.'],[/hot water|heater/,'Is the tank leaking or just not heating? Leaking is an emergency. No heat is usually a same-day fix.'],[/clog|drain|toilet|backup/,'One drain or several? Several means the main line. We can get there today.'],[/price|cost|how much/,'Check the price menu on this page. Diagnosis is your price, credited to the repair.'],[/book|schedule/,'Use the 3-tap checker at the top of the page, or send your number and we will call you.']];
+function say(t,me){const d=document.createElement('div');d.className='m '+(me?'me':'bot');d.textContent=t;msgs.appendChild(d);msgs.scrollTop=1e5}
+function reply(t){const r=R.find(x=>x[0].test(t.toLowerCase()));setTimeout(()=>say(r?r[1]:'Got it. Drop your number and a plumber will text you in minutes.'),500)}
+['Leak','No hot water','Clog','Prices','Book'].forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{say(t,1);reply(t)};quick.appendChild(b)});
+document.getElementById('cb').onclick=()=>{chat.classList.toggle('open');if(!msgs.children.length)say('Hey! Tell me what is going on and I will point you to the fix.')};
+document.getElementById('cx').onclick=()=>chat.classList.remove('open');
+document.getElementById('cf').onsubmit=e=>{e.preventDefault();const v=document.getElementById('ci').value.trim();if(!v)return;say(v,1);reply(v);e.target.reset()};
+
+}catch(e){}</script>
+
+<script id="motionjs">try{
+(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const C={hin:'.hero h1,.hero p,.hero .btn-r,.hero .meta,.wiz',ring:'.hero .btn-r,.mb a:first-child',wig:'.chatbtn',rv:'.lab,h2,.sub,.mi,.g,.ba,.fq>div,.final .btn,footer .fg>div',dyn:'.result,.stepl',dynroot:'#wiz'};
+document.querySelectorAll(C.hin).forEach((e,i)=>{e.classList.add('hin');e.style.animationDelay=(i*.11)+'s'});
+document.querySelectorAll(C.ring).forEach(e=>e.classList.add('ring'));
+document.querySelectorAll(C.wig).forEach(e=>e.classList.add('wig'));
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const t=en.target;t.classList.add('in');io.unobserve(t);setTimeout(()=>{t.classList.remove('mrv','in');t.style.transitionDelay=''},1400)}}),{threshold:0,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll(C.rv).forEach(e=>{if(e.closest('.hin'))return;const sib=[...e.parentElement.children].filter(x=>x.matches(C.rv));e.style.transitionDelay=Math.min(Math.max(sib.indexOf(e),0),6)*.09+'s';e.classList.add('mrv');io.observe(e)});
+const obs=new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1&&n.matches&&n.matches(C.dyn)){n.classList.add('slidein')}})));
+document.querySelectorAll(C.dynroot).forEach(r=>obs.observe(r,{childList:true}));
+const W=document.getElementById('wiz');new MutationObserver(()=>{W.classList.remove('slidein');void W.offsetWidth;W.classList.add('slidein')}).observe(W,{childList:true});const S=document.getElementById('slide');new MutationObserver(()=>{S.classList.remove('slidein');void S.offsetWidth;S.classList.add('slidein')}).observe(S,{childList:true});
+})();
+
+}catch(e){}</script>
+<div class="asx-exp" id="asx-exp" role="dialog" aria-label="Preview expired"><div><h2>This preview has expired</h2><p>The site we built for Riverbend Demo Plumbing is on pause. Want it back? Book a free 15-minute Mic Check and we will turn it back on.</p><a href="https://api.leadconnectorhq.com/widget/booking/YhuZbXDNMGYocFzZ39Zn" target="_blank" rel="noopener">Book a free Mic Check</a><a class="alt" href="tel:+12818005080">Call (281) 800-5080</a></div></div><script>try{(function(){var E=new Date('2027-01-02T23:59:59-06:00').getTime();function t(){var n=Date.now(),l=E-n,el=document.getElementById('asx-left');if(l<=0){document.getElementById('asx-exp').classList.add('on');if(el)el.textContent='expired';return}var d=Math.floor(l/864e5),h=Math.floor(l%864e5/36e5);if(el)el.textContent=d+' days '+h+' hrs left'}t();setInterval(t,60000)})();
+}catch(e){}</script></body>
+</html>

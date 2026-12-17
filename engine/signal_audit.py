@@ -60,7 +60,7 @@ def robots_blocks(robots, agent):
     return any(k == "disallow" and v == "/" for k, v in rules) and not any(k == "allow" and v == "/" for k, v in rules)
 
 
-def audit(doc, robots=None, sitemap=None, llms=None, url=None):
+def audit(doc, robots=None, sitemap=None, llms=None, url=None, site=None):
     r = {}
     txt = visible_text(doc)
     ld = jsonld(doc)
@@ -123,7 +123,8 @@ def audit(doc, robots=None, sitemap=None, llms=None, url=None):
         blocked = [b for b in AI_BOTS if robots_blocks(robots, b)]
         put("A1", "fail" if blocked else "pass", ("blocked: " + ", ".join(blocked)) if blocked else "all allowed")
     words = len(txt.split())
-    js_faq = bool(re.search(r"innerHTML\s*=\s*F\.map", doc)) and not re.search(r'id="(faqs|accs)"[^>]*>\s*<div', doc)
+    js_faq = (bool(re.search(r"innerHTML\s*=\s*F\.map", doc)) and not re.search(r'id="(faqs|accs)"[^>]*>\s*<div', doc)
+              and not re.search(r"<summary[^>]*>[^<]*\?", doc))
     put("A2", "pass" if words >= 300 and not js_faq else ("partial" if words >= 300 else "fail"),
         f"{words} words in HTML" + ("; FAQs drawn by script only" if js_faq else ""))
     first = txt[: max(len(txt) * 3 // 10, 400)]
@@ -163,6 +164,8 @@ def audit(doc, robots=None, sitemap=None, llms=None, url=None):
     put("A13", "partial" if re.search(r"(blog|tips|article)", txt, re.I) else "fail",
         "tips/blog section present; recency checked on the live site" if dated or re.search(r"(blog|tips)", txt, re.I) else "no blog")
 
+    if site:
+        _site_overrides(r, put, site)
     for c in STANDARD:
         if c["id"] not in r:
             r[c["id"]] = dict(status="needs_check", earned=None, note=c["who"])
@@ -188,6 +191,86 @@ def read(path):
     return None
 
 
+# ---------- whole-site audit (multi-page demos and live sites) ----------
+
+# when each non-automatable check is delivered after a client signs (the "Path to 100")
+DELIVERY = {
+    "C1": "onboarding (week 1-4)", "C2": "onboarding (week 1-4)", "C11": "onboarding (week 1-4)",
+    "C18": "onboarding (week 1-4)", "A10": "onboarding (week 1-4)", "A12": "onboarding (week 1-4)",
+    "C16": "monthly", "A14": "monthly",
+}
+PAGE_CHECKS = ["C3", "C4", "C5", "C6", "C9", "C10", "C12", "C15", "C17", "A2", "A3", "A4", "A5", "A6", "A7", "A8"]
+
+
+def _site_overrides(r, put, site):
+    """Site-level facts replace single-page guesses: service pages, cities across the site, blog freshness."""
+    n_svc = site.get("service_pages", 0)
+    put("C7", "pass" if n_svc >= 4 else ("partial" if n_svc else r["C7"]["status"]),
+        f"{n_svc} dedicated service pages")
+    cities = site.get("cities_named", [])
+    put("C8", "pass" if len(cities) >= 3 else ("partial" if cities else "fail"), f"{len(cities)} areas named across the site")
+    days = site.get("newest_post_days")
+    if days is not None:
+        put("A13", "pass" if days <= 90 else "partial", f"newest dated post {days} days old")
+
+
+def site_pages(root):
+    out = []
+    for dp, dn, fn in os.walk(root):
+        rel = os.path.relpath(dp, root)
+        top = rel.split(os.sep)[0]
+        if top == "_launch" or re.fullmatch(r"t\d", top):
+            dn[:] = []
+            continue
+        if "index.html" in fn:
+            out.append(("" if rel == "." else rel.replace(os.sep, "/") + "/", os.path.join(dp, "index.html")))
+    return sorted(out)
+
+
+def audit_site(root, today=None, launch_dir=None):
+    import datetime as dt
+    today = today or dt.date.today()
+    pages = site_pages(root)
+    docs = {rel: read(p) for rel, p in pages}
+    home = docs.get("")
+    lp = launch_dir or os.path.join(root, "_launch")
+    robots, sitemap, llms = (read(os.path.join(lp, n)) for n in ("robots.txt", "sitemap.xml", "llms.txt"))
+    biz = None
+    for x in jsonld(home or ""):
+        if x.get("@type") in ("Plumber", "LocalBusiness", "HomeAndConstructionBusiness"):
+            biz = x
+    areas = (biz or {}).get("areaServed") or []
+    alltxt = " ".join(visible_text(d) for d in docs.values())
+    dates = []
+    for rel, d in docs.items():
+        if rel.startswith("blog/") and rel != "blog/":
+            for t in re.findall(r'<time datetime="(\d{4}-\d\d-\d\d)"', d):
+                dates.append((today - dt.date.fromisoformat(t)).days)
+    site = dict(service_pages=sum(1 for rel in docs if re.fullmatch(r"services/[^/]+/", rel)),
+                cities_named=[c for c in areas if isinstance(c, str) and c in alltxt],
+                newest_post_days=min(dates) if dates else None)
+    res = audit(home, robots, sitemap, llms, url="https://launch", site=site)
+    per_page = {rel: audit(d, robots, sitemap, llms, url="https://launch", site=site) for rel, d in docs.items()}
+    misses = {}
+    for cid in PAGE_CHECKS:
+        bad = [rel or "/" for rel, rr in per_page.items() if rr[cid]["status"] != "pass"]
+        if bad:
+            misses[cid] = bad
+            ok = len(per_page) - len(bad)
+            w = BY_ID[cid]["w"]
+            st = "partial" if ok * 2 >= len(per_page) else "fail"
+            res[cid] = dict(status=st, earned={"partial": round(w / 2, 1), "fail": 0}[st],
+                            note=f"{ok}/{len(per_page)} pages pass; e.g. {', '.join(bad[:3])}")
+        else:
+            res[cid]["note"] = f"all {len(per_page)} pages pass. " + res[cid]["note"]
+    sc = score(res)
+    path = [dict(id=c["id"], title=c["title"], points=c["w"], when=DELIVERY.get(c["id"], "onboarding (week 1-4)"))
+            for c in STANDARD if res[c["id"]]["earned"] is None]
+    return dict(results=res, score=sc, pages=len(per_page), page_misses=misses,
+                path_to_100=dict(now=sc["earned"], now_of=sc["possible"], remaining=path,
+                                 total_after=round(sc["earned"] + sum(x["points"] for x in path), 1)))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("page", nargs="?")
@@ -197,7 +280,20 @@ def main():
     ap.add_argument("--llms")
     ap.add_argument("--url")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--site", help="score a whole multi-page demo/site directory")
     a = ap.parse_args()
+    if a.site:
+        out = audit_site(a.site)
+        if a.json:
+            print(json.dumps(out, indent=2))
+            return
+        s = out["score"]
+        print(f"Site ({out['pages']} pages): {s['earned']} of {s['possible']} automatable points")
+        for c in STANDARD:
+            x = out["results"][c["id"]]
+            print(f"  {c['id']:<4}{x['status']:<12}{c['title']}  {x['note']}")
+        print("Path to 100:", ", ".join(f"{x['id']} {x['points']}pt {x['when']}" for x in out["path_to_100"]["remaining"]))
+        return
     if a.demo:
         doc = read(os.path.join(a.demo, "index.html"))
         lp = os.path.join(a.demo, "_launch")

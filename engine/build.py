@@ -323,12 +323,12 @@ PREVIEW_CSS = """
 """
 
 
-def preview_bar(p, cfg_all, current, expires):
+def preview_bar(p, cfg_all, current, expires, sub=""):
     exp_label = expires.strftime("%b %-d")
     links = []
     for key, c in cfg_all.items():
         on = ' class="on"' if key == current else ""
-        links.append(f'<a href="/{p["slug"]}/{key}/"{on} title="{html.escape(c["name"])}">{key[1:]}</a>')
+        links.append(f'<a href="/{p["slug"]}/{key}/{sub}"{on} title="{html.escape(c["name"])}">{key[1:]}</a>')
     name = html.escape(p["name"])
     return (
         f'<div class="asx-bar" role="region" aria-label="Ai Speaks preview">'
@@ -658,7 +658,8 @@ def render(tpl_html, key, cfg, niche, p, expires, generated):
     if '<meta name="description"' not in doc:
         doc = doc.replace("</title>", f'</title><meta name="description" content="{desc}">', 1)
     canon = f'https://demo.aispeaks.io/{p["slug"]}/' + ("" if key == p["theme"] else f"{key}/")
-    head_add = ('<meta name="robots" content="noindex,nofollow">'
+    robots = "index,follow" if p.get("launch_indexable") else "noindex,nofollow"  # flipped only at client launch
+    head_add = (f'<meta name="robots" content="{robots}">'
                 f'<link rel="canonical" href="{canon}">'
                 + faq_jsonld(extract_faqs(doc)) +
                 f"<style>{PREVIEW_CSS}{colors}</style>")
@@ -678,7 +679,7 @@ def write_launch_pack(base, p, niche):
     bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "PerplexityBot",
             "Google-Extended", "Bingbot", "Googlebot", "Applebot"]
     robots = "".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots) + "User-agent: *\nAllow: /\n\n" + f"Sitemap: {site}/sitemap.xml\n"
-    pages = ["/"] + list(p.get("site_pages") or [])
+    pages = ["/"] + [u for u in (p.get("site_pages") or []) if u != "/"]
     sm = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"  <url><loc>{html.escape(site + u)}</loc></url>\n" for u in pages) + "</urlset>\n")
     pro = niche.get("ghl_fields", {}).get("niche_pro", "pro")
@@ -721,17 +722,33 @@ def main():
 
     base = os.path.join(a.out, p["slug"])
     leftovers = {}
+    import pages as PG
+    content = PG.load_content(niche_dir)
+    sv = PG.services_for(p, content)
+    p_ld = dict(p)
+    if not p.get("services"):
+        p_ld["services"] = [s["label"] for s in sv]
+    biz_json = '<script type="application/ld+json">' + build_jsonld(p_ld, niche["schema_type"]) + "</script>"
+    page_count = 0
     for key, cfg in niche["templates"].items():
         with open(os.path.join(niche_dir, "templates", cfg["file"])) as f:
             tpl = f.read()
         doc = render(tpl, key, cfg, niche, p, expires, today)
-        d = os.path.join(base, key)
-        os.makedirs(d, exist_ok=True)
-        with open(os.path.join(d, "index.html"), "w") as f:
-            f.write(doc)
+        trees = [(os.path.join(base, key), f"/{p['slug']}/{key}/")]
         if key == p["theme"]:
-            with open(os.path.join(base, "index.html"), "w") as f:
-                f.write(doc)
+            trees.insert(0, (base, f"/{p['slug']}/"))
+        for tdir, url in trees:
+            os.makedirs(tdir, exist_ok=True)
+            with open(os.path.join(tdir, "index.html"), "w") as f:
+                f.write(PG.add_explore_to_home(doc, p, url, sv, key))
+            subs = PG.build_pages(doc, key, p, niche, niche_dir, url, today, chip, biz_json,
+                                  lambda sub, key=key: preview_bar(p, niche["templates"], key, expires, sub))
+            for rel, html_ in subs.items():
+                pd = os.path.join(tdir, rel)
+                os.makedirs(pd, exist_ok=True)
+                with open(os.path.join(pd, "index.html"), "w") as f:
+                    f.write(html_)
+                page_count += 1
         body = re.sub(r"<script[\s\S]*?</script>|<style[\s\S]*?</style>", "", doc)
         left = sorted(set(t for t in TOKEN_RE.findall(body)
                           if not re.match(r"\s*(Photo|Before|Blog photo)|.*map", t, re.I)))
@@ -739,6 +756,7 @@ def main():
         if left or demo_left:
             leftovers[key] = left + demo_left
 
+    p["site_pages"] = ["/" + x for x in PG.page_paths(p, content)]
     write_launch_pack(base, p, niche)
 
     report = {
@@ -747,6 +765,8 @@ def main():
         "theme": p["theme"],
         "expires": expires.isoformat(),
         "unfilled": leftovers,
+        "pages_per_theme": 1 + len(p["site_pages"]) - 1,
+        "files_written": page_count,
     }
     print(json.dumps(report, indent=2))
 

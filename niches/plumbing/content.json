@@ -1,0 +1,549 @@
+{
+  "_note": "Multi-page demo content for the plumbing niche. Honest, general, helpful. Cost ranges are typical U.S. planning ranges, always labeled 'to confirm', and replaced by the client's own confirmed prices at launch (Signal Standard A10). No ratings, years, licenses or guarantees here: those come only from the prospect file.",
+  "cost_label": "Typical range in many U.S. markets, shown for planning only. Your price depends on the details below, and you get a written quote before any work starts if you ask for one.",
+  "services": [
+    {
+      "slug": "water-heaters",
+      "label": "Water Heater Repair & Replacement",
+      "short": "Water heaters",
+      "match": [
+        "water heater",
+        "tankless",
+        "hot water"
+      ],
+      "answer": "repairs, replaces and installs tank and tankless water heaters",
+      "intro": "No hot water, a leaking tank, rusty water or a heater that pops and rumbles usually means a part is failing or the tank is near the end of its life. A plumber can tell you which in one visit.",
+      "what": [
+        "Diagnose no-hot-water, lukewarm water and pilot or element problems",
+        "Replace thermostats, elements, igniters, gas valves and anode rods",
+        "Swap out failing tank heaters, gas or electric",
+        "Install tankless units, including gas line and venting changes when needed",
+        "Bring installs up to code: expansion tank, drain pan, venting and permits"
+      ],
+      "signs": [
+        "Water pooling under or around the tank",
+        "Rust-colored hot water or a metallic smell",
+        "Popping or rumbling while it heats",
+        "Hot water runs out much faster than it used to",
+        "The tank is past 10 years old"
+      ],
+      "faqs": [
+        [
+          "How do I know if my water heater should be repaired or replaced?",
+          "If the tank itself is leaking, it needs replacing. If the problem is a part (thermostat, element, igniter, gas valve) and the tank is in good shape, a repair usually makes sense. Age matters too: many tank heaters wear out somewhere around 8 to 12 years."
+        ],
+        [
+          "What does a new water heater cost?",
+          "COST"
+        ],
+        [
+          "Is a tankless water heater worth it?",
+          "Tankless units heat water on demand, take less space and can last longer than tanks, but they cost more up front and sometimes need a bigger gas line or new venting. It is a good fit for some homes and not others; a plumber can check your gas supply and venting before you decide."
+        ],
+        [
+          "How long does a water heater replacement take?",
+          "A straight tank-for-tank swap is often done in a few hours. Tankless conversions or installs that need venting, gas or code changes take longer."
+        ],
+        [
+          "Should I drain or flush my water heater?",
+          "Flushing a tank once a year helps clear sediment, which is what causes most popping noises. If you are not comfortable doing it, it can be added to a service visit."
+        ]
+      ],
+      "cost": "Tank replacement: about $1,300 to $3,500 installed. Tankless: about $2,500 to $6,000 or more installed. What moves the price: tank size, gas or electric, venting, code upgrades, permits and how easy the heater is to reach."
+    },
+    {
+      "slug": "drain-cleaning",
+      "label": "Drain Cleaning",
+      "short": "Drain cleaning",
+      "match": [
+        "drain",
+        "clog",
+        "rooter",
+        "hydro",
+        "jetting"
+      ],
+      "answer": "clears clogged sinks, tubs, showers, toilets and main lines",
+      "intro": "One slow drain is usually a local clog. Several drains backing up at once, or water coming up in a tub when the toilet flushes, usually points to the main line.",
+      "what": [
+        "Kitchen, bath, tub and shower drain clearing",
+        "Main sewer line clearing from a cleanout",
+        "Camera inspection to find the cause, not just the symptom",
+        "Hydro-jetting for grease and heavy buildup",
+        "Honest advice on what to avoid pouring down the drain"
+      ],
+      "signs": [
+        "Water draining slowly or standing in a sink or tub",
+        "Gurgling sounds from drains or toilets",
+        "Sewage smell near drains",
+        "Several fixtures backing up at the same time",
+        "Water coming up in a tub or shower when you flush"
+      ],
+      "faqs": [
+        [
+          "Why do my drains keep clogging?",
+          "Repeat clogs usually come from grease, wipes, hair or roots building up further down the line. Clearing the clog fixes today's problem; a camera look shows whether something bigger is causing it."
+        ],
+        [
+          "What does drain cleaning cost?",
+          "COST"
+        ],
+        [
+          "Are chemical drain cleaners safe for my pipes?",
+          "Harsh chemical cleaners can damage older pipes and rarely clear a real clog. A plunger or a drain snake is safer; if that does not work, call a plumber."
+        ],
+        [
+          "When do I need a camera inspection?",
+          "If clogs keep coming back, more than one drain is slow, or you are buying an older home, a camera inspection shows roots, breaks or sags in the line before they turn into a backup."
+        ],
+        [
+          "What is hydro-jetting?",
+          "Hydro-jetting uses high-pressure water to scour grease, scale and roots from the inside of a pipe. It cleans more of the pipe wall than a cable, which helps clogs stay away longer."
+        ]
+      ],
+      "cost": "Single drain clog: about $150 to $450. Main line clearing: about $250 to $800. Hydro-jetting: about $400 to $1,000 or more. What moves the price: where the clog is, access to a cleanout, after-hours visits and whether a camera inspection is added."
+    },
+    {
+      "slug": "leak-detection",
+      "label": "Leak Detection & Repair",
+      "short": "Leak detection",
+      "match": [
+        "leak",
+        "slab"
+      ],
+      "answer": "finds and fixes hidden leaks in walls, ceilings, yards and slabs",
+      "intro": "A water bill that jumps for no reason, a meter that keeps spinning with everything off, or a warm spot on the floor are signs of a hidden leak. Finding it first saves tearing out more than you need to.",
+      "what": [
+        "Pinpoint hidden leaks with listening and pressure-test equipment",
+        "Slab leak location and repair or reroute",
+        "Leaks in walls, ceilings and under cabinets",
+        "Yard and service-line leaks",
+        "Repair options explained before any wall or floor is opened"
+      ],
+      "signs": [
+        "Water bill higher than normal with no change in use",
+        "Water meter moving when every faucet is off",
+        "Damp spots, stains or bubbling paint on walls or ceilings",
+        "Warm spots on a slab floor",
+        "The sound of running water when nothing is on"
+      ],
+      "faqs": [
+        [
+          "How do I check for a hidden leak?",
+          "Turn off every faucet and appliance that uses water, then watch your water meter for 15 to 30 minutes. If it moves, water is going somewhere and it is worth a leak check."
+        ],
+        [
+          "What does leak detection cost?",
+          "COST"
+        ],
+        [
+          "What is a slab leak?",
+          "A slab leak is a leak in a water line that runs under a concrete foundation. It can be repaired by opening the floor at the leak, or by rerouting the line through walls or the attic; a plumber can explain which fits your home."
+        ],
+        [
+          "Does homeowners insurance cover leaks?",
+          "It depends on your policy. Many policies treat sudden damage differently from slow leaks, and some cover the damage but not the pipe repair. Check with your insurer; a plumber can document what they find."
+        ],
+        [
+          "Can a small leak wait?",
+          "Small leaks tend to grow, and hidden water can cause mold and rot before you see it. It is usually cheaper to find and fix it early."
+        ]
+      ],
+      "cost": "Leak location: about $150 to $500. Slab leak repair: about $1,500 to $4,500 or more. What moves the price: how hard the leak is to reach, direct repair versus reroute, and patching walls or floors afterward."
+    },
+    {
+      "slug": "emergency-plumbing",
+      "label": "Emergency Plumbing",
+      "short": "Emergency plumbing",
+      "match": [
+        "emergency",
+        "24/7",
+        "burst"
+      ],
+      "answer": "handles urgent plumbing problems like burst pipes, sewer backups and leaking water heaters",
+      "intro": "When water is coming in where it should not, the first job is stopping it. Find your main shutoff, turn it off, then call.",
+      "what": [
+        "Burst and leaking pipes",
+        "Sewer backups and overflowing toilets",
+        "Leaking or failed water heaters",
+        "No water to the house",
+        "Gas smell near a water heater or appliance (leave the house and call the gas company first)"
+      ],
+      "signs": [
+        "Water spraying or pooling anywhere it should not be",
+        "Sewage coming up in tubs, showers or floor drains",
+        "A water heater leaking from the tank",
+        "No water at any faucet",
+        "A gas smell (leave first, then call)"
+      ],
+      "faqs": [
+        [
+          "What should I do first in a plumbing emergency?",
+          "Turn off the main water shutoff (often in the garage, a utility closet or a box near the street), switch off the water heater, move valuables out of the way, then call. If you smell gas, leave the house and call the gas company or 911 from outside."
+        ],
+        [
+          "What does an emergency plumbing call cost?",
+          "COST"
+        ],
+        [
+          "Where is my main water shutoff?",
+          "Most homes have one where the water line enters the house (garage, utility room or an outside wall) and another at the meter box near the street. Find it now, before you need it."
+        ],
+        [
+          "Is a running toilet an emergency?",
+          "Usually not, but it wastes water and money. Turning off the small valve behind the toilet stops it until it can be fixed."
+        ],
+        [
+          "How fast can someone come out?",
+          "Call and ask; you will get an honest arrival window based on the schedule that day."
+        ]
+      ],
+      "cost": "Service or diagnostic call: about $75 to $250. After-hours and weekend visits often cost more. What moves the price: time of day, what needs fixing and parts. Ask about any after-hours fee when you call."
+    },
+    {
+      "slug": "toilets-fixtures",
+      "label": "Toilets, Faucets & Fixtures",
+      "short": "Toilets & fixtures",
+      "match": [
+        "toilet",
+        "faucet",
+        "fixture",
+        "disposal",
+        "sink",
+        "shower"
+      ],
+      "answer": "repairs and installs toilets, faucets, sinks, showers and garbage disposals",
+      "intro": "Running toilets, dripping faucets and wobbly fixtures waste water every day. Most are quick fixes; some are a good time to upgrade.",
+      "what": [
+        "Running, clogged and leaking toilets",
+        "Faucet repair and replacement",
+        "Sink, shower valve and tub spout repairs",
+        "Garbage disposal repair and installs",
+        "New fixture installs for remodels"
+      ],
+      "signs": [
+        "A toilet that runs or refills on its own",
+        "Water around the base of a toilet",
+        "A dripping faucet or low pressure at one fixture",
+        "A disposal that hums but will not spin",
+        "Loose or cracked fixtures"
+      ],
+      "faqs": [
+        [
+          "Why does my toilet keep running?",
+          "Usually a worn flapper or fill valve. Both are inexpensive parts; replacing them stops the water waste."
+        ],
+        [
+          "What does toilet or faucet work cost?",
+          "COST"
+        ],
+        [
+          "Should I repair or replace an old faucet?",
+          "If the faucet is in good shape and parts are available, a repair is fine. If it is corroded, leaking from the body or you want a different style, replacement usually makes more sense."
+        ],
+        [
+          "Why is there water around the base of my toilet?",
+          "Often a failed wax ring or loose bolts. Left alone it can damage the subfloor, so it is worth fixing soon."
+        ],
+        [
+          "Can you install fixtures I bought myself?",
+          "Ask when you call. Many plumbers will install customer-supplied fixtures; warranty terms on the fixture itself come from the manufacturer."
+        ]
+      ],
+      "cost": "Toilet repair: about $150 to $350. Toilet replacement: about $350 to $900 installed. Faucet replacement: about $200 to $500 installed. What moves the price: the fixture you choose, access and any shutoff valves that need replacing."
+    },
+    {
+      "slug": "sewer-repiping",
+      "label": "Sewer Lines & Repiping",
+      "short": "Sewer & repiping",
+      "match": [
+        "sewer",
+        "repip",
+        "trenchless",
+        "main line",
+        "galvanized",
+        "polybutylene"
+      ],
+      "answer": "inspects and repairs sewer lines and repipes homes with failing pipes",
+      "intro": "Tree roots, sagging lines and old pipe materials cause repeat backups and leaks. A camera inspection shows exactly what is going on before anything is dug up.",
+      "what": [
+        "Sewer camera inspections with video",
+        "Sewer line repair and replacement",
+        "Trenchless options where the line allows",
+        "Whole-home and partial repiping",
+        "Replacing galvanized and polybutylene pipe"
+      ],
+      "signs": [
+        "Repeat backups even after the drain is cleared",
+        "Sewage smell in the yard or lush patches of grass",
+        "Low water pressure throughout the house",
+        "Rusty water from several fixtures",
+        "Pipes that are galvanized steel or gray plastic (polybutylene)"
+      ],
+      "faqs": [
+        [
+          "How do I know if my sewer line is damaged?",
+          "Repeat backups, gurgling drains and sewage smells are the common signs. A camera inspection confirms it and shows where the problem is."
+        ],
+        [
+          "What does sewer repair or repiping cost?",
+          "COST"
+        ],
+        [
+          "What is trenchless sewer repair?",
+          "Trenchless methods repair or replace a line through small access points instead of digging a full trench. Whether it works depends on the line's condition and layout."
+        ],
+        [
+          "When does a house need repiping?",
+          "Frequent leaks, low pressure everywhere, rusty water or older pipe materials like galvanized steel or polybutylene are common reasons. Repiping replaces the supply lines so the leaks stop."
+        ],
+        [
+          "How long does repiping take?",
+          "Many homes are repiped in a few days, depending on size and access. You usually keep water service at the end of each day."
+        ]
+      ],
+      "cost": "Sewer line repair: about $1,500 to $6,000 or more. Whole-home repipe: about $4,000 to $15,000 depending on home size and fixtures. What moves the price: depth and length of the line, trenchless versus digging, number of fixtures and wall repair."
+    },
+    {
+      "slug": "gas-lines",
+      "label": "Gas Line Service",
+      "short": "Gas lines",
+      "match": [
+        "gas"
+      ],
+      "answer": "installs, repairs and leak-tests gas lines for water heaters, ranges, dryers and grills",
+      "intro": "Gas work needs to be done right the first time. If you smell gas, leave the house and call the gas company or 911 from outside before anything else.",
+      "what": [
+        "Gas line installs for ranges, dryers, water heaters and grills",
+        "Gas leak checks and repairs",
+        "Flexible connector replacement",
+        "Line sizing for tankless water heaters",
+        "Permits and inspections where required"
+      ],
+      "signs": [
+        "A rotten-egg smell near an appliance (leave first, then call)",
+        "A hissing sound near a gas line",
+        "Yellow or orange burner flames instead of blue",
+        "Adding a gas appliance or converting from electric",
+        "Old or kinked flexible gas connectors"
+      ],
+      "faqs": [
+        [
+          "What should I do if I smell gas?",
+          "Leave the house right away, do not switch lights or appliances on or off, and call the gas company or 911 from outside. A plumber can repair the line once it is safe."
+        ],
+        [
+          "What does gas line work cost?",
+          "COST"
+        ],
+        [
+          "Do I need a permit to run a new gas line?",
+          "In most cities, yes. A licensed plumber can pull the permit and arrange the inspection."
+        ],
+        [
+          "Can my gas line handle a tankless water heater?",
+          "Tankless heaters often need more gas than a tank. A plumber can check the line size and meter before you buy."
+        ],
+        [
+          "How often should gas connectors be replaced?",
+          "Older uncoated brass connectors should be replaced. Any connector that is kinked, corroded or has been moved a lot is worth a look."
+        ]
+      ],
+      "cost": "New gas line for an appliance: about $250 to $800 for a short run. Leak repair: about $150 to $600. Longer runs cost more. What moves the price: length of the run, access, line size and permit fees."
+    },
+    {
+      "slug": "water-quality",
+      "label": "Water Softeners & Filtration",
+      "short": "Water quality",
+      "match": [
+        "softener",
+        "filtration",
+        "filter",
+        "water quality",
+        "reverse osmosis"
+      ],
+      "answer": "installs and services water softeners and whole-home or drinking-water filtration",
+      "intro": "Hard water leaves spots, scale on fixtures and buildup inside water heaters. Filtration handles taste, odor and sediment. A simple water test tells you which one your home needs.",
+      "what": [
+        "Water softener installs and service",
+        "Whole-home filtration systems",
+        "Under-sink drinking water filters and reverse osmosis",
+        "Water testing to match the system to your water",
+        "Bypass valves and drain connections done to code"
+      ],
+      "signs": [
+        "White spots on dishes and glass shower doors",
+        "Scale on faucets and showerheads",
+        "Dry skin or stiff laundry",
+        "Chlorine taste or smell",
+        "Sediment in faucet aerators"
+      ],
+      "faqs": [
+        [
+          "Do I need a water softener or a filter?",
+          "A softener removes the minerals that cause scale. A filter removes taste, odor, chlorine or sediment. Some homes need one, some both; a water test tells you."
+        ],
+        [
+          "What do softeners and filters cost?",
+          "COST"
+        ],
+        [
+          "Will a water softener help my water heater?",
+          "Softer water means less scale building up inside the tank, which helps it heat efficiently."
+        ],
+        [
+          "How much maintenance does a softener need?",
+          "Mostly adding salt and an occasional check of the brine tank. Filters need cartridges replaced on the maker's schedule."
+        ],
+        [
+          "Is reverse osmosis worth it for drinking water?",
+          "Reverse osmosis gives very clean drinking water at one tap. It is a popular add-on under the kitchen sink."
+        ]
+      ],
+      "cost": "Water softener: about $1,000 to $3,000 installed. Whole-home filtration: about $1,000 to $4,000 or more. Under-sink filter or reverse osmosis: about $300 to $1,200 installed. What moves the price: system size, your water test results and plumbing access."
+    }
+  ],
+  "blog": [
+    {
+      "slug": "find-your-main-water-shutoff",
+      "title": "How to find and use your main water shutoff valve",
+      "summary": "Sixty seconds of prep now can save thousands later. Here is where to look and how to turn it off.",
+      "body": [
+        [
+          "Why it matters",
+          "When a pipe bursts or a water heater lets go, every minute of running water adds to the damage. Knowing where your main shutoff is, and that it actually turns, is the single most useful plumbing tip there is."
+        ],
+        [
+          "Where to look first",
+          "Most homes have a shutoff where the water line enters the house: in the garage, a utility closet, near the water heater or on an outside wall facing the street. There is usually a second valve at the water meter, often in a box near the curb."
+        ],
+        [
+          "How to turn it off",
+          "A round wheel handle turns clockwise until it stops. A lever handle turns a quarter turn so it sits across the pipe. Then open a low faucet to drain the pressure."
+        ],
+        [
+          "Test it before you need it",
+          "Old valves can stick. Try yours once a year. If it will not move, or it leaks when you turn it, have a plumber replace it before an emergency."
+        ]
+      ],
+      "faqs": [
+        [
+          "Which way do I turn the main water shutoff?",
+          "Wheel handles turn clockwise to close. Lever handles turn a quarter turn so the handle sits across the pipe."
+        ],
+        [
+          "What if my shutoff valve is stuck?",
+          "Do not force it with a wrench, which can break the valve. Use the shutoff at the meter box instead and have the house valve replaced."
+        ],
+        [
+          "Should I turn off the water heater too?",
+          "Yes. If the main water is off for a while, switch the heater off (or set gas to pilot) so it does not heat an empty tank."
+        ],
+        [
+          "Where is the shutoff in a slab home?",
+          "Often in the garage, near the water heater, or on the outside wall closest to the street."
+        ],
+        [
+          "How often should I test my shutoff?",
+          "Once a year is a good habit. Turn it off and back on, then check for drips."
+        ]
+      ],
+      "short": "Main Water Shutoff Tips"
+    },
+    {
+      "slug": "signs-your-water-heater-needs-attention",
+      "title": "Five signs your water heater needs attention",
+      "summary": "Rusty water, popping sounds and a puddle under the tank each mean something different. Here is what to watch for.",
+      "body": [
+        [
+          "1. Rusty or discolored hot water",
+          "Rust-colored hot water can mean the inside of the tank is corroding. If cold water is clear and hot water is not, the heater is the likely source."
+        ],
+        [
+          "2. Popping or rumbling sounds",
+          "Sediment settles at the bottom of a tank and pops as it heats. Flushing the tank often helps; loud, constant noise can mean the tank is working too hard."
+        ],
+        [
+          "3. Water around the base",
+          "A loose fitting or relief valve can often be fixed. Water coming from the tank itself usually means it needs replacing."
+        ],
+        [
+          "4. Hot water runs out fast",
+          "Sediment buildup or a failing element shrinks how much hot water you get."
+        ],
+        [
+          "5. Age",
+          "Many tank heaters wear out somewhere around 8 to 12 years. The age is usually on the label as part of the serial number."
+        ]
+      ],
+      "faqs": [
+        [
+          "How long do water heaters last?",
+          "Many tank heaters last around 8 to 12 years; tankless units often last longer with regular maintenance."
+        ],
+        [
+          "Is it safe to use a leaking water heater?",
+          "If it is leaking from the tank, turn off the water supply to it and the power or gas, and call a plumber."
+        ],
+        [
+          "How do I find my water heater's age?",
+          "Check the label on the side. The manufacture date is often coded into the serial number; the maker's website explains how to read it."
+        ],
+        [
+          "Why does my hot water smell like rotten eggs?",
+          "It is usually a reaction between bacteria and the tank's anode rod. Replacing the anode rod often fixes it."
+        ],
+        [
+          "Should I flush my water heater every year?",
+          "Yes, once a year helps clear sediment and keeps the heater efficient."
+        ]
+      ],
+      "short": "Water Heater Warning Signs"
+    },
+    {
+      "slug": "what-to-do-when-a-drain-backs-up",
+      "title": "What to do when a drain backs up (and what not to do)",
+      "summary": "One slow sink is a quick fix. Several backed-up drains is a different problem. Here is how to tell.",
+      "body": [
+        [
+          "Start with the simple stuff",
+          "For a single slow sink or tub, a plunger or a hand drain snake clears most clogs. Clean the stopper and the trap under the sink if you are comfortable doing it."
+        ],
+        [
+          "Skip the harsh chemicals",
+          "Chemical drain cleaners can damage pipes and rarely clear a real clog. They also make the job harder and less safe for whoever clears it next."
+        ],
+        [
+          "When several drains back up",
+          "If more than one fixture is slow, or water comes up in a tub when a toilet flushes, the main line is likely blocked. Stop using water and call a plumber."
+        ],
+        [
+          "Prevent the next one",
+          "Keep grease, wipes and food scraps out of drains, use strainers in tubs and showers, and consider a camera inspection if clogs keep coming back."
+        ]
+      ],
+      "faqs": [
+        [
+          "Why is water coming up in my tub when I flush?",
+          "That usually means the main sewer line is blocked. Stop using water and call a plumber."
+        ],
+        [
+          "Are flushable wipes safe for plumbing?",
+          "Most plumbers recommend keeping all wipes out of toilets; they do not break down the way toilet paper does."
+        ],
+        [
+          "Can I use a plunger on a double sink?",
+          "Yes. Block the other drain with a wet rag or stopper so the plunger has suction."
+        ],
+        [
+          "How do I keep kitchen drains clear?",
+          "Wipe grease into the trash, run plenty of water with the disposal, and use a strainer."
+        ],
+        [
+          "When should I call a plumber for a clog?",
+          "When a plunger and snake do not clear it, when several drains are slow, or when you see or smell sewage."
+        ]
+      ],
+      "short": "Drain Backup Help"
+    }
+  ]
+}
