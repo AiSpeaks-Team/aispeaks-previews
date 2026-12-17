@@ -447,8 +447,12 @@ def render(tpl_html, key, cfg, niche, p, expires, generated):
             i = pool.index(own)
             pool = pool[i + 1:] + pool[:i] + [own]
         nxt = iter(pool * 4)
+        slots = list(cfg.get("section_slots", []))
+        urls = niche.get("section_media_urls", {})
         def bg(extra=""):
-            u = html.escape(next(nxt), quote=True)
+            sid = slots.pop(0) if slots else None
+            named = urls.get(f'aispeaks-{niche["niche"]}-{key}-{sid}.jpg') if sid else None
+            u = html.escape(named or next(nxt), quote=True)
             return f"background-image:{extra}url('{u}')"
         bstart = doc.find("<body")
         head, body = doc[:bstart], doc[bstart:]
