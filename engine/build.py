@@ -357,7 +357,7 @@ def open_ping_script(slug, key):
         return ""
     return (
         "<script>(function(){try{var U=" + json.dumps(OPEN_PING_URL) + ",S=" + json.dumps(slug) + ",K='asx-opened-'+S;"
-        "if(!U||/[?&]noping\\b/.test(location.search)||localStorage.getItem(K))return;localStorage.setItem(K,'1');"
+        "if(!U||location.protocol!=="https:"||location.hostname!=="demo.aispeaks.io"||/[?&]noping\\b/.test(location.search)||localStorage.getItem(K))return;localStorage.setItem(K,'1');"
         "fetch(U,{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,"
         "body:JSON.stringify({slug:S,page:" + json.dumps(key) + ",opened_at:new Date().toISOString()})}).catch(function(){})"
         "}catch(e){}})();</script>"
@@ -507,6 +507,22 @@ def render(tpl_html, key, cfg, niche, p, expires, generated):
     about = html.escape(p.get("about") or
                         f'{p["name"]} is a local plumbing company serving {p["city"]} and nearby communities.')
     doc = re.sub(r"\[(?:Company story|Founder(?:'|&#x27;|&#39;)s story)[^\]<]*\]", about, doc)
+
+    # hours + 24/7 claims: never invent hours; strip 24/7 promises unless the prospect states them
+    hrs = html.escape(p["hours"]) if p.get("hours") else "Call for hours"
+    doc = re.sub(r"Mon–Fri [^<·]{1,20} · Sat [^<·]{1,20}", hrs, doc)
+    if not p.get("emergency_24_7"):
+        for a, b in [
+            (" · Emergency line answered 24/7", ""),
+            (" · Emergencies 24/7", ""),
+            ("<br>Emergencies 24/7", ""),
+            ("We answer 24/7.", "Call us right away."),
+            ("A real neighbor answers 24/7", "Call a real neighbor"),
+            ('<span class="em">24/7</span>', ""),
+            ("Yes. Our phone is answered 24/7 and an on-call plumber handles true emergencies like burst pipes and sewer backups.",
+             "Call us and we will get you the right help fast. Ask about after-hours service."),
+        ]:
+            doc = doc.replace(a, b)
 
     # unused city / neighborhood slots: drop the smallest element holding them
     doc = re.sub(r"<(span|li|a|button|b|label|option)\b[^>]*>\s*\x00DROP\x00\s*</\1>", "", doc)
