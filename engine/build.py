@@ -125,8 +125,8 @@ def chip(label, plain):
 def token_value(tok, p, plain):
     """Return replacement for one bracket token (without brackets), or None to leave it."""
     t = tok.strip()
-    if plain and re.fullmatch(r"\d+", t):
-        return None  # array index inside code, e.g. s[0]
+    if plain and re.fullmatch(r"\d+", t) and t != "00000":
+        return None  # array index inside code, e.g. s[0] ("00000" is the license placeholder, not an index)
     areas = p["areas"]
     hoods = p["neighborhoods"] or areas
     m = re.fullmatch(r"City ([A-H])", t)
@@ -484,7 +484,46 @@ def meta_description(p, niche):
     return d[:300]
 
 
+LICENSE_ANSWER = "License #[00000]. We are happy to share our license and insurance details before any work starts."
+
+# Template trust claims we can't verify for a prospect. Each is kept only if the prospect file says so.
+CLAIM_SCRUB = [
+    # (fact key that unlocks the original text, original, neutral replacement)
+    ("background_checks", "<div>✔ Background-checked techs</div>", ""),
+    ("background_checks", "Every plumber is state licensed, insured and background-checked. License #[00000].", LICENSE_ANSWER),
+    ("background_checks", "Yes. Every plumber is state licensed (Lic. #[00000]), insured and background-checked.", LICENSE_ANSWER),
+    ("background_checks", "<div>Background-Checked<small>Every technician</small></div>", ""),
+    ("background_checks", "Yes. State license #[00000], fully insured, and every technician is background-checked.", LICENSE_ANSWER),
+    ("background_checks", "Yes. State Lic. #[00000]. Insured, background-checked techs.", LICENSE_ANSWER),
+    ("background_checks", "Yes. State Lic. #[00000], bonded and insured, with background-checked techs.", LICENSE_ANSWER),
+    ("background_checks", "Licensed, insured, background-checked", "Licensed and insured"),
+    ("background_checks", "Yes. State Lic. #[00000]. Every tech is insured and background-checked.", LICENSE_ANSWER),
+    ("background_checks", "Yes. State Lic. #[00000]. Insured, background-checked technicians.", LICENSE_ANSWER),
+    ("bonded", "State Lic. #[00000] · Bonded &amp; Insured · ", "State Lic. #[00000] · "),
+    ("bonded", "<summary>Are you licensed, bonded and insured?</summary>", "<summary>Are you licensed and insured?</summary>"),
+    ("financing", "<div class=\"hot\"><h3>Big repair? Pay over time.</h3><p>Water heaters, repipes and sewer lines with monthly payments. Check your rate without touching your credit score.</p><br><a class=\"btn btn-dark\" href=\"#book\">Check Financing</a></div>",
+     "<div class=\"hot\"><h3>Big repair? Get a written price first.</h3><p>Water heaters, repipes and sewer lines are quoted in writing before any work starts, so you can plan.</p><br><a class=\"btn btn-dark\" href=\"#book\">Get a Quote</a></div>"),
+    ("financing", " Financing available on jobs over [$000].", ""),
+    ("financing", "<div>Financing<small>Easy monthly payments</small></div>", ""),
+    ("financing", "['Up-front install price','Financing available']", "['Up-front install price','Haul-away included']"),
+    ("financing", "['Do you offer financing?','Yes, on larger jobs like water heaters, repipes and sewer lines. Ask your technician or call us.'],", ""),
+    ("financing", " Financing available.</p>", "</p>"),
+    ("financing", "<div><h3>Can I pay over time?</h3><p>Yes. Financing is available on water heaters, repipes and sewer work.</p></div>", ""),
+]
+
+
+def scrub_claims(tpl_html, p):
+    """Drop trust claims (background checks, bonding, financing) the prospect hasn't confirmed."""
+    for fact, a, b in CLAIM_SCRUB:
+        if not p.get(fact):
+            tpl_html = tpl_html.replace(a, b)
+    if not p.get("license"):
+        tpl_html = tpl_html.replace(LICENSE_ANSWER, LICENSE_ANSWER.replace("License #[00000]. ", ""))
+    return tpl_html
+
+
 def render(tpl_html, key, cfg, niche, p, expires, generated):
+    tpl_html = scrub_claims(tpl_html, p)
     tpl_html = apply_copy(tpl_html, key, p, cfg)
     segs = SEG_RE.split(tpl_html)
     out = []
