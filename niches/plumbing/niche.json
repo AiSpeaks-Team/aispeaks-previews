@@ -41,7 +41,7 @@
         "loop": "https://files.leadconnectorhq.com/file/6b22d5a208b5b4cd19d3baab/aispeaks-plumbing-t1-rapid-response-hero-loop.mp4",
         "video": "https://files.leadconnectorhq.com/file/6b22d5a2918af07a53feb48d/aispeaks-plumbing-t1-rapid-response-hero-video.mp4",
         "overlay": "var(--brand)",
-        "overlay_opacity": 0.78
+        "overlay_opacity": 0.8
       }
     },
     "t2": {
@@ -160,7 +160,7 @@
         "loop": "https://files.leadconnectorhq.com/file/6b22d5a6924ea573a027be3f/aispeaks-plumbing-t4-problem-solver-hero-loop.mp4",
         "video": "https://files.leadconnectorhq.com/file/6b22d5a65420d791db6e1aaa/aispeaks-plumbing-t4-problem-solver-hero-video.mp4",
         "overlay": "var(--char)",
-        "overlay_opacity": 0.78
+        "overlay_opacity": 0.85
       }
     },
     "t5": {
