@@ -357,7 +357,7 @@ def open_ping_script(slug, key):
         return ""
     return (
         "<script>(function(){try{var U=" + json.dumps(OPEN_PING_URL) + ",S=" + json.dumps(slug) + ",K='asx-opened-'+S;"
-        "if(!U||location.protocol!=="https:"||location.hostname!=="demo.aispeaks.io"||/[?&]noping\\b/.test(location.search)||localStorage.getItem(K))return;localStorage.setItem(K,'1');"
+        "if(!U||location.protocol!=='https:'||location.hostname!=='demo.aispeaks.io'||/[?&]noping\\b/.test(location.search)||localStorage.getItem(K))return;localStorage.setItem(K,'1');"
         "fetch(U,{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,"
         "body:JSON.stringify({slug:S,page:" + json.dumps(key) + ",opened_at:new Date().toISOString()})}).catch(function(){})"
         "}catch(e){}})();</script>"
