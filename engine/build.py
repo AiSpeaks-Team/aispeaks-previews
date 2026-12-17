@@ -294,6 +294,11 @@ PREVIEW_CSS = """
 .asx-themes a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:3px 9px;font-weight:600;font-size:12px}
 .asx-themes a.on{background:#fff;color:#0b0f19;border-color:#fff}
 .asx-logo{height:40px;width:auto;max-width:150px;object-fit:contain;background:#fff;border-radius:8px;padding:3px;margin-right:8px;vertical-align:middle;flex:none}
+.asx-hero{position:relative;overflow:hidden;isolation:isolate}
+.asx-hm{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.asx-hm img,.asx-hm video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.asx-hm::after{content:"";position:absolute;inset:0;background:var(--asx-ov);opacity:var(--asx-op)}
+@media (prefers-reduced-motion:reduce){.asx-hm video{display:none}}
 .asx-fill{border-bottom:2px dashed currentColor;opacity:.85;font-style:italic;cursor:help;white-space:nowrap}
 .asx-exp{position:fixed;inset:0;z-index:100000;background:rgba(8,12,22,.92);display:none;align-items:center;justify-content:center;padding:24px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 .asx-exp.on{display:flex}
@@ -406,6 +411,24 @@ def render(tpl_html, key, cfg, niche, p, expires, generated):
             if not n:
                 new_inner = img + inner
             doc = doc[:m.start(1)] + new_inner + doc[m.end(1):]
+
+    # hero media: looping video behind the hero (image fallback), tinted in the template's own colors
+    hm = cfg.get("hero_media")
+    if hm and hm.get("image"):
+        bstart = doc.find("<body")
+        mh = re.compile(r'<(section|div)\b([^>]*\bclass="hero"[^>]*)>').search(doc, bstart)
+        if mh:
+            img_u = html.escape(hm["image"], quote=True)
+            vid = ""
+            if hm.get("loop"):
+                vid = (f'<video autoplay muted loop playsinline preload="auto" poster="{img_u}" aria-hidden="true">'
+                       f'<source src="{html.escape(hm["loop"], quote=True)}" type="video/mp4"></video>')
+            style = (f'--asx-ov:{hm.get("overlay", "#000")};'
+                     f'--asx-op:{hm.get("overlay_opacity", 0.75)}')
+            media = (f'<div class="asx-hm" aria-hidden="true" style="{html.escape(style, quote=True)}">'
+                     f'<img src="{img_u}" alt="" loading="eager">{vid}</div>')
+            attrs = mh.group(2).replace('class="hero"', 'class="hero asx-hero"', 1)
+            doc = doc[:mh.start()] + f"<{mh.group(1)}{attrs}>" + media + doc[mh.end():]
 
     # unused city / neighborhood slots: drop the smallest element holding them
     doc = re.sub(r"<(span|li|a|button|b|label|option)\b[^>]*>\s*\x00DROP\x00\s*</\1>", "", doc)

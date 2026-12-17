@@ -199,6 +199,11 @@ footer a{display:block;text-decoration:none;margin:4px 0}
 .asx-themes a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:3px 9px;font-weight:600;font-size:12px}
 .asx-themes a.on{background:#fff;color:#0b0f19;border-color:#fff}
 .asx-logo{height:40px;width:auto;max-width:150px;object-fit:contain;background:#fff;border-radius:8px;padding:3px;margin-right:8px;vertical-align:middle;flex:none}
+.asx-hero{position:relative;overflow:hidden;isolation:isolate}
+.asx-hm{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.asx-hm img,.asx-hm video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.asx-hm::after{content:"";position:absolute;inset:0;background:var(--asx-ov);opacity:var(--asx-op)}
+@media (prefers-reduced-motion:reduce){.asx-hm video{display:none}}
 .asx-fill{border-bottom:2px dashed currentColor;opacity:.85;font-style:italic;cursor:help;white-space:nowrap}
 .asx-exp{position:fixed;inset:0;z-index:100000;background:rgba(8,12,22,.92);display:none;align-items:center;justify-content:center;padding:24px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 .asx-exp.on{display:flex}
@@ -207,7 +212,7 @@ footer a{display:block;text-decoration:none;margin:4px 0}
 .asx-exp a{display:inline-block;background:#FF6B1A;color:#fff;text-decoration:none;padding:12px 18px;border-radius:10px;font-weight:700;margin:4px}
 .asx-exp a.alt{background:#0b0f19}
 :root{--brand:#082321;--brand2:#145853;--accent:#F59E0B;--accent-d:#CA8208}</style></head>
-<body><div class="asx-bar" role="region" aria-label="Ai Speaks preview"><span>Preview built for <b>Riverbend Demo Plumbing</b> by Ai Speaks</span><span class="asx-dim">Live through Dec 26 · <span id="asx-left"></span></span><span class="asx-themes"><span>Try a design:</span><a href="/sample-riverbend-plumbing/t1/" class="on" title="Rapid Response">1</a><a href="/sample-riverbend-plumbing/t2/" title="Search &amp; Schedule">2</a><a href="/sample-riverbend-plumbing/t3/" title="Hometown">3</a><a href="/sample-riverbend-plumbing/t4/" title="Problem Solver">4</a><a href="/sample-riverbend-plumbing/t5/" title="Book-First Pro">5</a><a href="/sample-riverbend-plumbing/t6/" title="Hot &amp; Cold">6</a><a href="/sample-riverbend-plumbing/t7/" title="Photo Quote">7</a></span><a class="asx-cta" href="https://api.leadconnectorhq.com/widget/booking/YhuZbXDNMGYocFzZ39Zn" target="_blank" rel="noopener">Keep this site: book a free Mic Check</a></div>
+<body><div class="asx-bar" role="region" aria-label="Ai Speaks preview"><span>Preview built for <b>Riverbend Demo Plumbing</b> by Ai Speaks</span><span class="asx-dim">Live through Jan 1 · <span id="asx-left"></span></span><span class="asx-themes"><span>Try a design:</span><a href="/sample-riverbend-plumbing/t1/" class="on" title="Rapid Response">1</a><a href="/sample-riverbend-plumbing/t2/" title="Search &amp; Schedule">2</a><a href="/sample-riverbend-plumbing/t3/" title="Hometown">3</a><a href="/sample-riverbend-plumbing/t4/" title="Problem Solver">4</a><a href="/sample-riverbend-plumbing/t5/" title="Book-First Pro">5</a><a href="/sample-riverbend-plumbing/t6/" title="Hot &amp; Cold">6</a><a href="/sample-riverbend-plumbing/t7/" title="Photo Quote">7</a></span><a class="asx-cta" href="https://api.leadconnectorhq.com/widget/booking/YhuZbXDNMGYocFzZ39Zn" target="_blank" rel="noopener">Keep this site: book a free Mic Check</a></div>
 
 <div class="alert"><span class="dot"></span>Plumbers on call right now · Nights &amp; weekends answered by a real person or our AI assistant</div>
 
@@ -226,7 +231,7 @@ footer a{display:block;text-decoration:none;margin:4px 0}
 </header>
 
 <main id="top">
-<section class="hero" aria-labelledby="h1">
+<section class="hero asx-hero" aria-labelledby="h1"><div class="asx-hm" aria-hidden="true" style="--asx-ov:var(--brand);--asx-op:0.78"><img src="https://files.leadconnectorhq.com/file/6b22d59a6d7ec56cae23ec05/aispeaks-plumbing-t1-rapid-response-hero.jpg" alt="" loading="eager"><video autoplay muted loop playsinline preload="auto" poster="https://files.leadconnectorhq.com/file/6b22d59a6d7ec56cae23ec05/aispeaks-plumbing-t1-rapid-response-hero.jpg" aria-hidden="true"><source src="https://files.leadconnectorhq.com/file/6b22d5a208b5b4cd19d3baab/aispeaks-plumbing-t1-rapid-response-hero-loop.mp4" type="video/mp4"></video></div>
  <div class="wrap">
   <h1 id="h1">Water where it shouldn't be?<br><span>We're on the way.</span></h1>
   <p class="lead">Licensed plumbers in Katy day or night. You'll see the price before we pick up a wrench.</p>
@@ -449,5 +454,5 @@ document.querySelectorAll(C.dynroot).forEach(r=>obs.observe(r,{childList:true}))
 document.getElementById('triage').addEventListener('animationend',()=>{});const tr=document.getElementById('triage');new MutationObserver(()=>{tr.classList.remove('slidein');void tr.offsetWidth;tr.classList.add('slidein')}).observe(tr,{childList:true});
 })();
 </script>
-<div class="asx-exp" id="asx-exp" role="dialog" aria-label="Preview expired"><div><h2>This preview has expired</h2><p>The site we built for Riverbend Demo Plumbing is on pause. Want it back? Book a free 15-minute Mic Check and we will turn it back on.</p><a href="https://api.leadconnectorhq.com/widget/booking/YhuZbXDNMGYocFzZ39Zn" target="_blank" rel="noopener">Book a free Mic Check</a><a class="alt" href="tel:+12818005080">Call (281) 800-5080</a></div></div><script>(function(){var E=new Date('2026-12-26T23:59:59-06:00').getTime();function t(){var n=Date.now(),l=E-n,el=document.getElementById('asx-left');if(l<=0){document.getElementById('asx-exp').classList.add('on');if(el)el.textContent='expired';return}var d=Math.floor(l/864e5),h=Math.floor(l%864e5/36e5);if(el)el.textContent=d+' days '+h+' hrs left'}t();setInterval(t,60000)})();</script></body>
+<div class="asx-exp" id="asx-exp" role="dialog" aria-label="Preview expired"><div><h2>This preview has expired</h2><p>The site we built for Riverbend Demo Plumbing is on pause. Want it back? Book a free 15-minute Mic Check and we will turn it back on.</p><a href="https://api.leadconnectorhq.com/widget/booking/YhuZbXDNMGYocFzZ39Zn" target="_blank" rel="noopener">Book a free Mic Check</a><a class="alt" href="tel:+12818005080">Call (281) 800-5080</a></div></div><script>(function(){var E=new Date('2027-01-01T23:59:59-06:00').getTime();function t(){var n=Date.now(),l=E-n,el=document.getElementById('asx-left');if(l<=0){document.getElementById('asx-exp').classList.add('on');if(el)el.textContent='expired';return}var d=Math.floor(l/864e5),h=Math.floor(l%864e5/36e5);if(el)el.textContent=d+' days '+h+' hrs left'}t();setInterval(t,60000)})();</script></body>
 </html>

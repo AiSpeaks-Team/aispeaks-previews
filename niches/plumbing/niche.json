@@ -35,7 +35,14 @@
         "Financing",
         "Priority Club membership",
         "Warranty"
-      ]
+      ],
+      "hero_media": {
+        "image": "https://files.leadconnectorhq.com/file/6b22d59a6d7ec56cae23ec05/aispeaks-plumbing-t1-rapid-response-hero.jpg",
+        "loop": "https://files.leadconnectorhq.com/file/6b22d5a208b5b4cd19d3baab/aispeaks-plumbing-t1-rapid-response-hero-loop.mp4",
+        "video": "https://files.leadconnectorhq.com/file/6b22d5a2918af07a53feb48d/aispeaks-plumbing-t1-rapid-response-hero-video.mp4",
+        "overlay": "var(--brand)",
+        "overlay_opacity": 0.78
+      }
     },
     "t2": {
       "file": "t2-search-schedule.html",
@@ -65,7 +72,14 @@
         "Licensed, insured, background-checked",
         "Financing",
         "Starting prices"
-      ]
+      ],
+      "hero_media": {
+        "image": "https://files.leadconnectorhq.com/file/6b22d59a6d7ec56cae23ec10/aispeaks-plumbing-t2-search-schedule-hero.jpg",
+        "loop": "https://files.leadconnectorhq.com/file/6b22d5a208b5b4cd19d3ba9f/aispeaks-plumbing-t2-search-schedule-hero-loop.mp4",
+        "video": "https://files.leadconnectorhq.com/file/6b22d5a218af561da11582bb/aispeaks-plumbing-t2-search-schedule-hero-video.mp4",
+        "overlay": "linear-gradient(180deg,var(--sky) 0,#fff 100%)",
+        "overlay_opacity": 0.86
+      }
     },
     "t3": {
       "file": "t3-hometown.html",
@@ -101,6 +115,13 @@
       ],
       "default_copy": {
         "Three generations fixing [City] homes the honest way.": "Fixing [City] homes the honest way."
+      },
+      "hero_media": {
+        "image": "https://files.leadconnectorhq.com/file/6b22d59a08b5b4cd19d3b93d/aispeaks-plumbing-t3-hometown-hero.jpg",
+        "loop": "https://files.leadconnectorhq.com/file/6b22d5a25420d791db6e1a4b/aispeaks-plumbing-t3-hometown-hero-loop.mp4",
+        "video": "https://files.leadconnectorhq.com/file/6b22d5a218af561da11582b1/aispeaks-plumbing-t3-hometown-hero-video.mp4",
+        "overlay": "linear-gradient(180deg,var(--cream),var(--paper))",
+        "overlay_opacity": 0.86
       }
     },
     "t4": {
@@ -133,7 +154,14 @@
         "Shoe covers on",
         "Financing",
         "Guarantees"
-      ]
+      ],
+      "hero_media": {
+        "image": "https://files.leadconnectorhq.com/file/6b22d59a96391cdf192b0daf/aispeaks-plumbing-t4-problem-solver-hero.jpg",
+        "loop": "https://files.leadconnectorhq.com/file/6b22d5a6924ea573a027be3f/aispeaks-plumbing-t4-problem-solver-hero-loop.mp4",
+        "video": "https://files.leadconnectorhq.com/file/6b22d5a65420d791db6e1aaa/aispeaks-plumbing-t4-problem-solver-hero-video.mp4",
+        "overlay": "var(--char)",
+        "overlay_opacity": 0.78
+      }
     },
     "t5": {
       "file": "t5-book-first-pro.html",
@@ -166,6 +194,13 @@
       ],
       "default_copy": {
         "Same-day guarantee": "Same-day service"
+      },
+      "hero_media": {
+        "image": "https://files.leadconnectorhq.com/file/6b22d59ae58ef61ceef54875/aispeaks-plumbing-t5-book-first-pro-hero.jpg",
+        "loop": "https://files.leadconnectorhq.com/file/6b22d5a6f9bff88924331454/aispeaks-plumbing-t5-book-first-pro-hero-loop.mp4",
+        "video": "https://files.leadconnectorhq.com/file/6b22d5a7918af07a53feb51d/aispeaks-plumbing-t5-book-first-pro-hero-video.mp4",
+        "overlay": "var(--k)",
+        "overlay_opacity": 0.8
       }
     },
     "t6": {
@@ -197,7 +232,14 @@
         "Fixed & guaranteed",
         "Licensed, insured, background-checked",
         "[$50] off offer"
-      ]
+      ],
+      "hero_media": {
+        "image": "https://files.leadconnectorhq.com/file/6b22d59a08b5b4cd19d3b949/aispeaks-plumbing-t6-hot-cold-hero.jpg",
+        "loop": "https://files.leadconnectorhq.com/file/6b22d5a86d7ec56cae23ee11/aispeaks-plumbing-t6-hot-cold-hero-loop.mp4",
+        "video": "https://files.leadconnectorhq.com/file/6b22d5a808b5b4cd19d3bb8b/aispeaks-plumbing-t6-hot-cold-hero-video.mp4",
+        "overlay": "linear-gradient(180deg,var(--blue-l),#fff)",
+        "overlay_opacity": 0.86
+      }
     },
     "t7": {
       "file": "t7-photo-quote.html",
@@ -223,7 +265,14 @@
         "Same-day installs",
         "Hours line: Mon–Fri 7–7 · Sat 8–4 · Emergencies 24/7",
         "8 years (water heater stat)"
-      ]
+      ],
+      "hero_media": {
+        "image": "https://files.leadconnectorhq.com/file/6b22d59e18af561da11581dc/aispeaks-plumbing-t7-photo-quote-hero.jpg",
+        "loop": "https://files.leadconnectorhq.com/file/6b22d5aaf9bff88924331518/aispeaks-plumbing-t7-photo-quote-hero-loop.mp4",
+        "video": "https://files.leadconnectorhq.com/file/6b22d5aae58ef61ceef54b06/aispeaks-plumbing-t7-photo-quote-hero-video.mp4",
+        "overlay": "linear-gradient(160deg,var(--steel),#12181F)",
+        "overlay_opacity": 0.76
+      }
     }
   },
   "theme_rules": [
