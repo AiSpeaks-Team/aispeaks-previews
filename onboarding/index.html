@@ -7,19 +7,22 @@
 <title>Client Onboarding | Ai Speaks</title>
 <style>
   :root{
-    --navy:#0B1F3A; --navy-2:#132C50; --orange:#FF6B1A; --orange-dk:#E55A0C;
+    /* Ai Speaks logo palette: navy, logo blue, robot cyan */
+    --navy:#03142E; --navy-2:#00408A; --blue:#00408A; --blue-dk:#00336E; --cyan:#2EE6F0;
+    --orange:var(--cyan); --orange-dk:var(--blue-dk);
     --ink:#0F172A; --muted:#5B6B82; --line:#D9E0EA; --bg:#F4F6FA; --ok:#0F9D58; --err:#C62828;
   }
   *{box-sizing:border-box}
   body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
-  header{background:var(--navy);color:#fff;padding:36px 20px 72px;text-align:center}
+  header{background:linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff;padding:36px 20px 72px;text-align:center}
+  header .logo{width:84px;height:84px;border-radius:18px;object-fit:cover;background:#fff;display:block;margin:0 auto 12px}
   header .brand{font-weight:800;letter-spacing:.04em;font-size:15px;text-transform:uppercase;color:var(--orange)}
   header h1{margin:10px 0 8px;font-size:clamp(26px,4vw,38px);line-height:1.15}
   header p{margin:0 auto;max-width:620px;color:#C9D4E5;font-size:16px}
   main{max-width:760px;margin:-48px auto 48px;padding:0 16px}
   .card{background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(11,31,58,.10);padding:28px 24px;margin-bottom:18px}
   .card h2{margin:0 0 4px;font-size:19px;color:var(--navy);display:flex;gap:10px;align-items:center}
-  .card h2 .n{background:var(--orange);color:#fff;border-radius:999px;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;flex:none}
+  .card h2 .n{background:var(--cyan);color:var(--navy);border-radius:999px;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;flex:none}
   .card .hint{margin:0 0 18px;color:var(--muted);font-size:14px}
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
   .full{grid-column:1/-1}
@@ -39,8 +42,10 @@
   .consent input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:var(--orange)}
   .consent a{color:var(--navy);font-weight:600}
   .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-  button{background:var(--orange);color:#fff;border:0;border-radius:999px;padding:15px 28px;font:700 16px system-ui,sans-serif;cursor:pointer;width:100%}
-  button:hover{background:var(--orange-dk)}
+  button{background:var(--blue);color:#fff;border:0;border-radius:999px;padding:15px 28px;font:700 16px system-ui,sans-serif;cursor:pointer;width:100%;box-shadow:0 0 0 3px rgba(46,230,240,.35)}
+  button:hover{background:var(--blue-dk)}
+  .consent input{accent-color:var(--blue)}
+  input:focus,select:focus,textarea:focus{outline-color:var(--blue);border-color:var(--blue)}
   button:disabled{opacity:.6;cursor:wait}
   #form-status{margin-top:12px;font-size:14px;text-align:center}
   .form-error{color:var(--err)}
