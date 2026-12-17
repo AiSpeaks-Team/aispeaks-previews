@@ -96,3 +96,19 @@ Cost: first 500 businesses each 30 days free, then $3 per 1,000; the Emails & Co
 
 Test fixture: `tests/fixtures/outscraper_sample.csv`
 (`python3 engine/outscraper_import.py tests/fixtures/outscraper_sample.csv --batch T --out /tmp/bt --today 2026-12-17`).
+
+## Client launch (after the client pays and signs)
+
+The demo becomes the client's real, indexable site in their own GHL sub-account. Nothing here touches GHL.
+
+    python3 engine/client_launch.py clients/<slug>.json --plan gold --domain https://www.clientsite.com
+    # -> _launches/<slug>-gold/: site/ (reference copy), ghl/pages/<page>/{seo.json,schema.json,body.html,head_schema.html},
+    #    ghl/blog/*.json (create-blog-post drafts), ghl/domain/{robots.txt,llms.txt,sitemap-pages.txt}, CHECKLIST.md, launch_report.json
+
+Plans: silver (5 pages), gold (+ service pages, 3-5 city pages, FAQ, tips + blog posts), platinum/diamond (+ every city, cost guides).
+Extra client-file fields used at launch: `launch_cities`, `city_notes` {city: "local notes, 120+ words"}, `prices` {service-slug: "text"},
+`license`, `hours`, `og_image`. Blockers (unconfirmed facts, thin city pages, demo assets, demo forms) are listed in the report.
+
+After the domain is live, score the real thing (raw HTML, no JavaScript) for the Signal Delivery Report:
+
+    python3 engine/client_launch.py verify --sitemap https://www.clientsite.com/sitemap.xml
