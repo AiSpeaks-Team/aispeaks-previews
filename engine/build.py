@@ -548,6 +548,13 @@ def scrub_claims(tpl_html, p):
         tpl_html = tpl_html.replace("<div><b>2-hr</b><small>Arrival windows</small></div>", "")
     if not p.get("upfront_pricing"):
         tpl_html = tpl_html.replace("<div><b>$0</b><small>Surprise fees</small></div>", "")
+        tpl_html = tpl_html.replace("<div><b>FLAT</b>Rate pricing</div>", "")
+    # 24/7 answering is our AI's job (true once they're a client); 24/7 emergency service is theirs to claim
+    tpl_html = tpl_html.replace("<div><b>24/7</b>Live answering</div>", "<div><b>24/7</b>AI call answering</div>")
+    tpl_html = tpl_html.replace("Reach a real person or our AI assistant 24/7.", "Call us, or text our AI assistant any time.")
+    if not p.get("emergency_24_7"):
+        tpl_html = tpl_html.replace("<span class=\"tag\">24/7 Emergency</span>", "<span class=\"tag\">Urgent</span>")
+        tpl_html = tpl_html.replace("<span class=\"e\">24/7 · CALL FOR FASTEST</span>", "<span class=\"e\">CALL FOR FASTEST</span>")
     return tpl_html
 
 
@@ -687,6 +694,9 @@ def render(tpl_html, key, cfg, niche, p, expires, generated):
              "Call us and we will get you the right help fast. Ask about after-hours service."),
         ]:
             doc = doc.replace(a, b)
+        # footer / utility-bar variants left after the hours swap (spacing differs per template)
+        doc = re.sub(r"\s*·\s*(?:Emergency line answered 24/7|Emergencies 24/7|Open 24/7|24/7)(?=\s*<)", "", doc)
+        doc = re.sub(r"\s*·\s*(?:Open|answered) 24/7", "", doc)
 
     # unused city / neighborhood slots: drop the smallest element holding them
     doc = re.sub(r"<(span|li|a|button|b|label|option)\b[^>]*>\s*\x00DROP\x00\s*</\1>", "", doc)

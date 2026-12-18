@@ -283,7 +283,7 @@ footer a{display:block;text-decoration:none;margin:4px 0}
 <footer>
  <div class="wrap">
   <div class="fgrid">
-   <div><div class="logo" style="color:#fff;margin-bottom:10px">SARGENT</div><p>Tomball, TX 77377<br>(281) 351-5871 · Open 24/7<br>State Lic. #<span class="asx-fill" title="Confirmed with you on our call">license #</span></p></div>
+   <div><div class="logo" style="color:#fff;margin-bottom:10px">SARGENT</div><p>Tomball, TX 77377<br>(281) 351-5871<br>State Lic. #<span class="asx-fill" title="Confirmed with you on our call">license #</span></p></div>
    <div><h4>Emergency</h4><a href="/sargent-plumbing-inc/t1/#services">Burst Pipes</a><a href="/sargent-plumbing-inc/t1/#services">Sewer Backup</a><a href="/sargent-plumbing-inc/t1/#services">Water Heater Leak</a><a href="/sargent-plumbing-inc/t1/#services">Gas Line</a></div>
    <div><h4>Services</h4><a href="/sargent-plumbing-inc/t1/#services">Drain Cleaning</a><a href="/sargent-plumbing-inc/t1/#services">Water Heaters</a><a href="/sargent-plumbing-inc/t1/#services">Leak Detection</a><a href="/sargent-plumbing-inc/t1/#services">Repiping</a></div>
    <div><h4>Company</h4><a href="/sargent-plumbing-inc/t1/#reviews">Reviews</a><a href="/sargent-plumbing-inc/t1/#area">Service Area</a><a href="/sargent-plumbing-inc/t1/#faq">FAQ</a><a href="/sargent-plumbing-inc/t1/#book">Book Online</a></div>
@@ -336,7 +336,7 @@ const SVC=[
  ['Camera Inspection','See inside your lines before you buy or repair.','camera inspection video buying home',0]
 ];
 const svc=document.getElementById('svc'),none=document.getElementById('none'),iss=document.getElementById('iss');
-function renderSvc(q=''){q=q.toLowerCase().trim();let c=0;svc.innerHTML='';SVC.forEach(s=>{if(q&&!(s[0]+' '+s[1]+' '+s[2]).toLowerCase().includes(q))return;c++;svc.insertAdjacentHTML('beforeend',`<article class="card">${s[3]?'<span class="tag">24/7 Emergency</span>':''}<h3>${s[0]}</h3><p>${s[1]}</p><a href="/sargent-plumbing-inc/t1/#book" onclick="pick('${s[0]}')">Book this →</a></article>`)});none.style.display=c?'none':'block'}
+function renderSvc(q=''){q=q.toLowerCase().trim();let c=0;svc.innerHTML='';SVC.forEach(s=>{if(q&&!(s[0]+' '+s[1]+' '+s[2]).toLowerCase().includes(q))return;c++;svc.insertAdjacentHTML('beforeend',`<article class="card">${s[3]?'<span class="tag">Urgent</span>':''}<h3>${s[0]}</h3><p>${s[1]}</p><a href="/sargent-plumbing-inc/t1/#book" onclick="pick('${s[0]}')">Book this →</a></article>`)});none.style.display=c?'none':'block'}
 renderSvc();document.getElementById('svcq').oninput=e=>renderSvc(e.target.value);
 [...TRI.map(t=>t.t),...SVC.map(s=>s[0])].forEach(o=>{if(![...iss.options].some(x=>x.text===o))iss.add(new Option(o,o))});
 function pick(v){iss.value=v}

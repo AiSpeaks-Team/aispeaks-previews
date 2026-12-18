@@ -285,7 +285,7 @@ footer a{display:block;text-decoration:none;margin:5px 0}
  <footer>
   <div class="in">
    <div class="fg">
-    <div><h4>Greater Good Plumbing</h4><p>Cypress, TX 77429<br>(832) 422-3231 · 24/7<br>State Lic. #<span class="asx-fill" title="Confirmed with you on our call">license #</span></p></div>
+    <div><h4>Greater Good Plumbing</h4><p>Cypress, TX 77429<br>(832) 422-3231<br>State Lic. #<span class="asx-fill" title="Confirmed with you on our call">license #</span></p></div>
     <div><h4>Residential</h4><a href="/greater-good-plumbing/t5/#services">Drains</a><a href="/greater-good-plumbing/t5/#services">Water Heaters</a><a href="/greater-good-plumbing/t5/#services">Leaks</a><a href="/greater-good-plumbing/t5/#plans">Plans</a></div>
     <div><h4>Commercial</h4><a href="/greater-good-plumbing/t5/#commercial">Backflow</a><a href="/greater-good-plumbing/t5/#commercial">Grease Traps</a><a href="/greater-good-plumbing/t5/#commercial">Jetting</a></div>
     <div><h4>Company</h4><a href="/greater-good-plumbing/t5/#reviews">Reviews</a><a href="/greater-good-plumbing/t5/#faq">FAQ</a><a href="/greater-good-plumbing/t5/#book">Book Online</a></div>
@@ -299,7 +299,7 @@ footer a{display:block;text-decoration:none;margin:5px 0}
 
 <button class="chatbtn" id="cb">💬 Chat</button>
 <div class="chat" id="chat" role="dialog" aria-label="Chat">
- <div class="chat-h"><div>Greater Good Dispatch<small>AI assistant · 24/7</small></div><button id="cx" aria-label="Close">×</button></div>
+ <div class="chat-h"><div>Greater Good Dispatch<small>AI assistant</small></div><button id="cx" aria-label="Close">×</button></div>
  <div class="msgs" id="msgs"></div>
  <div class="quick" id="quick"></div>
  <form id="cf"><input id="ci" placeholder="Describe the problem…" aria-label="Message"><button>Send</button></form>
@@ -331,7 +331,7 @@ com:[
 const DESC={res:['Homeowners','Book a licensed plumber in <mark>60 seconds.</mark>','Choose the problem, pick a 2-hour window, done. You\'ll get your tech\'s name, photo and a flat price before any work begins.','What we handle at home'],com:['Businesses & property managers','Keep your doors open. <mark>We\'ll keep the water moving.</mark>','After-hours service, backflow certification and maintenance contracts that keep restaurants, offices and rentals running.','Commercial plumbing services']};
 let mode='res',sel={svc:null,day:null,win:null},step=1;
 const chips=document.getElementById('chips'),find=document.getElementById('find'),tbl=document.getElementById('tbl');
-function drawChips(){const q=find.value.toLowerCase().trim();chips.innerHTML='';SV[mode].filter(s=>!q||(s[0]+' '+s[1]+' '+s[2]).toLowerCase().includes(q)).forEach(s=>{const b=document.createElement('button');b.type='button';b.className='chip'+(sel.svc===s[0]?' on':'');b.innerHTML=`<b>${s[0]}</b><small>${s[1]}</small>${s[3]?'<br><span class="e">24/7 · CALL FOR FASTEST</span>':''}`;b.onclick=()=>{sel.svc=s[0];drawChips();upd()};chips.appendChild(b)});if(!chips.children.length)chips.innerHTML='<p class="sub">No match. Pick “Something Else” and describe it in step 3.</p>'}
+function drawChips(){const q=find.value.toLowerCase().trim();chips.innerHTML='';SV[mode].filter(s=>!q||(s[0]+' '+s[1]+' '+s[2]).toLowerCase().includes(q)).forEach(s=>{const b=document.createElement('button');b.type='button';b.className='chip'+(sel.svc===s[0]?' on':'');b.innerHTML=`<b>${s[0]}</b><small>${s[1]}</small>${s[3]?'<br><span class="e">CALL FOR FASTEST</span>':''}`;b.onclick=()=>{sel.svc=s[0];drawChips();upd()};chips.appendChild(b)});if(!chips.children.length)chips.innerHTML='<p class="sub">No match. Pick “Something Else” and describe it in step 3.</p>'}
 function drawTbl(){tbl.innerHTML=SV[mode].map(s=>`<div class="tr"><b>${s[0]}</b><p>${s[1]}. Flat written price before work begins.</p><button data-s="${s[0]}">Book</button></div>`).join('');tbl.querySelectorAll('button').forEach(b=>b.onclick=()=>{sel.svc=b.dataset.s;go(1);drawChips();upd();document.getElementById('book').scrollIntoView({behavior:'smooth'})})}
 function setMode(m){mode=m;sel.svc=null;document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));const d=DESC[m];document.getElementById('hk').textContent=d[0];document.getElementById('hh').innerHTML=d[1];document.getElementById('hp').textContent=d[2];document.getElementById('sh').textContent=d[3];drawChips();drawTbl();upd()}
 document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));

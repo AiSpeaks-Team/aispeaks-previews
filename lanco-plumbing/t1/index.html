@@ -267,7 +267,7 @@ footer a{display:block;text-decoration:none;margin:4px 0}
   <h2>Three steps. Zero guessing.</h2>
   <p class="sub">The two things homeowners fear most are waiting all day and a bill that doesn't match the quote. We fixed both.</p>
   <div class="steps">
-   <div class="step"><div class="n">01</div><h3>Call, text or tap</h3><p>Reach a real person or our AI assistant 24/7. Tell us what's wrong in under a minute.</p></div>
+   <div class="step"><div class="n">01</div><h3>Call, text or tap</h3><p>Call us, or text our AI assistant any time. Tell us what's wrong in under a minute.</p></div>
    <div class="step"><div class="n">02</div><h3>See who's coming</h3><p>You get a text with your tech's name, photo and live ETA. No four-hour windows.</p></div>
    <div class="step"><div class="n">03</div><h3>Approve the price</h3><p>Your tech diagnoses the issue and gives a flat price. Work starts only after you say yes.</p></div>
   </div>
@@ -419,7 +419,7 @@ footer a{display:block;text-decoration:none;margin:4px 0}
 <footer>
  <div class="wrap">
   <div class="fgrid">
-   <div><div class="logo" style="color:#fff;margin-bottom:10px">LANCO</div><p>3624 Highway 3<br>Dickinson, TX 77539<br>(281) 337-3703 · Open 24/7<br>State Lic. #<span class="asx-fill" title="Confirmed with you on our call">license #</span></p></div>
+   <div><div class="logo" style="color:#fff;margin-bottom:10px">LANCO</div><p>3624 Highway 3<br>Dickinson, TX 77539<br>(281) 337-3703<br>State Lic. #<span class="asx-fill" title="Confirmed with you on our call">license #</span></p></div>
    <div><h4>Emergency</h4><a href="#services">Burst Pipes</a><a href="#services">Sewer Backup</a><a href="#services">Water Heater Leak</a><a href="#services">Gas Line</a></div>
    <div><h4>Services</h4><a href="#services">Drain Cleaning</a><a href="#services">Water Heaters</a><a href="#services">Leak Detection</a><a href="#services">Repiping</a></div>
    <div><h4>Company</h4><a href="#reviews">Reviews</a><a href="#area">Service Area</a><a href="#faq">FAQ</a><a href="#book">Book Online</a></div>
@@ -472,7 +472,7 @@ const SVC=[
  ['Camera Inspection','See inside your lines before you buy or repair.','camera inspection video buying home',0]
 ];
 const svc=document.getElementById('svc'),none=document.getElementById('none'),iss=document.getElementById('iss');
-function renderSvc(q=''){q=q.toLowerCase().trim();let c=0;svc.innerHTML='';SVC.forEach(s=>{if(q&&!(s[0]+' '+s[1]+' '+s[2]).toLowerCase().includes(q))return;c++;svc.insertAdjacentHTML('beforeend',`<article class="card">${s[3]?'<span class="tag">24/7 Emergency</span>':''}<h3>${s[0]}</h3><p>${s[1]}</p><a href="#book" onclick="pick('${s[0]}')">Book this →</a></article>`)});none.style.display=c?'none':'block'}
+function renderSvc(q=''){q=q.toLowerCase().trim();let c=0;svc.innerHTML='';SVC.forEach(s=>{if(q&&!(s[0]+' '+s[1]+' '+s[2]).toLowerCase().includes(q))return;c++;svc.insertAdjacentHTML('beforeend',`<article class="card">${s[3]?'<span class="tag">Urgent</span>':''}<h3>${s[0]}</h3><p>${s[1]}</p><a href="#book" onclick="pick('${s[0]}')">Book this →</a></article>`)});none.style.display=c?'none':'block'}
 renderSvc();document.getElementById('svcq').oninput=e=>renderSvc(e.target.value);
 [...TRI.map(t=>t.t),...SVC.map(s=>s[0])].forEach(o=>{if(![...iss.options].some(x=>x.text===o))iss.add(new Option(o,o))});
 function pick(v){iss.value=v}
