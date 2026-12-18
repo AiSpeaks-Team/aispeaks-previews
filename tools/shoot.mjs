@@ -1,6 +1,7 @@
 // Takes an email/social preview image of every demo's home page.
-// Output per demo: <slug>/preview.jpg (1200x630, top of the page as a visitor sees it).
-// Skips demos whose preview is newer than their index.html.
+// Output per demo: <slug>/preview.jpg (1200x630, top of the site as a customer would see it).
+// The Ai Speaks preview bar, countdown and chat bubble are hidden so the picture shows only their site.
+// Skips demos whose preview is newer than their index.html (run with --all to redo every one).
 import { chromium } from "playwright";
 import fs from "node:fs";
 import path from "node:path";
@@ -8,10 +9,12 @@ import path from "node:path";
 const ROOT = process.cwd();
 const BASE = process.env.SHOOT_BASE || "http://127.0.0.1:8080";
 const force = process.argv.includes("--all");
+const SKIP = ["engine", "niches", "tools", "tests", "onboarding", "node_modules"];
+const HIDE = `.asx-bar,.asx-exp,[class*="chat"],[id*="chat"],.asx-text,.fab,.float-cta{display:none!important}`;
 
 const slugs = fs.readdirSync(ROOT).filter((d) => {
   const idx = path.join(ROOT, d, "index.html");
-  if (!fs.existsSync(idx) || d.startsWith(".") || ["engine", "niches", "tools", "tests", "onboarding"].includes(d)) return false;
+  if (d.startsWith(".") || SKIP.includes(d) || !fs.existsSync(idx)) return false;
   const shot = path.join(ROOT, d, "preview.jpg");
   return force || !fs.existsSync(shot) || fs.statSync(shot).mtimeMs < fs.statSync(idx).mtimeMs;
 });
@@ -22,6 +25,7 @@ let done = 0;
 for (const slug of slugs) {
   try {
     await page.goto(`${BASE}/${slug}/?noping`, { waitUntil: "networkidle", timeout: 45000 });
+    await page.addStyleTag({ content: HIDE });
     await page.waitForTimeout(1200);
     await page.screenshot({ path: path.join(ROOT, slug, "preview.jpg"), type: "jpeg", quality: 82 });
     done++;

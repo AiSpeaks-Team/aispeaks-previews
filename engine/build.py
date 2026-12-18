@@ -525,6 +525,15 @@ def scrub_claims(tpl_html, p):
                  ("★ on Google<small>", f"★ on {src}<small>"),
                  ("[000] Google reviews", f"[000] {src} reviews")]:
         tpl_html = tpl_html.replace(a, b)
+    # founding year and "family-owned": say only what a source backs up, never show a blank to fill
+    fam = "Family-owned" if p.get("family_owned") or (p.get("cues") or {}).get("family_owned") else ""
+    if p.get("year_founded"):
+        if not fam:
+            tpl_html = tpl_html.replace("Family-owned since [Year]", "Serving [City] since [Year]")
+    else:
+        tpl_html = tpl_html.replace("PLUMBING · EST. [YEAR]", "PLUMBING")
+        tpl_html = tpl_html.replace("Family-owned since [Year]", f"{fam} · Serving [City]" if fam else "Serving [City]")
+        tpl_html = tpl_html.replace("Serving [City] since [Year]", "Serving [City]")
     # years-in-business tile: compute from the sourced founding year, or drop the tile
     yf = p.get("year_founded")
     yrs_tile = "<div><b>[25] yrs</b><small>Serving [City]</small></div>"

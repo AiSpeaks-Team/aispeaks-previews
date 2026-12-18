@@ -32,7 +32,7 @@ jobs:
           python3 -m http.server 8080 >/dev/null 2>&1 &
           sleep 2
       - name: Take preview images
-        run: node tools/shoot.mjs
+        run: node tools/shoot.mjs ${{ github.event_name == 'workflow_dispatch' && '--all' || '' }}
       - name: Commit new previews
         run: |
           git config user.name "Ai Speaks Bot"
