@@ -298,7 +298,7 @@ PREVIEW_CSS = """
 .asx-bar a.asx-cta{background:#FF6B1A;color:#fff;text-decoration:none;padding:7px 12px;border-radius:999px;font-weight:700;white-space:nowrap}
 .asx-themes{display:flex;gap:4px;align-items:center;flex-wrap:wrap;justify-content:center}
 .asx-themes span{opacity:.75;font-weight:500;margin-right:2px}
-.asx-themes a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:3px 9px;font-weight:600;font-size:12px}
+.asx-themes a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 0;min-width:34px;text-align:center;font-weight:700;font-size:14px;line-height:20px;touch-action:manipulation}
 .asx-themes a.on{background:#fff;color:#0b0f19;border-color:#fff}
 .asx-logo{height:40px;width:auto;max-width:150px;object-fit:contain;background:#fff;border-radius:8px;padding:3px;margin-right:8px;vertical-align:middle;flex:none}
 .asx-hero{position:relative;overflow:hidden;isolation:isolate}
@@ -519,6 +519,26 @@ def scrub_claims(tpl_html, p):
             tpl_html = tpl_html.replace(a, b)
     if not p.get("license"):
         tpl_html = tpl_html.replace(LICENSE_ANSWER, LICENSE_ANSWER.replace("License #[00000]. ", ""))
+    # review counts carry the platform they came from; never label Birdeye/Angi counts as Google
+    src = html.escape(p.get("review_source") or "online")
+    for a, b in [("[000]+ Google reviews", f"[000]+ {src} reviews"),
+                 ("★ on Google<small>", f"★ on {src}<small>"),
+                 ("[000] Google reviews", f"[000] {src} reviews")]:
+        tpl_html = tpl_html.replace(a, b)
+    # years-in-business tile: compute from the sourced founding year, or drop the tile
+    yf = p.get("year_founded")
+    yrs_tile = "<div><b>[25] yrs</b><small>Serving [City]</small></div>"
+    if yf and str(yf).isdigit():
+        tpl_html = tpl_html.replace(yrs_tile, f"<div><b>{dt.date.today().year - int(yf)} yrs</b><small>Serving [City]</small></div>")
+    else:
+        tpl_html = tpl_html.replace(yrs_tile, "")
+    # promise tiles we can't back up
+    if not p.get("same_day"):
+        tpl_html = tpl_html.replace("Same-day appointments open today", "Book online in under a minute")
+    if not p.get("arrival_window"):
+        tpl_html = tpl_html.replace("<div><b>2-hr</b><small>Arrival windows</small></div>", "")
+    if not p.get("upfront_pricing"):
+        tpl_html = tpl_html.replace("<div><b>$0</b><small>Surprise fees</small></div>", "")
     return tpl_html
 
 

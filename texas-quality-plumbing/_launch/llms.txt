@@ -4,8 +4,9 @@
 
 ## Facts
 - Phone: (713) 322-6199
-- Service area: Houston, Cypress, Tomball
-- Hours: Listed on Angi as open around the clock (6 AM to 6 AM); confirm
+- Service area: Houston, Bellaire, Conroe, Cypress, Katy, Missouri City, Richmond, Spring, Stafford, Sugar Land, Tomball
+- Emergency service: 24/7
+- In business since: 2007
 
 ## Pages
 - [Home](https://www.texasqualityplumbing.com/)
@@ -20,7 +21,15 @@
 - [services/water-quality](https://www.texasqualityplumbing.com/services/water-quality/)
 - [areas](https://www.texasqualityplumbing.com/areas/)
 - [areas/houston](https://www.texasqualityplumbing.com/areas/houston/)
+- [areas/bellaire](https://www.texasqualityplumbing.com/areas/bellaire/)
+- [areas/conroe](https://www.texasqualityplumbing.com/areas/conroe/)
 - [areas/cypress](https://www.texasqualityplumbing.com/areas/cypress/)
+- [areas/katy](https://www.texasqualityplumbing.com/areas/katy/)
+- [areas/missouri-city](https://www.texasqualityplumbing.com/areas/missouri-city/)
+- [areas/richmond](https://www.texasqualityplumbing.com/areas/richmond/)
+- [areas/spring](https://www.texasqualityplumbing.com/areas/spring/)
+- [areas/stafford](https://www.texasqualityplumbing.com/areas/stafford/)
+- [areas/sugar-land](https://www.texasqualityplumbing.com/areas/sugar-land/)
 - [areas/tomball](https://www.texasqualityplumbing.com/areas/tomball/)
 - [about](https://www.texasqualityplumbing.com/about/)
 - [faq](https://www.texasqualityplumbing.com/faq/)

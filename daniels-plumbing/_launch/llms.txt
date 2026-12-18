@@ -4,11 +4,10 @@
 
 ## Facts
 - Phone: (281) 351-6661
-- Service area: Tomball, Cypress, Magnolia, Klein, Conroe, Hockley
+- Service area: Tomball, The Woodlands, Spring, Cypress, Kingwood
 - Address: 225 Foster St, Tomball, TX 77375
-- Hours: Open 24/7 (stated in Birdeye FAQ)
+- Hours: Open 24 hours
 - Emergency service: 24/7
-- In business since: 1985
 
 ## Pages
 - [Home](https://danielsplumbing.com/)
@@ -23,11 +22,10 @@
 - [services/water-quality](https://danielsplumbing.com/services/water-quality/)
 - [areas](https://danielsplumbing.com/areas/)
 - [areas/tomball](https://danielsplumbing.com/areas/tomball/)
+- [areas/the-woodlands](https://danielsplumbing.com/areas/the-woodlands/)
+- [areas/spring](https://danielsplumbing.com/areas/spring/)
 - [areas/cypress](https://danielsplumbing.com/areas/cypress/)
-- [areas/magnolia](https://danielsplumbing.com/areas/magnolia/)
-- [areas/klein](https://danielsplumbing.com/areas/klein/)
-- [areas/conroe](https://danielsplumbing.com/areas/conroe/)
-- [areas/hockley](https://danielsplumbing.com/areas/hockley/)
+- [areas/kingwood](https://danielsplumbing.com/areas/kingwood/)
 - [about](https://danielsplumbing.com/about/)
 - [faq](https://danielsplumbing.com/faq/)
 - [blog](https://danielsplumbing.com/blog/)

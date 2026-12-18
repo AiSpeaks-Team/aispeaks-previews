@@ -206,7 +206,7 @@ footer a{display:block;text-decoration:none;margin:5px 0}
 .asx-bar a.asx-cta{background:#FF6B1A;color:#fff;text-decoration:none;padding:7px 12px;border-radius:999px;font-weight:700;white-space:nowrap}
 .asx-themes{display:flex;gap:4px;align-items:center;flex-wrap:wrap;justify-content:center}
 .asx-themes span{opacity:.75;font-weight:500;margin-right:2px}
-.asx-themes a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:3px 9px;font-weight:600;font-size:12px}
+.asx-themes a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 0;min-width:34px;text-align:center;font-weight:700;font-size:14px;line-height:20px;touch-action:manipulation}
 .asx-themes a.on{background:#fff;color:#0b0f19;border-color:#fff}
 .asx-logo{height:40px;width:auto;max-width:150px;object-fit:contain;background:#fff;border-radius:8px;padding:3px;margin-right:8px;vertical-align:middle;flex:none}
 .asx-hero{position:relative;overflow:hidden;isolation:isolate}
@@ -247,7 +247,7 @@ footer a{display:block;text-decoration:none;margin:5px 0}
    <h1 class="h-in">Snap a photo.<br><span>Get a price.</span></h1>
    <p class="h-in">Skip the “we'll have to come look at it.” Send us a picture of the problem and a licensed plumber texts back a price range, usually within the hour.</p>
    <div class="acts h-in"><a class="btn btn-s" href="#top" onclick="document.getElementById('fp').click();return false">Upload a Photo</a><a class="btn btn-g" href="tel:+12818704126" id="hcall">Emergency? Call</a></div>
-   <div class="trust h-in"><span>Licensed · Lic. #TX RMP-41789</span><span>Upfront pricing</span><span><span class="asx-fill" title="Confirmed with you on our call">warranty term</span> warranty</span></div>
+   <div class="trust h-in"><span>Licensed · Lic. #RMP-41789</span><span>Upfront pricing</span><span><span class="asx-fill" title="Confirmed with you on our call">warranty term</span> warranty</span></div>
   </div>
   <div class="qc float">
    <form id="qf">
@@ -344,7 +344,7 @@ footer a{display:block;text-decoration:none;margin:5px 0}
    <h2>Close by, wherever you are in Southwest Houston</h2>
    <div class="cities"><span>Missouri City</span><span>Sugar Land</span><span>Pearland</span><span>Katy</span><span>Houston</span></div>
   </div>
-  <div id="accs"><div class="acc"><button>Can you really price it from a photo?<i>+</i></button><div class="a"><div>For most jobs we can give a solid range. Your plumber confirms a flat price on site before any work begins, and you can say no.</div></div></div><div class="acc"><button>What does a visit cost?<i>+</i></button><div class="a"><div>your price to diagnose, credited toward the repair if you go ahead.</div></div></div><div class="acc"><button>How long do water heaters last?<i>+</i></button><div class="a"><div>Most tank heaters last about 8–12 years. Tankless units often last longer with yearly descaling.</div></div></div><div class="acc"><button>Do you handle emergencies?<i>+</i></button><div class="a"><div>Call (281) 870-4126 for burst pipes, backups or a leaking water heater.</div></div></div><div class="acc"><button>Are you licensed and insured?<i>+</i></button><div class="a"><div>License #TX RMP-41789. We are happy to share our license and insurance details before any work starts.</div></div></div></div>
+  <div id="accs"><div class="acc"><button>Can you really price it from a photo?<i>+</i></button><div class="a"><div>For most jobs we can give a solid range. Your plumber confirms a flat price on site before any work begins, and you can say no.</div></div></div><div class="acc"><button>What does a visit cost?<i>+</i></button><div class="a"><div>your price to diagnose, credited toward the repair if you go ahead.</div></div></div><div class="acc"><button>How long do water heaters last?<i>+</i></button><div class="a"><div>Most tank heaters last about 8–12 years. Tankless units often last longer with yearly descaling.</div></div></div><div class="acc"><button>Do you handle emergencies?<i>+</i></button><div class="a"><div>Call (281) 870-4126 for burst pipes, backups or a leaking water heater.</div></div></div><div class="acc"><button>Are you licensed and insured?<i>+</i></button><div class="a"><div>License #RMP-41789. We are happy to share our license and insurance details before any work starts.</div></div></div></div>
  </div>
 </section>
 
@@ -395,7 +395,7 @@ footer a{display:block;text-decoration:none;margin:5px 0}
 <footer>
  <div class="wrap">
   <div class="fg">
-   <div><h4>Britton Waterworks Plumbing</h4><p>Missouri City, TX 77459<br>(281) 870-4126<br>Call for hours· Emergencies 24/7<br>State Lic. #TX RMP-41789</p></div>
+   <div><h4>Britton Waterworks Plumbing</h4><p>Missouri City, TX 77459<br>(281) 870-4126<br>Call for hours· Emergencies 24/7<br>State Lic. #RMP-41789</p></div>
    <div><h4>Services</h4><a href="#services">Water Heaters</a><a href="#services">Drains</a><a href="#services">Leaks</a><a href="#services">Sewer</a></div>
    <div><h4>Tools</h4><a href="#top">Photo Quote</a><a href="#heater">Repair or Replace?</a></div>
    <div><h4>Company</h4><a href="#reviews">Reviews</a><a href="#faq">FAQ</a></div>
@@ -440,7 +440,7 @@ const RV=[['Real Google review slot #1. Photo-quote speed is the angle to look f
 const card=r=>`<div class="rc"><div class="top"><span class="stars">★★★★★</span><span class="smp">SAMPLE</span></div><p>${r[0]}</p><small>Customer · Missouri City</small></div>`;
 document.getElementById('mqrow').innerHTML=RV.map(card).join('')+RV.map(card).join('');
 /* faq */
-const F=[['Can you really price it from a photo?','For most jobs we can give a solid range. Your plumber confirms a flat price on site before any work begins, and you can say no.'],['What does a visit cost?','your price to diagnose, credited toward the repair if you go ahead.'],['How long do water heaters last?','Most tank heaters last about 8–12 years. Tankless units often last longer with yearly descaling.'],['Do you handle emergencies?','Call (281) 870-4126 for burst pipes, backups or a leaking water heater.'],['Are you licensed and insured?','License #TX RMP-41789. We are happy to share our license and insurance details before any work starts.']];
+const F=[['Can you really price it from a photo?','For most jobs we can give a solid range. Your plumber confirms a flat price on site before any work begins, and you can say no.'],['What does a visit cost?','your price to diagnose, credited toward the repair if you go ahead.'],['How long do water heaters last?','Most tank heaters last about 8–12 years. Tankless units often last longer with yearly descaling.'],['Do you handle emergencies?','Call (281) 870-4126 for burst pipes, backups or a leaking water heater.'],['Are you licensed and insured?','License #RMP-41789. We are happy to share our license and insurance details before any work starts.']];
 document.getElementById('accs').innerHTML=F.map(f=>`<div class="acc"><button>${f[0]}<i>+</i></button><div class="a"><div>${f[1]}</div></div></div>`).join('');
 document.querySelectorAll('.acc button').forEach(b=>b.onclick=()=>b.parentElement.classList.toggle('open'));
 /* chat */
