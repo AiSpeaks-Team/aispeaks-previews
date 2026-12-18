@@ -519,6 +519,7 @@ def scrub_claims(tpl_html, p):
             tpl_html = tpl_html.replace(a, b)
     if not p.get("license"):
         tpl_html = tpl_html.replace(LICENSE_ANSWER, LICENSE_ANSWER.replace("License #[00000]. ", ""))
+        tpl_html = tpl_html.replace("<span>State Lic. #[00000] · Licensed &amp; Insured</span>", "<span></span>")
     # review counts carry the platform they came from; never label Birdeye/Angi counts as Google
     src = html.escape(p.get("review_source") or "online")
     for a, b in [("[000]+ Google reviews", f"[000]+ {src} reviews"),
