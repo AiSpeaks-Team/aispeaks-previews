@@ -718,8 +718,14 @@ def render(tpl_html, key, cfg, niche, p, expires, generated):
         doc = doc.replace("</title>", f'</title><meta name="description" content="{desc}">', 1)
     canon = f'https://demo.aispeaks.io/{p["slug"]}/' + ("" if key == p["theme"] else f"{key}/")
     robots = "index,follow" if p.get("launch_indexable") else "noindex,nofollow"  # flipped only at client launch
+    shot = f'https://demo.aispeaks.io/{p["slug"]}/preview.jpg'  # made by .github/workflows/previews.yml
+    og_title = html.escape(f'{p["name"]}: your new website preview', quote=True)
     head_add = (f'<meta name="robots" content="{robots}">'
                 f'<link rel="canonical" href="{canon}">'
+                f'<meta property="og:type" content="website"><meta property="og:url" content="{canon}">'
+                f'<meta property="og:title" content="{og_title}"><meta property="og:description" content="{desc}">'
+                f'<meta property="og:image" content="{shot}"><meta property="og:image:width" content="1200">'
+                f'<meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">'
                 + faq_jsonld(extract_faqs(doc)) +
                 f"<style>{PREVIEW_CSS}{colors}</style>")
     doc = doc.replace("</head>", head_add + "</head>", 1)
